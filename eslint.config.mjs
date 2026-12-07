@@ -87,6 +87,13 @@ export default defineConfig([
     languageOptions: { globals: globals.browser },
   },
 
+  // apps/api: Node. En un servidor, info/warn/error son el log; solo se marca console.log
+  {
+    files: ['apps/api/**/*.ts'],
+    languageOptions: { globals: globals.node },
+    rules: { 'no-console': ['warn', { allow: ['info', 'warn', 'error'] }] },
+  },
+
   // Archivos de configuración: Node, y sin las reglas de tamaño
   {
     files: ['**/*.config.{ts,js,mjs,cjs}'],

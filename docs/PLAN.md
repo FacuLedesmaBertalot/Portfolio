@@ -74,10 +74,10 @@ portfolio/
 - [x] Limpiar el boilerplate y dejar una página mínima
 
 #### M0-03 · Inicializar la API
-- [ ] Express + TypeScript (`tsx` para desarrollo, `tsc` para build)
-- [ ] Endpoint `GET /api/health`
-- [ ] Validar variables de entorno con Zod y crear `.env.example`
-- [ ] CORS habilitado solo para el dominio del front
+- [x] Express + TypeScript (`tsx` para desarrollo, `tsc` para build)
+- [x] Endpoint `GET /api/health`
+- [x] Validar variables de entorno con Zod y crear `.env.example`
+- [x] CORS habilitado solo para el dominio del front
 
 #### M0-04 · Calidad de código
 - [ ] ESLint + Prettier compartidos en todo el monorepo (ESLint ya está desde M0-02; falta Prettier y sumar `apps/api` y `packages/shared`)
