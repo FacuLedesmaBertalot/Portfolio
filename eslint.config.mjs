@@ -13,7 +13,8 @@ import tseslint from 'typescript-eslint'
 
 // Reglas que empujan hacia SOLID y DRY. Ninguna regla de lint garantiza un buen diseño:
 // marcan los síntomas (archivos y funciones enormes, duplicación, ciclos) y el resto se
-// revisa en el PR. Ver "Principios de diseño" en CLAUDE.md.
+// revisa en el PR: props mínimas, lógica fuera del JSX, y extraer una abstracción recién
+// a la tercera repetición en vez de anticiparla.
 const designRules = {
   // S — Responsabilidad única: unidades chicas y de poca complejidad
   'max-lines': ['error', { max: 200, skipBlankLines: true, skipComments: true }],
@@ -31,7 +32,8 @@ const designRules = {
 
   // L e I — Sustitución e interfaces chicas: tipos explícitos, sin `any` ni atajos inseguros
   '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
-  '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
+  // Se permiten `interface` y `type` por igual: `Localized<T>` y las uniones necesitan `type`.
+  '@typescript-eslint/consistent-type-definitions': 'off',
 
   // D — Inversión de dependencias: sin ciclos ni imports que se apuntan a sí mismos
   'import-x/no-cycle': 'error',
@@ -43,7 +45,6 @@ const designRules = {
   'sonarjs/no-duplicated-branches': 'error',
   'sonarjs/no-identical-expressions': 'error',
   'import-x/no-duplicates': 'error',
-  'no-duplicate-imports': 'error',
 }
 
 export default defineConfig([
