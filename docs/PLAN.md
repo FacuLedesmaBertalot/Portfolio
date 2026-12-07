@@ -63,10 +63,10 @@ portfolio/
 
 #### M0-01 · Repositorio y monorepo
 
-- [ ] Crear el repo `portfolio` con README, `.gitignore` de Node y licencia
-- [ ] Configurar npm workspaces (`apps/web`, `apps/api`, `packages/shared`)
-- [ ] Fijar versión de Node LTS (`.nvmrc` y `engines`)
-- [ ] Crear labels, milestones y el GitHub Project
+- [x] Crear el repo `portfolio` con README, `.gitignore` de Node y licencia
+- [x] Configurar npm workspaces (`apps/web`, `apps/api`, `packages/shared`)
+- [x] Fijar versión de Node LTS (`.nvmrc` y `engines`)
+- [x] Crear labels, milestones y el GitHub Project
 
 #### M0-02 · Inicializar el front-end
 
