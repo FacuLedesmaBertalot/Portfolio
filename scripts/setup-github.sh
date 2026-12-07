@@ -73,7 +73,8 @@ for m in \
   "M6 · Contacto" \
   "M7 · Calidad, SEO y accesibilidad" \
   "M8 · Deploy y CI/CD" \
-  "M9 · Inglés / Español"; do
+  "M9 · Inglés / Español" \
+  "M10 · Stack técnico"; do
   if grep -qxF "$m" <<<"$EXISTING"; then
     echo "   ya existe: $m"
   else

@@ -18,6 +18,7 @@ body:
         - M7 · Calidad, SEO y accesibilidad
         - M8 · Deploy y CI/CD
         - M9 · Inglés / Español
+        - M10 · Stack técnico
     validations:
       required: true
   - type: textarea
