@@ -13,6 +13,19 @@ updates:
       prefix: chore
       include: scope # -> chore(deps): ... / chore(deps-dev): ...
     labels: [chore, dependencies]
+    # Versiones que hoy rompen el proyecto. Revisar al subir de versión y sacar la regla.
+    ignore:
+      # typescript-eslint soporta typescript <6.1.0
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # eslint-plugin-jsx-a11y no declara soporte para ESLint 10
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      # Tiene que seguir la versión de Node de .nvmrc (24)
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     # Agrupa minors y patches en un solo PR para no llenarte de PRs
     groups:
       dev-dependencies:
