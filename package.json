@@ -1,0 +1,14 @@
+{
+  "name": "portfolio",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Portfolio personal bilingüe (es/en) de Facundo Ledesma",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24",
+    "npm": ">=10"
+  }
+}

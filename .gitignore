@@ -1,0 +1,158 @@
+# Secretos y credenciales 
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+.dev.vars
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*.ppk
+credentials.json
+service-account*.json
+*-credentials.json
+.npmrc
+.yarnrc.yml
+.netrc
+.aws/
+.ssh/
+.gnupg/
+.vercel/
+.netlify/
+.firebase/
+.railway/
+.wrangler/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Claude Code
+# Configuración y memoria personal
+.claude/settings.local.json
+.claude/*.local.*
+CLAUDE.local.md
+**/CLAUDE.local.md
+CLAUDE.md
+
+# Estado de sesión, caché y datos generados
+.claude
+.claude/projects/
+.claude/todos/
+.claude/shell-snapshots/
+.claude/statsig/
+.claude/ide/
+.claude/logs/
+.claude/cache/
+.claude/tmp/
+.claude/worktrees/
+.claude/scheduled_tasks.lock
+.claude/history*
+.claude.json
+.claude.json.backup*
+
+# Skills instaladas
+.agents/
+skills-lock.json
+
+# MCP con credenciales locales (si el .mcp.json lleva tokens, descomentar)
+# .mcp.json
+
+# Otras herramientas de IA
+.cursor/
+.cursorrules
+.aider*
+.continue/
+.codeium/
+.windsurf/
+.copilot/
+.gemini/
+
+# Node / npm workspaces
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm/
+.eslintcache
+.stylelintcache
+.node_repl_history
+*.tgz
+
+
+# Build y salidas generadas
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.vite/
+.turbo/
+.cache/
+.parcel-cache/
+.vitest-cache/
+vite.config.ts.timestamp-*
+vite.config.js.timestamp-*
+apps/*/dist/
+packages/*/dist/
+
+
+# Logs y temporales
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.tmp/
+tmp/
+
+# Editores / IDEs
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+*.iml
+*.sublime-workspace
+*.code-workspace
+
+# Sistema operativo
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Datos personales que no deben ir al repo público
+# (el CV público va en apps/web/public/; borradores y originales, no)
+private/
+drafts/
+*.local.pdf

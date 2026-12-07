@@ -1,0 +1,36 @@
+version: 2
+updates:
+  # Dependencias npm de todo el monorepo (workspaces)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Argentina/Buenos_Aires
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope # -> chore(deps): ... / chore(deps-dev): ...
+    labels: [chore, dependencies]
+    # Agrupa minors y patches en un solo PR para no llenarte de PRs
+    groups:
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+      prod-dependencies:
+        dependency-type: production
+        update-types: [minor, patch]
+
+  # Versiones de las actions usadas en .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Argentina/Buenos_Aires
+    commit-message:
+      prefix: ci
+      include: scope # -> ci(deps): ...
+    labels: [devops, dependencies]
