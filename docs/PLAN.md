@@ -4,16 +4,16 @@
 
 **Objetivo:** un portfolio rápido, accesible y fácil de mantener, donde agregar un proyecto o un certificado nuevo sea editar un archivo de datos (sin tocar componentes). Secciones: Sobre mí, Stack técnico, Proyectos, Certificados, Descargar CV y Contacto. Bilingüe (español / inglés).
 
-| Capa | Tecnología | Para qué |
-| --- | --- | --- |
-| Front-end | React + Vite + TypeScript | SPA rápida, tipado de datos (proyectos, certificados) |
-| Estilos | Tailwind CSS | Diseño consistente con tokens (colores, tipografía, espaciado) |
-| Back-end | Node.js + Express + TypeScript | API mínima: formulario de contacto y contador de descargas del CV |
-| Validación | Zod | Mismo esquema para validar el formulario en front y back |
-| Email | Nodemailer (SMTP) o Resend | Envío del mensaje de contacto |
-| i18n | i18next + react-i18next | Español / inglés |
-| Calidad | ESLint, Prettier, Vitest, Testing Library | Lint, formato y tests |
-| DevOps | Docker, GitHub Actions | Contenedor de la API y pipeline CI/CD |
+| Capa       | Tecnología                                | Para qué                                                          |
+| ---------- | ----------------------------------------- | ----------------------------------------------------------------- |
+| Front-end  | React + Vite + TypeScript                 | SPA rápida, tipado de datos (proyectos, certificados)             |
+| Estilos    | Tailwind CSS                              | Diseño consistente con tokens (colores, tipografía, espaciado)    |
+| Back-end   | Node.js + Express + TypeScript            | API mínima: formulario de contacto y contador de descargas del CV |
+| Validación | Zod                                       | Mismo esquema para validar el formulario en front y back          |
+| Email      | Nodemailer (SMTP) o Resend                | Envío del mensaje de contacto                                     |
+| i18n       | i18next + react-i18next                   | Español / inglés                                                  |
+| Calidad    | ESLint, Prettier, Vitest, Testing Library | Lint, formato y tests                                             |
+| DevOps     | Docker, GitHub Actions                    | Contenedor de la API y pipeline CI/CD                             |
 
 **Arquitectura:** monorepo con dos apps. El front consume datos estáticos tipados (TS/JSON) para proyectos y certificados, y llama a la API solo para contacto (y opcionalmente métricas). El sitio funciona aunque la API esté caída.
 
@@ -62,50 +62,58 @@ portfolio/
 ### Módulo 0 — Setup del proyecto
 
 #### M0-01 · Repositorio y monorepo
+
 - [ ] Crear el repo `portfolio` con README, `.gitignore` de Node y licencia
 - [ ] Configurar npm workspaces (`apps/web`, `apps/api`, `packages/shared`)
 - [ ] Fijar versión de Node LTS (`.nvmrc` y `engines`)
 - [ ] Crear labels, milestones y el GitHub Project
 
 #### M0-02 · Inicializar el front-end
+
 - [x] `npm create vite@latest` con la plantilla `react-ts`
 - [x] Instalar y configurar Tailwind CSS
 - [x] Configurar alias de imports (`@/`) en Vite y `tsconfig`
 - [x] Limpiar el boilerplate y dejar una página mínima
 
 #### M0-03 · Inicializar la API
+
 - [x] Express + TypeScript (`tsx` para desarrollo, `tsc` para build)
 - [x] Endpoint `GET /api/health`
 - [x] Validar variables de entorno con Zod y crear `.env.example`
 - [x] CORS habilitado solo para el dominio del front
 
 #### M0-04 · Calidad de código
-- [ ] ESLint + Prettier compartidos en todo el monorepo (ESLint ya está desde M0-02; falta Prettier y sumar `apps/api` y `packages/shared`)
-- [ ] Husky + lint-staged en el pre-commit
-- [ ] Scripts raíz: `dev`, `build`, `lint`, `test`, `typecheck`
-- [ ] commitlint para Conventional Commits (opcional)
+
+- [x] ESLint + Prettier compartidos en todo el monorepo (la config de la raíz cubre `apps/web` y `apps/api`, y `packages/shared` apenas tenga su `tsconfig`)
+- [x] Husky + lint-staged en el pre-commit
+- [x] Scripts raíz: `dev`, `build`, `lint`, `test`, `typecheck`
+- [x] commitlint para Conventional Commits (opcional)
 
 ### Módulo 1 — Diseño y layout base
 
 #### M1-01 · Identidad visual
+
 - [ ] Paleta (primario, acento, neutros) para modo claro y oscuro
 - [ ] Tipografías de títulos y cuerpo, con su escala
 - [ ] Wireframe rápido de cada sección
 - [ ] Cargar los tokens en `theme.extend` de Tailwind
 
 #### M1-02 · Componentes UI base
+
 - [ ] `Button` con variantes (primary, secondary, ghost)
 - [ ] `Card`, `Badge` (tecnologías) y `SectionTitle`
 - [ ] `Container` / `Section` con espaciado consistente
 - [ ] Set de íconos (lucide-react o react-icons)
 
 #### M1-03 · Layout y navegación
+
 - [ ] Navbar fija con links a cada sección y scroll suave
 - [ ] Menú hamburguesa en mobile
 - [ ] Resaltar la sección activa con IntersectionObserver
 - [ ] Footer con GitHub, LinkedIn y email
 
 #### M1-04 · Modo oscuro
+
 - [ ] Toggle claro/oscuro con la variante `dark:` de Tailwind
 - [ ] Respetar `prefers-color-scheme` y guardar la elección en localStorage
 - [ ] Revisar contraste en ambos modos
@@ -113,12 +121,14 @@ portfolio/
 ### Módulo 2 — Sobre mí
 
 #### M2-01 · Hero
+
 - [ ] Nombre, rol (Desarrollador Full-Stack) y una frase corta
 - [ ] Foto o avatar optimizado (WebP, dimensiones fijas)
 - [ ] Botones "Ver proyectos" y "Descargar CV"
 - [ ] Links a GitHub y LinkedIn
 
 #### M2-02 · Sección Sobre mí
+
 - [ ] Redactar la bio
 - [ ] Formación (UNCo) y experiencia
 - [ ] Layout texto + imagen responsive
@@ -126,6 +136,7 @@ portfolio/
 > El stack técnico (antes M2-03) pasó a ser el Módulo 10, con sección propia. Los códigos M2-01, M2-02 y M2-04 no cambian.
 
 #### M2-04 · Línea de tiempo (opcional)
+
 - [ ] Timeline de estudios y experiencia
 - [ ] Animaciones de entrada sutiles, respetando `prefers-reduced-motion`
 
@@ -134,66 +145,78 @@ portfolio/
 ### Módulo 3 — Proyectos
 
 #### M3-01 · Modelo de datos
+
 - [ ] Tipo `Project` (id, slug, title, description, image, stack, repoUrl, demoUrl, featured, category, date)
 - [ ] Archivo `data/projects.ts` tipado
 - [ ] Cargar 3 o 4 proyectos reales (por ejemplo NovaMarket)
 
 #### M3-02 · Tarjeta de proyecto
+
 - [ ] Imagen con lazy loading y proporción fija
 - [ ] Título, descripción corta y badges de tecnologías
 - [ ] Botones "Código" y "Demo" (este último solo si existe)
 - [ ] Estados hover y focus
 
 #### M3-03 · Grilla y filtros
+
 - [ ] Grilla responsive (1 / 2 / 3 columnas)
 - [ ] Filtro por tecnología o categoría
 - [ ] Destacados primero
 - [ ] Mensaje cuando un filtro no devuelve resultados
 
 #### M3-04 · Detalle de proyecto (opcional)
+
 - [ ] Modal o ruta `/proyectos/:slug` con React Router
 - [ ] Galería de capturas
 - [ ] Problema, solución, desafíos y aprendizajes
 
 #### M3-05 · Capturas
+
 - [ ] Screenshots en WebP con tamaño homogéneo
 - [ ] Texto alternativo descriptivo en cada imagen
 
 ### Módulo 4 — Certificados
 
 #### M4-01 · Modelo de datos
+
 - [ ] Reunir y digitalizar los certificados (imagen o PDF)
 - [ ] Tipo `Certificate` (id, title, issuer, date, credentialUrl, file, skills)
 - [ ] Archivo `data/certificates.ts`
 
 #### M4-02 · Tarjeta de certificado
+
 - [ ] Logo del emisor, título y fecha formateada con `Intl.DateTimeFormat`
 - [ ] Tags de skills relacionadas
 - [ ] Botón "Ver credencial"
 
 #### M4-03 · Listado
+
 - [ ] Ordenar por fecha (más reciente primero)
 - [ ] Filtro por emisor o tema
 - [ ] "Ver más" si hay muchos certificados
 
 #### M4-04 · Visor
+
 - [ ] Modal que muestra la imagen o el PDF ampliado
 - [ ] Cerrar con Esc y con clic afuera; foco atrapado dentro del modal
 
 ### Módulo 5 — Descargar CV
 
 #### M5-01 · Preparar el CV
+
 - [ ] Actualizar el contenido y alinearlo con el portfolio
 - [ ] Exportar un PDF liviano (menos de 1 MB)
 - [ ] Versión en español y en inglés
 - [ ] Nombre claro: `CV-Facundo-Ledesma-FullStack.pdf`
 
 #### M5-02 · Botón de descarga
+
 - [ ] `<a href="/cv/..." download>` en el hero y en la navbar
 - [ ] Descarga la versión del idioma activo
 - [ ] Ícono y texto accesible
 
 #### M5-03 · Métricas de descargas (opcional)
+
 - [ ] Endpoint `GET /api/cv/:lang` que registra la descarga y sirve el archivo
 - [ ] O bien un evento en la herramienta de analytics
 
@@ -202,86 +225,103 @@ portfolio/
 ### Módulo 6 — Contacto (front + API)
 
 #### M6-01 · Esquema compartido
+
 - [ ] `contactSchema` con Zod en `packages/shared` (name, email, message)
 - [ ] Campo honeypot para frenar bots
 - [ ] Exportar el tipo inferido para front y back
 
 #### M6-02 · Formulario en el front
+
 - [ ] react-hook-form + `zodResolver`
 - [ ] Errores inline debajo de cada campo
 - [ ] Estados: enviando, éxito y error
 - [ ] Deshabilitar el botón mientras envía
 
 #### M6-03 · Endpoint en la API
+
 - [ ] `POST /api/contact` con middleware de validación
 - [ ] Rate limit con express-rate-limit
 - [ ] Helmet y manejador de errores centralizado
 
 #### M6-04 · Servicio de email
+
 - [ ] `mail.service.ts` con Nodemailer (SMTP) o Resend
 - [ ] Plantilla simple del mensaje, con `reply-to` del remitente
 - [ ] Credenciales solo en variables de entorno
 
 #### M6-05 · Tests de la API
+
 - [ ] Vitest + Supertest: caso válido, datos inválidos y rate limit
 - [ ] Mock del servicio de email
 
 #### M6-06 · Vías alternativas
+
 - [ ] Links a email y LinkedIn
 - [ ] Botón "Copiar email" con aviso de copiado
 
 ### Módulo 7 — Calidad, SEO y accesibilidad
 
 #### M7-01 · SEO
+
 - [ ] Title y meta description
 - [ ] Open Graph con imagen para compartir en LinkedIn
 - [ ] Favicon, `sitemap.xml` y `robots.txt`
 
 #### M7-02 · Accesibilidad
+
 - [ ] HTML semántico (header, nav, main, section, footer)
 - [ ] Navegación completa por teclado y foco visible
 - [ ] `aria-label` en botones de íconos y contraste AA
 
 #### M7-03 · Performance
+
 - [ ] Lighthouse por encima de 90 en las cuatro categorías
 - [ ] Imágenes optimizadas y lazy loading
 - [ ] Fuentes con `font-display: swap` y code splitting de lo opcional
 
 #### M7-04 · Tests del front
+
 - [ ] Vitest + Testing Library en `ContactForm` y en los filtros
 - [ ] Test de render de cada sección
 
 #### M7-05 · QA responsive
+
 - [ ] Revisar en 360 px, tablet y desktop
 - [ ] Probar en Chrome, Firefox y un navegador móvil
 
 ### Módulo 8 — Deploy y CI/CD
 
 #### M8-01 · Docker
+
 - [ ] Dockerfile multi-stage para la API y `.dockerignore`
 - [ ] `docker-compose.yml` para desarrollo (API + Mailpit para probar emails)
 
 #### M8-02 · Integración continua
+
 - [ ] Workflow de GitHub Actions en cada PR: install, lint, typecheck, test y build
 - [ ] Caché de dependencias de npm
 - [ ] Proteger `main`: merge solo con CI en verde
 
 #### M8-03 · Deploy del front
+
 - [ ] Vercel, Netlify o Cloudflare Pages
 - [ ] Variable `VITE_API_URL` por entorno
 - [ ] Preview automática por PR
 
 #### M8-04 · Deploy de la API
+
 - [ ] Render, Railway o Fly.io usando la imagen Docker (o un VPS)
 - [ ] Secrets configurados en la plataforma
 - [ ] Healthcheck sobre `/api/health`
 
 #### M8-05 · Dominio
+
 - [ ] `devledesmabertalot.com` apuntando al front
 - [ ] `api.devledesmabertalot.com` apuntando a la API
 - [ ] HTTPS activo y CORS actualizado con el dominio final
 
 #### M8-06 · Monitoreo y documentación
+
 - [ ] Analytics liviano (Umami o Plausible)
 - [ ] Monitor de uptime para la API
 - [ ] README con capturas, stack y cómo correr el proyecto
@@ -291,41 +331,48 @@ portfolio/
 **Enfoque:** react-i18next con archivos JSON por idioma y claves tipadas. Los datos (proyectos, certificados, skills) guardan cada texto en los dos idiomas. M9-01 y M9-02 se hacen junto con el Módulo 1, así todos los textos nacen como claves.
 
 #### M9-01 · Configuración base de i18n
+
 - [ ] Instalar `i18next`, `react-i18next` e `i18next-browser-languagedetector`
 - [ ] Crear `src/locales/es/*.json` y `src/locales/en/*.json`, un namespace por sección (common, hero, about, stack, projects, certificates, contact)
 - [ ] Tipar las claves (declaración de módulo de i18next) para que TypeScript marque las claves inexistentes
 - [ ] Actualizar `<html lang>` cuando cambia el idioma
 
 #### M9-02 · Selector de idioma
+
 - [ ] Botón ES / EN en la navbar y en el menú mobile
 - [ ] Detectar el idioma del navegador la primera vez
 - [ ] Guardar la elección en localStorage
 - [ ] Cambio sin recargar la página y con `aria-label` descriptivo
 
 #### M9-03 · Traducir los textos de la UI
+
 - [ ] Reemplazar todo texto fijo de los componentes por `t('clave')`
 - [ ] Interpolación y plurales
 - [ ] Revisar que los textos en inglés no rompan el layout
 
 #### M9-04 · Contenido traducible
+
 - [ ] Tipo `Localized<T> = { es: T; en: T }` en `packages/shared`
 - [ ] Usarlo en `Project`, `Certificate` y `Skill` (títulos y descripciones)
 - [ ] Helper `useLocalized()` que devuelve el texto según el idioma activo
 - [ ] Traducir descripciones de proyectos y bio
 
 #### M9-05 · Fechas, CV, formulario y emails
+
 - [ ] `Intl.DateTimeFormat` con el idioma activo (`es-AR` / `en-US`)
 - [ ] El botón de CV descarga la versión del idioma elegido
 - [ ] Mensajes de error de Zod traducidos en el formulario
 - [ ] La API recibe el idioma y responde en ese idioma
 
 #### M9-06 · SEO multilenguaje
+
 - [ ] Rutas `/es` y `/en` (con redirección según idioma detectado)
 - [ ] Etiquetas `hreflang` y `og:locale` por idioma
 - [ ] Title y meta description traducidos
 - [ ] `sitemap.xml` con ambas versiones
 
 #### M9-07 · Control de traducciones
+
 - [ ] Script que compara las claves de `es` y `en` y falla si falta alguna
 - [ ] Sumarlo como paso del CI
 
@@ -334,61 +381,66 @@ portfolio/
 **Enfoque:** una sección propia con las tecnologías que manejo, agrupadas en **Lenguajes, Front-End, Back-End, Databases, Herramientas y Aprendiendo**. Los datos viven en `data/skills.ts` (tipados, con textos `Localized`) y la sección solo los renderiza. Reemplaza al antiguo M2-03 y se hace junto con el Módulo 2. Sus textos nacen como claves de i18n (namespace `stack`).
 
 #### M10-01 · Modelo de datos del stack
+
 - [ ] Tipos `SkillGroup` (`languages`, `frontend`, `backend`, `databases`, `tools`) y `Skill` (id, name, group, icon, `learning`) en `types/`
 - [ ] Archivo `data/skills.ts` tipado: el grupo Aprendiendo se arma con las skills marcadas `learning: true`
 - [ ] Nombres de grupo y notas opcionales como `Localized<string>`
 - [ ] Cargar mis tecnologías reales en cada grupo
 
 #### M10-02 · Componentes del stack
+
 - [ ] `SkillBadge` (ícono + nombre): el ícono es decorativo (`aria-hidden`) y el nombre va como texto
 - [ ] `SkillGroup`: título + lista semántica (`<ul>`) de badges
 - [ ] Mapa de íconos (devicon o simple-icons vía react-icons) con fallback para tecnologías sin ícono
 - [ ] Variante visual para "Aprendiendo", distinguible sin depender solo del color
 
 #### M10-03 · Sección Stack técnico
+
 - [ ] Sección `Stack` con los 6 grupos en grilla responsive (1 columna en mobile, 2 en tablet, 3 en desktop)
 - [ ] Títulos y textos con `t('stack.*')` en español e inglés
 - [ ] Link "Stack" en la navbar y el menú mobile, con ancla y resaltado de sección activa
 - [ ] Ubicarla entre Sobre mí y Proyectos
 
 #### M10-04 · Tests y accesibilidad del stack
+
 - [ ] Test: se renderizan los 6 grupos y ninguno queda vacío
 - [ ] Test: una skill con `learning: true` aparece solo en Aprendiendo
 - [ ] Revisar contraste en modo claro y oscuro, y lectura con lector de pantalla
 
 ## 8. Roadmap
 
-| Semana | Módulos | Resultado |
-| --- | --- | --- |
-| 1 | M0 + M8-02 | Monorepo, front y API corriendo en local, CI básico en verde |
-| 2 | M1 + M9-01 + M9-02 | Diseño definido, componentes base, navbar, modo oscuro, i18n base |
-| 3 | M2 + M10 + M5 + M8-03 | Hero, Sobre mí, stack técnico y CV descargable, publicado online |
-| 4 | M3 | Sección de proyectos completa con filtros |
-| 5 | M4 | Sección de certificados con visor |
-| 6 | M6 | Formulario de contacto funcionando de punta a punta |
-| 7 | M7 | SEO, accesibilidad, performance y tests |
-| 8 | M8 (resto) | API en Docker desplegada, dominio final y monitoreo |
-| 9 | M9-03 a M9-07 | Sitio completo en los dos idiomas |
+| Semana | Módulos               | Resultado                                                         |
+| ------ | --------------------- | ----------------------------------------------------------------- |
+| 1      | M0 + M8-02            | Monorepo, front y API corriendo en local, CI básico en verde      |
+| 2      | M1 + M9-01 + M9-02    | Diseño definido, componentes base, navbar, modo oscuro, i18n base |
+| 3      | M2 + M10 + M5 + M8-03 | Hero, Sobre mí, stack técnico y CV descargable, publicado online  |
+| 4      | M3                    | Sección de proyectos completa con filtros                         |
+| 5      | M4                    | Sección de certificados con visor                                 |
+| 6      | M6                    | Formulario de contacto funcionando de punta a punta               |
+| 7      | M7                    | SEO, accesibilidad, performance y tests                           |
+| 8      | M8 (resto)            | API en Docker desplegada, dominio final y monitoreo               |
+| 9      | M9-03 a M9-07         | Sitio completo en los dos idiomas                                 |
 
 **Prioridades:**
+
 - MVP: Hero, Sobre mí, Stack técnico, Proyectos, CV y contacto por email. Certificados, backend y extras se suman después.
 - Opcionales (solo si sobra tiempo): M2-04, M3-04, M5-03.
 
 ## 9. Ideas para más adelante (fuera del alcance actual)
 
-| Idea | Qué aporta | Esfuerzo |
-| --- | --- | --- |
-| ⭐ Panel admin para cargar proyectos y certificados (login JWT, Postgres + Prisma) | Back-end real: auth, CRUD, base de datos | L |
-| ⭐ Página `/status` con versión desplegada (commit), uptime de la API y estado del CI | DevOps visible | M |
-| ⭐ API documentada con OpenAPI / Swagger | Prolijidad de back-end | S |
-| Stats de GitHub en vivo vía la API de GitHub, con caché en el back | Contenido que se actualiza solo | M |
-| Blog o notas técnicas en MDX, con RSS | SEO y comunicación técnica | M |
-| Casos de estudio por proyecto | Más valor que una lista de tarjetas | S |
-| Página `/now` | Siempre vigente | S |
-| Badge "Disponible para trabajar" + agendar llamada (Cal.com) | Facilita el contacto | S |
-| Cloudflare Turnstile en el formulario | Menos spam | S |
-| CV generado desde los mismos datos del sitio | Un solo origen de verdad | M |
-| Paleta de comandos (Ctrl + K) | Detalle de UX | S |
-| Modo terminal (`about`, `projects`) | Easter egg | M |
-| PWA y View Transitions API | Instalable y transiciones suaves | S |
-| Recomendaciones reales de LinkedIn (con permiso) | Prueba social | S |
+| Idea                                                                                  | Qué aporta                               | Esfuerzo |
+| ------------------------------------------------------------------------------------- | ---------------------------------------- | -------- |
+| ⭐ Panel admin para cargar proyectos y certificados (login JWT, Postgres + Prisma)    | Back-end real: auth, CRUD, base de datos | L        |
+| ⭐ Página `/status` con versión desplegada (commit), uptime de la API y estado del CI | DevOps visible                           | M        |
+| ⭐ API documentada con OpenAPI / Swagger                                              | Prolijidad de back-end                   | S        |
+| Stats de GitHub en vivo vía la API de GitHub, con caché en el back                    | Contenido que se actualiza solo          | M        |
+| Blog o notas técnicas en MDX, con RSS                                                 | SEO y comunicación técnica               | M        |
+| Casos de estudio por proyecto                                                         | Más valor que una lista de tarjetas      | S        |
+| Página `/now`                                                                         | Siempre vigente                          | S        |
+| Badge "Disponible para trabajar" + agendar llamada (Cal.com)                          | Facilita el contacto                     | S        |
+| Cloudflare Turnstile en el formulario                                                 | Menos spam                               | S        |
+| CV generado desde los mismos datos del sitio                                          | Un solo origen de verdad                 | M        |
+| Paleta de comandos (Ctrl + K)                                                         | Detalle de UX                            | S        |
+| Modo terminal (`about`, `projects`)                                                   | Easter egg                               | M        |
+| PWA y View Transitions API                                                            | Instalable y transiciones suaves         | S        |
+| Recomendaciones reales de LinkedIn (con permiso)                                      | Prueba social                            | S        |

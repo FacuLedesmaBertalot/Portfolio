@@ -1,0 +1,3 @@
+# Los scripts de shell tienen que quedar con saltos de línea LF: con CRLF, sh falla ("\r: command not found").
+.husky/* text eol=lf
+*.sh text eol=lf

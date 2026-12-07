@@ -32,6 +32,9 @@ jobs:
         run: npm ci
 
       # --if-present: no falla mientras el script todavía no exista en package.json
+      - name: Formato
+        run: npm run format:check --if-present
+
       - name: Lint
         run: npm run lint --if-present
 

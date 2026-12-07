@@ -1,0 +1,6 @@
+# Lo que Prettier no debe tocar (además de lo que ya ignora .gitignore)
+package-lock.json
+dist
+build
+coverage
+node_modules

@@ -3,6 +3,7 @@
 import js from '@eslint/js'
 import { defineConfig } from 'eslint/config'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import prettier from 'eslint-config-prettier/flat'
 import importX from 'eslint-plugin-import-x'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -123,4 +124,7 @@ export default defineConfig([
       'sonarjs/no-duplicate-string': 'off',
     },
   },
+
+  // Siempre al final: apaga las reglas de formato que chocan con Prettier
+  prettier,
 ])

@@ -6,7 +6,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: "09:00"
+      time: '09:00'
       timezone: America/Argentina/Buenos_Aires
     open-pull-requests-limit: 5
     commit-message:
@@ -17,15 +17,15 @@ updates:
     ignore:
       # typescript-eslint soporta typescript <6.1.0
       - dependency-name: typescript
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
       # eslint-plugin-jsx-a11y no declara soporte para ESLint 10
       - dependency-name: eslint
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@eslint/js"
-        update-types: ["version-update:semver-major"]
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@eslint/js'
+        update-types: ['version-update:semver-major']
       # Tiene que seguir la versión de Node de .nvmrc (24)
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     # Agrupa minors y patches en un solo PR para no llenarte de PRs
     groups:
       dev-dependencies:
@@ -41,7 +41,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: "09:00"
+      time: '09:00'
       timezone: America/Argentina/Buenos_Aires
     commit-message:
       prefix: ci
