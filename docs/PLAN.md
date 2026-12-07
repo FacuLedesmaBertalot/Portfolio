@@ -2,7 +2,7 @@
 
 ## 1. Visión y stack
 
-**Objetivo:** un portfolio rápido, accesible y fácil de mantener, donde agregar un proyecto o un certificado nuevo sea editar un archivo de datos (sin tocar componentes). Secciones: Sobre mí, Proyectos, Certificados, Descargar CV y Contacto. Bilingüe (español / inglés).
+**Objetivo:** un portfolio rápido, accesible y fácil de mantener, donde agregar un proyecto o un certificado nuevo sea editar un archivo de datos (sin tocar componentes). Secciones: Sobre mí, Stack técnico, Proyectos, Certificados, Descargar CV y Contacto. Bilingüe (español / inglés).
 
 | Capa | Tecnología | Para qué |
 | --- | --- | --- |
@@ -27,10 +27,10 @@ portfolio/
 │  │  ├─ public/certs/     # imágenes o PDFs de certificados
 │  │  └─ src/
 │  │     ├─ components/    # UI reutilizable (Button, Card, Badge...)
-│  │     ├─ sections/      # Hero, About, Projects, Certificates, Contact
+│  │     ├─ sections/      # Hero, About, Stack, Projects, Certificates, Contact
 │  │     ├─ data/          # projects.ts, certificates.ts, skills.ts
 │  │     ├─ locales/       # es/*.json, en/*.json
-│  │     ├─ types/         # Project, Certificate, Skill
+│  │     ├─ types/         # Project, Certificate, Skill, SkillGroup
 │  │     ├─ hooks/
 │  │     └─ lib/           # api client, utils
 │  └─ api/                 # Node + Express + TS
@@ -68,10 +68,10 @@ portfolio/
 - [ ] Crear labels, milestones y el GitHub Project
 
 #### M0-02 · Inicializar el front-end
-- [ ] `npm create vite@latest` con la plantilla `react-ts`
-- [ ] Instalar y configurar Tailwind CSS
-- [ ] Configurar alias de imports (`@/`) en Vite y `tsconfig`
-- [ ] Limpiar el boilerplate y dejar una página mínima
+- [x] `npm create vite@latest` con la plantilla `react-ts`
+- [x] Instalar y configurar Tailwind CSS
+- [x] Configurar alias de imports (`@/`) en Vite y `tsconfig`
+- [x] Limpiar el boilerplate y dejar una página mínima
 
 #### M0-03 · Inicializar la API
 - [ ] Express + TypeScript (`tsx` para desarrollo, `tsc` para build)
@@ -80,7 +80,7 @@ portfolio/
 - [ ] CORS habilitado solo para el dominio del front
 
 #### M0-04 · Calidad de código
-- [ ] ESLint + Prettier compartidos en todo el monorepo
+- [ ] ESLint + Prettier compartidos en todo el monorepo (ESLint ya está desde M0-02; falta Prettier y sumar `apps/api` y `packages/shared`)
 - [ ] Husky + lint-staged en el pre-commit
 - [ ] Scripts raíz: `dev`, `build`, `lint`, `test`, `typecheck`
 - [ ] commitlint para Conventional Commits (opcional)
@@ -123,10 +123,7 @@ portfolio/
 - [ ] Formación (UNCo) y experiencia
 - [ ] Layout texto + imagen responsive
 
-#### M2-03 · Skills y stack
-- [ ] Tipo `Skill` y archivo `data/skills.ts` (front, back, devops, herramientas)
-- [ ] Grilla de skills agrupadas, con íconos
-- [ ] Marcar lo que está en aprendizaje (Docker, CI/CD)
+> El stack técnico (antes M2-03) pasó a ser el Módulo 10, con sección propia. Los códigos M2-01, M2-02 y M2-04 no cambian.
 
 #### M2-04 · Línea de tiempo (opcional)
 - [ ] Timeline de estudios y experiencia
@@ -295,7 +292,7 @@ portfolio/
 
 #### M9-01 · Configuración base de i18n
 - [ ] Instalar `i18next`, `react-i18next` e `i18next-browser-languagedetector`
-- [ ] Crear `src/locales/es/*.json` y `src/locales/en/*.json`, un namespace por sección (common, hero, about, projects, certificates, contact)
+- [ ] Crear `src/locales/es/*.json` y `src/locales/en/*.json`, un namespace por sección (common, hero, about, stack, projects, certificates, contact)
 - [ ] Tipar las claves (declaración de módulo de i18next) para que TypeScript marque las claves inexistentes
 - [ ] Actualizar `<html lang>` cuando cambia el idioma
 
@@ -332,13 +329,40 @@ portfolio/
 - [ ] Script que compara las claves de `es` y `en` y falla si falta alguna
 - [ ] Sumarlo como paso del CI
 
-## 7. Roadmap
+## 7. Módulo 10 — Stack técnico
+
+**Enfoque:** una sección propia con las tecnologías que manejo, agrupadas en **Lenguajes, Front-End, Back-End, Databases, Herramientas y Aprendiendo**. Los datos viven en `data/skills.ts` (tipados, con textos `Localized`) y la sección solo los renderiza. Reemplaza al antiguo M2-03 y se hace junto con el Módulo 2. Sus textos nacen como claves de i18n (namespace `stack`).
+
+#### M10-01 · Modelo de datos del stack
+- [ ] Tipos `SkillGroup` (`languages`, `frontend`, `backend`, `databases`, `tools`) y `Skill` (id, name, group, icon, `learning`) en `types/`
+- [ ] Archivo `data/skills.ts` tipado: el grupo Aprendiendo se arma con las skills marcadas `learning: true`
+- [ ] Nombres de grupo y notas opcionales como `Localized<string>`
+- [ ] Cargar mis tecnologías reales en cada grupo
+
+#### M10-02 · Componentes del stack
+- [ ] `SkillBadge` (ícono + nombre): el ícono es decorativo (`aria-hidden`) y el nombre va como texto
+- [ ] `SkillGroup`: título + lista semántica (`<ul>`) de badges
+- [ ] Mapa de íconos (devicon o simple-icons vía react-icons) con fallback para tecnologías sin ícono
+- [ ] Variante visual para "Aprendiendo", distinguible sin depender solo del color
+
+#### M10-03 · Sección Stack técnico
+- [ ] Sección `Stack` con los 6 grupos en grilla responsive (1 columna en mobile, 2 en tablet, 3 en desktop)
+- [ ] Títulos y textos con `t('stack.*')` en español e inglés
+- [ ] Link "Stack" en la navbar y el menú mobile, con ancla y resaltado de sección activa
+- [ ] Ubicarla entre Sobre mí y Proyectos
+
+#### M10-04 · Tests y accesibilidad del stack
+- [ ] Test: se renderizan los 6 grupos y ninguno queda vacío
+- [ ] Test: una skill con `learning: true` aparece solo en Aprendiendo
+- [ ] Revisar contraste en modo claro y oscuro, y lectura con lector de pantalla
+
+## 8. Roadmap
 
 | Semana | Módulos | Resultado |
 | --- | --- | --- |
 | 1 | M0 + M8-02 | Monorepo, front y API corriendo en local, CI básico en verde |
 | 2 | M1 + M9-01 + M9-02 | Diseño definido, componentes base, navbar, modo oscuro, i18n base |
-| 3 | M2 + M5 + M8-03 | Hero, Sobre mí, skills y CV descargable, publicado online |
+| 3 | M2 + M10 + M5 + M8-03 | Hero, Sobre mí, stack técnico y CV descargable, publicado online |
 | 4 | M3 | Sección de proyectos completa con filtros |
 | 5 | M4 | Sección de certificados con visor |
 | 6 | M6 | Formulario de contacto funcionando de punta a punta |
@@ -347,10 +371,10 @@ portfolio/
 | 9 | M9-03 a M9-07 | Sitio completo en los dos idiomas |
 
 **Prioridades:**
-- MVP: Hero, Sobre mí, Proyectos, CV y contacto por email. Certificados, backend y extras se suman después.
+- MVP: Hero, Sobre mí, Stack técnico, Proyectos, CV y contacto por email. Certificados, backend y extras se suman después.
 - Opcionales (solo si sobra tiempo): M2-04, M3-04, M5-03.
 
-## 8. Ideas para más adelante (fuera del alcance actual)
+## 9. Ideas para más adelante (fuera del alcance actual)
 
 | Idea | Qué aporta | Esfuerzo |
 | --- | --- | --- |
