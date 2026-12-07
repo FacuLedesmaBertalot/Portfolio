@@ -9,7 +9,7 @@ API del portfolio: Node.js + Express 5 + TypeScript (ESM).
 
 ## Scripts
 
-Desde la raíz del monorepo:
+Desde la raíz del monorepo (`npm run dev` levanta web y api juntas; `npm run lint`, `typecheck` y `build` corren en todos los workspaces):
 
 - `npm run dev -w apps/api`: servidor con recarga (`tsx watch`); carga `.env` si existe.
 - `npm run build -w apps/api`: compila a `apps/api/dist` con `tsc`.

@@ -84,10 +84,10 @@ portfolio/
 
 #### M0-04 · Calidad de código
 
-- [ ] ESLint + Prettier compartidos en todo el monorepo (ESLint ya está desde M0-02; falta Prettier y sumar `apps/api` y `packages/shared`)
-- [ ] Husky + lint-staged en el pre-commit
-- [ ] Scripts raíz: `dev`, `build`, `lint`, `test`, `typecheck`
-- [ ] commitlint para Conventional Commits (opcional)
+- [x] ESLint + Prettier compartidos en todo el monorepo (la config de la raíz cubre `apps/web` y `apps/api`, y `packages/shared` apenas tenga su `tsconfig`)
+- [x] Husky + lint-staged en el pre-commit
+- [x] Scripts raíz: `dev`, `build`, `lint`, `test`, `typecheck`
+- [x] commitlint para Conventional Commits (opcional)
 
 ### Módulo 1 — Diseño y layout base
 

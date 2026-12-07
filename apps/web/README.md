@@ -4,7 +4,7 @@ Front-end del portfolio: React + Vite + TypeScript + Tailwind CSS.
 
 ## Scripts
 
-Desde la raíz del monorepo:
+Desde la raíz del monorepo (`npm run dev` levanta web y api juntas; `npm run lint`, `typecheck` y `build` corren en todos los workspaces):
 
 - `npm run dev -w apps/web`: servidor de desarrollo.
 - `npm run build -w apps/web`: chequeo de tipos y build de producción.
