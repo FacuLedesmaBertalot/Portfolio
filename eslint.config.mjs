@@ -101,6 +101,12 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
 
+  // Datos tipados (proyectos, certificados, skills): crecen con el contenido, no con la lógica
+  {
+    files: ['apps/web/src/data/**/*.ts'],
+    rules: { 'max-lines': 'off' },
+  },
+
   // Tests: las pruebas repiten datos y describen casos, así que se relajan los límites de tamaño
   {
     files: ['**/*.{test,spec}.{ts,tsx}'],
