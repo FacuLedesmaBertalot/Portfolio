@@ -26,11 +26,11 @@ Desde la raíz del monorepo:
 
 ## Variables de entorno
 
-| Variable      | Obligatoria | Descripción                                                      |
-| ------------- | ----------- | ---------------------------------------------------------------- |
-| `NODE_ENV`    | No          | `development` (por defecto), `production` o `test`.              |
-| `PORT`        | No          | Puerto de escucha. Por defecto `3000`.                           |
-| `CORS_ORIGIN` | Sí          | Origen del front permitido por CORS, sin ruta ni barra final.    |
+| Variable      | Obligatoria | Descripción                                                   |
+| ------------- | ----------- | ------------------------------------------------------------- |
+| `NODE_ENV`    | No          | `development` (por defecto), `production` o `test`.           |
+| `PORT`        | No          | Puerto de escucha. Por defecto `3000`.                        |
+| `CORS_ORIGIN` | Sí          | Origen del front permitido por CORS, sin ruta ni barra final. |
 
 Cada variable nueva se agrega al esquema, a `.env.example` y a esta tabla.
 

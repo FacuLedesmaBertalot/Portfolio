@@ -1,6 +1,6 @@
 name: Tarea del plan
 description: Issue de un módulo del plan del portfolio, con sus sub-issues
-title: "[M0-01] "
+title: '[M0-01] '
 labels: [feature]
 body:
   - type: dropdown
