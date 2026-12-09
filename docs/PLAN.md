@@ -93,10 +93,10 @@ portfolio/
 
 #### M1-01 · Identidad visual
 
-- [ ] Paleta (primario, acento, neutros) para modo claro y oscuro
-- [ ] Tipografías de títulos y cuerpo, con su escala
-- [ ] Wireframe rápido de cada sección
-- [ ] Cargar los tokens en `theme.extend` de Tailwind
+- [x] Paleta (primario, acento, neutros) para modo claro y oscuro
+- [x] Tipografías de títulos y cuerpo, con su escala
+- [x] Wireframe rápido de cada sección
+- [x] Cargar los tokens en el `@theme` de Tailwind 4
 
 #### M1-02 · Componentes UI base
 

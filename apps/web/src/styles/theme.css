@@ -1,0 +1,148 @@
+@theme {
+  --color-*: initial;
+  --color-cloud-50: #f8fafd;
+  --color-cloud-100: #f0f4f8;
+  --color-cloud-200: #e3e9ee;
+  --color-cloud-300: #d1d8df;
+  --color-cloud-400: #a2acb6;
+  --color-cloud-500: #74828f;
+  --color-cloud-600: #50606e;
+  --color-cloud-700: #344453;
+  --color-cloud-800: #1c2b37;
+  --color-cloud-900: #0d1a24;
+  --color-cloud-950: #050e17;
+
+  /* Color: Sky Blue (primario) */
+  --color-sky-50: #ebf7ff;
+  --color-sky-100: #d8effe;
+  --color-sky-200: #b4e2fe;
+  --color-sky-300: #85d2fe;
+  --color-sky-400: #58c0f8;
+  --color-sky-500: #24abe8;
+  --color-sky-600: #058ac5;
+  --color-sky-700: #0069a0;
+  --color-sky-800: #0a4e7d;
+  --color-sky-900: #133555;
+
+  /* Color: Amber Red (acento) */
+  --color-amber-50: #fef2ef;
+  --color-amber-100: #ffe4df;
+  --color-amber-200: #ffcec2;
+  --color-amber-300: #ffac99;
+  --color-amber-400: #fe7b60;
+  --color-amber-500: #f24f2f;
+  --color-amber-600: #d5300a;
+  --color-amber-700: #af2301;
+  --color-amber-800: #821d07;
+  --color-amber-900: #551a0f;
+
+  /* Tipografía */
+  --font-*: initial;
+  --font-display:
+    'Bricolage Grotesque Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans:
+    'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:
+    'Geist Mono Variable', ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.45;
+  --text-xl--letter-spacing: -0.01em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.3;
+  --text-2xl--letter-spacing: -0.015em;
+  --text-3xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  --text-3xl--line-height: 1.2;
+  --text-3xl--letter-spacing: -0.02em;
+  --text-4xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --text-4xl--line-height: 1.1;
+  --text-4xl--letter-spacing: -0.025em;
+  --text-display: clamp(2.75rem, 1.6rem + 5vw, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-raised:
+    0 1px 2px color-mix(in oklab, var(--shadow-tint) 8%, transparent),
+    0 12px 28px -12px color-mix(in oklab, var(--shadow-tint) 18%, transparent);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-caret: caret-blink 1.1s steps(1, end) infinite;
+
+  @keyframes caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
+}
+
+:root {
+  --canvas: var(--color-cloud-50);
+  --surface: #fff;
+  --sunken: var(--color-cloud-100);
+  --ink: var(--color-cloud-900);
+  --ink-muted: var(--color-cloud-600);
+  --line: var(--color-cloud-200);
+  --line-strong: var(--color-cloud-500);
+  --primary: var(--color-sky-400);
+  --primary-hover: var(--color-sky-300);
+  --on-primary: var(--color-cloud-900);
+  --link: var(--color-sky-700);
+  --accent: var(--color-amber-600);
+  --accent-hover: var(--color-amber-700);
+  --on-accent: #fff;
+  --focus: var(--color-sky-700);
+  --shadow-tint: var(--color-cloud-900);
+}
+
+.dark {
+  --canvas: var(--color-cloud-950);
+  --surface: var(--color-cloud-900);
+  --sunken: var(--color-cloud-800);
+  --ink: var(--color-cloud-50);
+  --ink-muted: var(--color-cloud-400);
+  --line: var(--color-cloud-800);
+  --line-strong: var(--color-cloud-500);
+  --primary: var(--color-sky-400);
+  --primary-hover: var(--color-sky-300);
+  --on-primary: var(--color-cloud-950);
+  --link: var(--color-sky-300);
+  --accent: var(--color-amber-400);
+  --accent-hover: var(--color-amber-300);
+  --on-accent: var(--color-cloud-950);
+  --focus: var(--color-sky-300);
+  --shadow-tint: #000;
+}
