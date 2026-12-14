@@ -100,10 +100,10 @@ portfolio/
 
 #### M1-02 · Componentes UI base
 
-- [ ] `Button` con variantes (primary, secondary, ghost)
-- [ ] `Card`, `Badge` (tecnologías) y `SectionTitle`
-- [ ] `Container` / `Section` con espaciado consistente
-- [ ] Set de íconos (lucide-react o react-icons)
+- [x] `Button` con variantes (primary, secondary, ghost)
+- [x] `Card`, `Badge` (tecnologías) y `SectionTitle`
+- [x] `Container` / `Section` con espaciado consistente
+- [x] Set de íconos (lucide-react o react-icons)
 
 #### M1-03 · Layout y navegación
 

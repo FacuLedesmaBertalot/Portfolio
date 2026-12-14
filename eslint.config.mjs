@@ -69,7 +69,14 @@ export default defineConfig([
       },
     },
     settings: {
-      'import-x/resolver-next': [createTypeScriptImportResolver()],
+      // `project` explícito: desde la raíz (lint-staged en el pre-commit) no hay un
+      // tsconfig.json propio y el alias `@/` de apps/web no se resolvería.
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver({
+          project: ['apps/*/tsconfig.json', 'packages/*/tsconfig.json'],
+          noWarnOnMultipleProjects: true,
+        }),
+      ],
     },
     rules: {
       ...designRules,
