@@ -107,10 +107,10 @@ portfolio/
 
 #### M1-03 · Layout y navegación
 
-- [ ] Navbar fija con links a cada sección y scroll suave
-- [ ] Menú hamburguesa en mobile
-- [ ] Resaltar la sección activa con IntersectionObserver
-- [ ] Footer con GitHub, LinkedIn y email
+- [x] Navbar fija con links a cada sección y scroll suave
+- [x] Menú hamburguesa en mobile
+- [x] Resaltar la sección activa con IntersectionObserver
+- [x] Footer con GitHub, LinkedIn y email
 
 #### M1-04 · Modo oscuro
 
@@ -332,10 +332,10 @@ portfolio/
 
 #### M9-01 · Configuración base de i18n
 
-- [ ] Instalar `i18next`, `react-i18next` e `i18next-browser-languagedetector`
+- [x] Instalar `i18next`, `react-i18next` e `i18next-browser-languagedetector`
 - [ ] Crear `src/locales/es/*.json` y `src/locales/en/*.json`, un namespace por sección (common, hero, about, stack, projects, certificates, contact)
-- [ ] Tipar las claves (declaración de módulo de i18next) para que TypeScript marque las claves inexistentes
-- [ ] Actualizar `<html lang>` cuando cambia el idioma
+- [x] Tipar las claves (declaración de módulo de i18next) para que TypeScript marque las claves inexistentes
+- [x] Actualizar `<html lang>` cuando cambia el idioma
 
 #### M9-02 · Selector de idioma
 

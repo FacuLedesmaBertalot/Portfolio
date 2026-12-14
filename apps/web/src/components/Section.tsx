@@ -12,7 +12,7 @@ export function Section({ id, title, children }: Readonly<SectionProps>) {
   const titleId = `${id}-title`
 
   return (
-    <section id={id} aria-labelledby={titleId} className="py-16 md:py-24">
+    <section id={id} aria-labelledby={titleId} className="scroll-mt-16 py-16 md:py-24">
       <Container>
         <SectionTitle id={titleId} className="mb-10 md:mb-14">
           {title}

@@ -1,0 +1,10 @@
+{
+  "brand": "Facundo Ledesma",
+  "skipToContent": "Skip to content",
+  "footer": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Send an email",
+    "rights": "© {{year}} Facundo Ledesma. All rights reserved."
+  }
+}
