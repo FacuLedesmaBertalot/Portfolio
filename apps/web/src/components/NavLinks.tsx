@@ -15,10 +15,9 @@ const linkClasses =
   'focus-visible:ring-2 focus-visible:ring-focus aria-[current=true]:font-medium ' +
   'aria-[current=true]:text-ink';
 
-// La sección activa lleva una barra además del color: no se comunica solo con color.
 const indicatorClasses =
   'after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full ' +
-  'after:bg-primary after:opacity-0 aria-[current=true]:after:opacity-100';
+  'after:bg-link after:opacity-0 aria-[current=true]:after:opacity-100';
 
 interface NavLinksProps {
   layout: NavLinksLayout;
