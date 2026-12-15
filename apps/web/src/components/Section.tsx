@@ -1,15 +1,15 @@
-import type { ReactNode } from 'react'
-import { Container } from '@/components/Container'
-import { SectionTitle } from '@/components/SectionTitle'
+import type { ReactNode } from 'react';
+import { Container } from '@/components/Container';
+import { SectionTitle } from '@/components/SectionTitle';
 
 interface SectionProps {
-  id: string
-  title: string
-  children: ReactNode
+  id: string;
+  title: string;
+  children: ReactNode;
 }
 
 export function Section({ id, title, children }: Readonly<SectionProps>) {
-  const titleId = `${id}-title`
+  const titleId = `${id}-title`;
 
   return (
     <section id={id} aria-labelledby={titleId} className="scroll-mt-16 py-16 md:py-24">
@@ -20,5 +20,5 @@ export function Section({ id, title, children }: Readonly<SectionProps>) {
         {children}
       </Container>
     </section>
-  )
+  );
 }

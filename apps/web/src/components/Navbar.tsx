@@ -1,19 +1,19 @@
-import { Menu, X } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/Button'
-import { Container } from '@/components/Container'
-import { NavLinks } from '@/components/NavLinks'
-import { navSections } from '@/data/navigation'
-import { useActiveSection } from '@/hooks/useActiveSection'
-import { useMobileMenu } from '@/hooks/useMobileMenu'
+import { Menu, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/Button';
+import { Container } from '@/components/Container';
+import { NavLinks } from '@/components/NavLinks';
+import { navSections } from '@/data/navigation';
+import { useActiveSection } from '@/hooks/useActiveSection';
+import { useMobileMenu } from '@/hooks/useMobileMenu';
 
-const MENU_ID = 'mobile-menu'
+const MENU_ID = 'mobile-menu';
 
 export function Navbar() {
-  const { t } = useTranslation()
-  const { t: tNav } = useTranslation('nav')
-  const activeId = useActiveSection(navSections)
-  const { open, toggle, close, buttonRef } = useMobileMenu()
+  const { t } = useTranslation();
+  const { t: tNav } = useTranslation('nav');
+  const activeId = useActiveSection(navSections);
+  const { open, toggle, close, buttonRef } = useMobileMenu();
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur">
@@ -51,5 +51,5 @@ export function Navbar() {
         </nav>
       )}
     </header>
-  )
+  );
 }

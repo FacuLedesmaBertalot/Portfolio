@@ -1,5 +1,5 @@
-import type { ComponentProps } from 'react'
-import { cx } from '@/lib/cx'
+import type { ComponentProps } from 'react';
+import { cx } from '@/lib/cx';
 
 export function Badge({ className, ...props }: ComponentProps<'span'>) {
   return (
@@ -10,5 +10,5 @@ export function Badge({ className, ...props }: ComponentProps<'span'>) {
       )}
       {...props}
     />
-  )
+  );
 }
