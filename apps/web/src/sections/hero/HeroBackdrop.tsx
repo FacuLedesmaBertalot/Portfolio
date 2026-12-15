@@ -1,0 +1,53 @@
+import { useRef, type RefObject } from 'react';
+import type { HeroRoleId } from '@/data/hero/heroRoles';
+import { usePointerParallax } from '@/hooks/motion/usePointerParallax';
+import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
+import { parallaxState, useScrollParallax } from '@/hooks/motion/useScrollParallax';
+import { MountainScene } from '@/sections/hero/scene/MountainScene';
+import { SkyMurk } from '@/sections/hero/scene/SkyMurk';
+
+// Cuánto se puede hundir una capa con el scroll. Solo se hunden (bajan): arriba de cada capa hay
+// cielo transparente y abajo sobran `SCENE.bleed` unidades, así que nunca se ve un corte.
+const SCROLL_RANGE = 360;
+
+interface HeroBackdropProps {
+  /** El elemento sobre el que el cursor mueve las capas. */
+  hostRef: RefObject<HTMLElement | null>;
+  role: HeroRoleId;
+  /** `false` congela la escena: animaciones y los dos parallax. */
+  running: boolean;
+}
+
+/**
+ * El fondo del Hero: un paisaje de montaña a la acuarela, con un volcán, una llanura de pasto seco
+ * y un cielo de ceniza y niebla espesa, como el de Mordor. El rol que se escribe cambia la luz: el frontend es amanecer y el backend, forja.
+ * Las capas se mueven con el cursor y, a distintas velocidades, con el scroll.
+ */
+export function HeroBackdrop({ hostRef, role, running }: Readonly<HeroBackdropProps>) {
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+  usePointerParallax(hostRef, sceneRef, running && !reduced);
+  useScrollParallax(sceneRef, {
+    state: parallaxState(reduced, running),
+    rest: 'page-top',
+    range: SCROLL_RANGE,
+  });
+
+  return (
+    <div
+      aria-hidden="true"
+      data-role={role}
+      data-running={running}
+      className="group pointer-events-none absolute inset-0 -z-10"
+    >
+      <div className="absolute inset-0 bg-linear-to-b from-cloud-300 via-cloud-100 via-50% to-sky-100 dark:from-cloud-950 dark:via-cloud-900 dark:to-sky-900" />
+      <div className="absolute inset-0 bg-linear-to-t from-sky-200 via-transparent to-transparent opacity-30 transition-opacity duration-700 group-data-[role=frontend]:opacity-80 group-data-[role=backend]:opacity-0 dark:from-sky-800" />
+      <div ref={sceneRef} className="absolute inset-0">
+        <SkyMurk />
+        <MountainScene />
+      </div>
+      <div className="absolute inset-0 bg-radial-[ellipse_110%_55%_at_45%_40%] from-canvas via-canvas/90 to-transparent lg:bg-radial-[ellipse_46%_46%_at_27%_50%] dark:hidden" />
+      <div className="absolute inset-0 bg-grain opacity-[0.07] [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)] dark:opacity-[0.09] dark:invert" />
+    </div>
+  );
+}
