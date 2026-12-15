@@ -1,7 +1,7 @@
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next';
 
 export function SkipLink() {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <a
@@ -10,5 +10,5 @@ export function SkipLink() {
     >
       {t('skipToContent')}
     </a>
-  )
+  );
 }

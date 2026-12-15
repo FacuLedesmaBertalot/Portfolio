@@ -114,9 +114,9 @@ portfolio/
 
 #### M1-04 · Modo oscuro
 
-- [ ] Toggle claro/oscuro con la variante `dark:` de Tailwind
-- [ ] Respetar `prefers-color-scheme` y guardar la elección en localStorage
-- [ ] Revisar contraste en ambos modos
+- [x] Toggle claro/oscuro con la variante `dark:` de Tailwind
+- [x] Respetar `prefers-color-scheme` y guardar la elección en localStorage
+- [x] Revisar contraste en ambos modos
 
 ### Módulo 2 — Sobre mí
 

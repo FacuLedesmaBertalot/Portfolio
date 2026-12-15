@@ -4,4 +4,4 @@ export default {
   rules: {
     'scope-enum': [2, 'always', ['web', 'api', 'shared', 'ci', 'deps', 'deps-dev']],
   },
-}
+};

@@ -1,16 +1,16 @@
 // Configuración compartida de ESLint para todo el monorepo (flat config).
 // Cada workspace corre `eslint .` y ESLint sube hasta este archivo.
-import js from '@eslint/js'
-import { defineConfig } from 'eslint/config'
-import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
-import prettier from 'eslint-config-prettier/flat'
-import importX from 'eslint-plugin-import-x'
-import jsxA11y from 'eslint-plugin-jsx-a11y'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
-import sonarjs from 'eslint-plugin-sonarjs'
-import globals from 'globals'
-import tseslint from 'typescript-eslint'
+import js from '@eslint/js';
+import { defineConfig } from 'eslint/config';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
+import prettier from 'eslint-config-prettier/flat';
+import importX from 'eslint-plugin-import-x';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
+import sonarjs from 'eslint-plugin-sonarjs';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 // Reglas que empujan hacia SOLID y DRY. Ninguna regla de lint garantiza un buen diseño:
 // marcan los síntomas (archivos y funciones enormes, duplicación, ciclos) y el resto se
@@ -46,7 +46,7 @@ const designRules = {
   'sonarjs/no-duplicated-branches': 'error',
   'sonarjs/no-identical-expressions': 'error',
   'import-x/no-duplicates': 'error',
-}
+};
 
 export default defineConfig([
   { ignores: ['**/dist/**', '**/build/**', '**/coverage/**', '**/node_modules/**'] },
@@ -116,6 +116,12 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
 
+  // Scripts clásicos que el navegador carga tal cual, sin pasar por Vite (apps/web/public)
+  {
+    files: ['apps/web/public/**/*.js'],
+    languageOptions: { globals: globals.browser, sourceType: 'script' },
+  },
+
   // Datos tipados (proyectos, certificados, skills): crecen con el contenido, no con la lógica
   {
     files: ['apps/web/src/data/**/*.ts'],
@@ -134,4 +140,4 @@ export default defineConfig([
 
   // Siempre al final: apaga las reglas de formato que chocan con Prettier
   prettier,
-])
+]);

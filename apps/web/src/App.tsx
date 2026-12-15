@@ -1,6 +1,6 @@
-import { Footer } from '@/components/Footer'
-import { Navbar } from '@/components/Navbar'
-import { SkipLink } from '@/components/SkipLink'
+import { Footer } from '@/components/Footer';
+import { Navbar } from '@/components/Navbar';
+import { SkipLink } from '@/components/SkipLink';
 
 export default function App() {
   return (
@@ -13,5 +13,5 @@ export default function App() {
       </main>
       <Footer />
     </div>
-  )
+  );
 }

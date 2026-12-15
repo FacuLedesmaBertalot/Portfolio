@@ -1,23 +1,23 @@
-import { Mail } from 'lucide-react'
-import type { ComponentType } from 'react'
-import { useTranslation } from 'react-i18next'
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa6'
-import { Container } from '@/components/Container'
-import { socialLinks, type SocialId } from '@/data/social'
+import { Mail } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { useTranslation } from 'react-i18next';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
+import { Container } from '@/components/Container';
+import { socialLinks, type SocialId } from '@/data/social';
 
 const icons: Record<SocialId, ComponentType<{ size: number; 'aria-hidden': true }>> = {
   github: FaGithub,
   linkedin: FaLinkedinIn,
   email: Mail,
-}
+};
 
 const linkClasses =
   'grid size-11 place-items-center rounded-md text-ink-muted transition-colors duration-150 ' +
   'hover:bg-sunken hover:text-ink focus-visible:outline-none focus-visible:ring-2 ' +
-  'focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas'
+  'focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas';
 
 export function Footer() {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <footer className="border-t border-line">
@@ -27,7 +27,7 @@ export function Footer() {
         </p>
         <ul className="flex items-center gap-1">
           {socialLinks.map(({ id, href }) => {
-            const Icon = icons[id]
+            const Icon = icons[id];
             return (
               <li key={id}>
                 <a
@@ -39,10 +39,10 @@ export function Footer() {
                   <Icon size={20} aria-hidden />
                 </a>
               </li>
-            )
+            );
           })}
         </ul>
       </Container>
     </footer>
-  )
+  );
 }

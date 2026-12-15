@@ -1,6 +1,9 @@
 {
   "brand": "Facundo Ledesma",
   "skipToContent": "Saltar al contenido",
+  "theme": {
+    "toggle": "Modo oscuro"
+  },
   "footer": {
     "github": "GitHub",
     "linkedin": "LinkedIn",

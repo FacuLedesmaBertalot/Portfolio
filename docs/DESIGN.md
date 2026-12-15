@@ -9,7 +9,7 @@ Un portfolio claro, aireado y técnico, sin ruido. Tres colores con roles fijos 
 - **Cloudy White** es el fondo y los neutros, con un tinte frío (no grises puros).
 - **Sky Blue** es el color de la acción: botones primarios, links y foco.
 - **Amber Red** es el acento y se usa poco: el cursor del typewriter, el botón de CV y detalles puntuales. Si aparece en todos lados, deja de acentuar.
-- El modo claro es la base. El oscuro se compone aparte (no es el claro invertido) y se activa en M1-04.
+- El modo claro es la base. El oscuro se compone aparte (no es el claro invertido) y se activa con la clase `dark` en `<html>` (M1-04, ver "Modo oscuro").
 
 Referencias de criterio: las skills `impeccable`, `design-taste-frontend` y `emil-design-eng`, con sus listas de cosas a evitar (eyebrows sobre los títulos, tarjetas iguales como estructura de página, texto con degradé, sombras duras, íconos que son emoji).
 
@@ -54,11 +54,22 @@ Los componentes usan solo estos nombres (`bg-canvas`, `text-ink`, `bg-primary`..
 | `line-strong` sobre `canvas` (borde de control) | 3.8   | 4.9    |
 | `focus` sobre `canvas`                          | 5.7   | 11.7   |
 
+Los mismos pares sobre `surface` (tarjetas) y `sunken` (franjas, hover) también cumplen en ambos modos, salvo uno: `accent` como texto sobre `sunken` en claro da 4.46. Todos se revisaron con WCAG 2.x al cerrar M1-04.
+
 Reglas que salen de esa tabla:
 
 - `sky-400` es un fondo de botón, nunca un color de texto: sobre `canvas` da 2.5, no alcanza. El texto azul es `link` (`sky-700`).
+- `primary` sobre `canvas` en claro da 1.95: sirve de fondo de un botón con texto, no como línea o indicador suelto. Un indicador de estado usa `link`.
+- `accent` no se usa como texto sobre `sunken` en modo claro (4.46). Sobre `canvas` y `surface` sí.
 - `line` es decorativo (1.4). El borde de un input o un botón secundario usa `line-strong`.
 - No comunicar nada solo con color: un estado lleva además texto o ícono.
+
+### Modo oscuro
+
+- **Activación:** la clase `dark` en `<html>` remapea los roles (`theme.css`); los componentes no repiten estilos con `dark:`. La variante `dark:` de Tailwind existe (`@custom-variant`) para el caso raro de un estilo que no sea un rol.
+- **Qué tema se usa:** la elección guardada en `localStorage` (clave `theme`, valores `light` o `dark`); si nunca eligió, `prefers-color-scheme`, y mientras no elija sigue los cambios del sistema.
+- **Sin parpadeo:** `public/theme-init.js` (un script clásico y bloqueante, cargado desde el `<head>`) aplica la clase antes del primer pintado. No es un módulo porque se diferiría y volvería el parpadeo. Su lógica es la misma que `lib/theme.ts`: si cambia una, cambia la otra. `index.html` no lleva código, solo referencias.
+- **Botón:** `ThemeToggle` en la navbar, visible también en mobile. Es un botón de estado: el nombre no cambia ("Modo oscuro") y `aria-pressed` indica si está activo. El ícono muestra la acción (luna en claro, sol en oscuro).
 
 ## Tipografía
 
