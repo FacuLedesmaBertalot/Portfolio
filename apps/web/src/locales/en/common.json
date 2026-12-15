@@ -4,10 +4,12 @@
   "theme": {
     "toggle": "Dark mode"
   },
-  "footer": {
+  "social": {
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "email": "Send an email",
+    "email": "Send an email"
+  },
+  "footer": {
     "rights": "© {{year}} Facundo Ledesma. All rights reserved."
   }
 }
