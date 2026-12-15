@@ -26,13 +26,13 @@ portfolio/
 │  │  ├─ public/cv/        # CV en PDF (ES / EN)
 │  │  ├─ public/certs/     # imágenes o PDFs de certificados
 │  │  └─ src/
-│  │     ├─ components/    # UI reutilizable (Button, Card, Badge...)
-│  │     ├─ sections/      # Hero, About, Stack, Projects, Certificates, Contact
-│  │     ├─ data/          # projects.ts, certificates.ts, skills.ts
+│  │     ├─ components/    # UI reutilizable, en subcarpetas: ui/, layout/, toggles/, scene/, typewriter/
+│  │     ├─ sections/      # una carpeta por sección: hero/ (con hero/scene/), about/, stack/...
+│  │     ├─ data/          # por tema: site/ (nav, social, cv), hero/, about/, projects.ts, certificates.ts, skills.ts
 │  │     ├─ locales/       # es/*.json, en/*.json
 │  │     ├─ types/         # Project, Certificate, Skill, SkillGroup
-│  │     ├─ hooks/
-│  │     └─ lib/           # api client, utils
+│  │     ├─ hooks/         # layout/, motion/, typewriter/
+│  │     └─ lib/           # ui/, scene/, typewriter/, i18n.ts, theme.ts; api client, utils
 │  └─ api/                 # Node + Express + TS
 │     └─ src/
 │        ├─ routes/        # contact.routes.ts, health.routes.ts
@@ -46,6 +46,8 @@ portfolio/
 ├─ docker-compose.yml
 └─ package.json            # npm workspaces
 ```
+
+**Convención de carpetas en `apps/web/src`:** dentro de `components/`, `hooks/`, `data/`, `lib/` y `sections/` los archivos se agrupan en subcarpetas por tema (por ejemplo `components/ui/` o `hooks/motion/`), no se dejan sueltos. Un archivo nuevo va a la subcarpeta de lo que está relacionado; si no hay ninguna, se crea. Los imports usan siempre el alias `@/` con la ruta completa.
 
 ## 2. Organización en GitHub
 
@@ -122,16 +124,23 @@ portfolio/
 
 #### M2-01 · Hero
 
-- [ ] Nombre, rol (Desarrollador Full-Stack) y una frase corta
-- [ ] Foto o avatar optimizado (WebP, dimensiones fijas)
-- [ ] Botones "Ver proyectos" y "Descargar CV"
-- [ ] Links a GitHub y LinkedIn
+- [x] Nombre, rol (Desarrollador Full-Stack) y una frase corta
+- [x] ~~Foto o avatar optimizado (WebP, dimensiones fijas)~~ Descartado: el Hero es tipográfico, con el typewriter como protagonista y un paisaje animado de fondo (la terminal decorativa pasó a Sobre mí)
+- [x] Botones "Ver proyectos" y "Descargar CV" (el de CV queda armado y oculto hasta M5: `data/site/cv.ts`)
+- [x] Links a GitHub y LinkedIn
+- [x] Paisaje de fondo a la acuarela, inspirado en el estilo de Alan Lee (ilustración original, no una copia): roca con pluma, niebla y llanura de pasto ocre
+- [x] Parallax multicapa al hacer scroll en el Hero, junto con el del cursor, y la primitiva reutilizable para el resto de las secciones (`useScrollParallax`, `ParallaxScene` y `ParallaxLayer`)
+
+> Parallax multicapa al scroll: cada sección que tenga fondo decorativo lo declara con `ParallaxScene` (reglas en DESIGN.md, "Parallax multicapa al hacer scroll"). Solo el fondo se mueve; el contenido nunca.
+> Decisión de Facundo: a medida que se sumen las secciones, cada una tendrá su propia escena del Señor de los Anillos (mismo estilo acuarela y misma paleta que el Hero). Cada escena se define cuando se arma su módulo; no se dibujan por adelantado.
 
 #### M2-02 · Sección Sobre mí
 
 - [ ] Redactar la bio
 - [ ] Formación (UNCo) y experiencia
 - [ ] Layout texto + imagen responsive
+- [ ] Mostrar la terminal decorativa que ya está armada (`components/typewriter/TerminalWindow`, textos en `about.terminal`); se dispara con `ready` al entrar en pantalla
+- [ ] Fondo con parallax multicapa al scroll (`ParallaxScene`), sutil y solo decorativo
 
 > El stack técnico (antes M2-03) pasó a ser el Módulo 10, con sección propia. Los códigos M2-01, M2-02 y M2-04 no cambian.
 
@@ -163,6 +172,7 @@ portfolio/
 - [ ] Filtro por tecnología o categoría
 - [ ] Destacados primero
 - [ ] Mensaje cuando un filtro no devuelve resultados
+- [ ] Fondo de la sección con parallax multicapa al scroll (`ParallaxScene`), sin mover las tarjetas
 
 #### M3-04 · Detalle de proyecto (opcional)
 
@@ -194,6 +204,7 @@ portfolio/
 - [ ] Ordenar por fecha (más reciente primero)
 - [ ] Filtro por emisor o tema
 - [ ] "Ver más" si hay muchos certificados
+- [ ] Fondo de la sección con parallax multicapa al scroll (`ParallaxScene`), sin mover la lista
 
 #### M4-04 · Visor
 
@@ -214,6 +225,7 @@ portfolio/
 - [ ] `<a href="/cv/..." download>` en el hero y en la navbar
 - [ ] Descarga la versión del idioma activo
 - [ ] Ícono y texto accesible
+- [ ] Franja del CV con parallax multicapa al scroll (`ParallaxScene`), si no le quita protagonismo al botón
 
 #### M5-03 · Métricas de descargas (opcional)
 
@@ -236,6 +248,7 @@ portfolio/
 - [ ] Errores inline debajo de cada campo
 - [ ] Estados: enviando, éxito y error
 - [ ] Deshabilitar el botón mientras envía
+- [ ] Fondo de Contacto con parallax multicapa al scroll (`ParallaxScene`), sin mover el formulario
 
 #### M6-03 · Endpoint en la API
 
@@ -288,6 +301,7 @@ portfolio/
 
 - [ ] Revisar en 360 px, tablet y desktop
 - [ ] Probar en Chrome, Firefox y un navegador móvil
+- [ ] Probar los dos parallax y las animaciones del Hero en Safari, Firefox y un móvil real (táctil), y medir el scroll en un teléfono de gama media
 
 ### Módulo 8 — Deploy y CI/CD
 
@@ -400,6 +414,7 @@ portfolio/
 - [ ] Títulos y textos con `t('stack.*')` en español e inglés
 - [ ] Link "Stack" en la navbar y el menú mobile, con ancla y resaltado de sección activa
 - [ ] Ubicarla entre Sobre mí y Proyectos
+- [ ] Fondo de la sección con parallax multicapa al scroll (`ParallaxScene`)
 
 #### M10-04 · Tests y accesibilidad del stack
 
