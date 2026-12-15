@@ -1,0 +1,17 @@
+{
+  "name": "Facundo Ledesma Bertalot",
+  "nameDraft": "Facundo Ledesma Bertalpt",
+  "role": {
+    "fullstack": "Desarrollador Full-Stack",
+    "backend": "Desarrollador Backend",
+    "frontend": "Desarrollador Frontend"
+  },
+  "tagline": "Diseño y construyo aplicaciones web completas, del servidor a la interfaz.",
+  "projects": "Ver proyectos",
+  "cv": "Descargar CV",
+  "profiles": "Perfiles en línea",
+  "motion": {
+    "pause": "Pausar las animaciones",
+    "resume": "Reanudar las animaciones"
+  }
+}
