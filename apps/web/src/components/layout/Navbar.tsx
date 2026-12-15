@@ -7,6 +7,8 @@ import { ThemeToggle } from '@/components/toggles/ThemeToggle';
 import { navSections } from '@/data/site/navigation';
 import { useActiveSection } from '@/hooks/layout/useActiveSection';
 import { useMobileMenu } from '@/hooks/layout/useMobileMenu';
+import { cx } from '@/lib/ui/cx';
+import { focusRing } from '@/lib/ui/focusRing';
 
 const MENU_ID = 'mobile-menu';
 
@@ -21,7 +23,7 @@ export function Navbar() {
       <Container className="flex h-16 items-center justify-between">
         <a
           href="#top"
-          className="rounded-md font-display text-xl font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+          className={cx('rounded-md font-display text-xl font-semibold text-ink', focusRing)}
         >
           {t('brand')}
         </a>
