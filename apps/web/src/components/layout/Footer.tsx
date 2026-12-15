@@ -2,8 +2,8 @@ import { Mail } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
-import { Container } from '@/components/Container';
-import { socialLinks, type SocialId } from '@/data/social';
+import { Container } from '@/components/ui/Container';
+import { socialLinks, type SocialId } from '@/data/site/social';
 
 const icons: Record<SocialId, ComponentType<{ size: number; 'aria-hidden': true }>> = {
   github: FaGithub,

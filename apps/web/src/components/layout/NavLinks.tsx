@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { navSections } from '@/data/navigation';
-import { cx } from '@/lib/cx';
+import { navSections } from '@/data/site/navigation';
+import { cx } from '@/lib/ui/cx';
 
 export type NavLinksLayout = 'bar' | 'stack';
 

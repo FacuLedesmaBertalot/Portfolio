@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Container } from '@/components/Container';
-import { SectionTitle } from '@/components/SectionTitle';
+import { Container } from '@/components/ui/Container';
+import { SectionTitle } from '@/components/ui/SectionTitle';
 
 interface SectionProps {
   id: string;

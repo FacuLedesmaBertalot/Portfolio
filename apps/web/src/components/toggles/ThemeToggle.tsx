@@ -1,7 +1,7 @@
 import { Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/Button';
-import { useTheme } from '@/hooks/useTheme';
+import { Button } from '@/components/ui/Button';
+import { useTheme } from '@/hooks/layout/useTheme';
 
 /** Alterna claro/oscuro. Es un botón de estado: el nombre no cambia, `aria-pressed` sí. */
 export function ThemeToggle({ className }: Readonly<{ className?: string }>) {

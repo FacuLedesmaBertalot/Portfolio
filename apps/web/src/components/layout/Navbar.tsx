@@ -1,12 +1,12 @@
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/Button';
-import { Container } from '@/components/Container';
-import { NavLinks } from '@/components/NavLinks';
-import { ThemeToggle } from '@/components/ThemeToggle';
-import { navSections } from '@/data/navigation';
-import { useActiveSection } from '@/hooks/useActiveSection';
-import { useMobileMenu } from '@/hooks/useMobileMenu';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/ui/Container';
+import { NavLinks } from '@/components/layout/NavLinks';
+import { ThemeToggle } from '@/components/toggles/ThemeToggle';
+import { navSections } from '@/data/site/navigation';
+import { useActiveSection } from '@/hooks/layout/useActiveSection';
+import { useMobileMenu } from '@/hooks/layout/useMobileMenu';
 
 const MENU_ID = 'mobile-menu';
 
