@@ -116,6 +116,12 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
 
+  // Scripts clásicos que el navegador carga tal cual, sin pasar por Vite (apps/web/public)
+  {
+    files: ['apps/web/public/**/*.js'],
+    languageOptions: { globals: globals.browser, sourceType: 'script' },
+  },
+
   // Datos tipados (proyectos, certificados, skills): crecen con el contenido, no con la lógica
   {
     files: ['apps/web/src/data/**/*.ts'],
