@@ -5,7 +5,6 @@ import { defaultLanguage, defaultNS, resources, supportedLanguages } from '@/loc
 
 const i18n = createInstance();
 
-// Mantiene `<html lang>` en sincronía con el idioma activo (accesibilidad y SEO).
 i18n.on('languageChanged', (language) => {
   document.documentElement.lang = language;
 });

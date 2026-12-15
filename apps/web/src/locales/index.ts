@@ -3,7 +3,6 @@ import enNav from './en/nav.json';
 import esCommon from './es/common.json';
 import esNav from './es/nav.json';
 
-// Un namespace por sección. Las claves de `es` son la fuente de los tipos (ver i18next.d.ts).
 export const resources = {
   es: { common: esCommon, nav: esNav },
   en: { common: enCommon, nav: enNav },
