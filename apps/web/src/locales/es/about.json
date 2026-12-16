@@ -1,4 +1,13 @@
 {
+  "bio": {
+    "origin": "Llegué a la programación por curiosidad: quería entender cómo funcionan las aplicaciones y el software en general, y la lógica que hay detrás.",
+    "today": "Me formé en desarrollo web en la Universidad Nacional del Comahue y hoy trabajo como desarrollador frontend en Talently Lab.",
+    "goal": "Busco trabajo en desarrollo de software. Cuando no estoy programando, me gusta ver películas."
+  },
+  "experience": "Experiencia",
+  "education": "Formación",
+  "present": "actualidad",
+  "photoAlt": "Foto de Facundo Ledesma Bertalot",
   "terminal": {
     "whoami": "Desarrollador Full-Stack",
     "stack": "React · TypeScript · Node.js · Tailwind",
