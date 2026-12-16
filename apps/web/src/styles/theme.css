@@ -38,6 +38,11 @@
   --color-amber-800: #821d07;
   --color-amber-900: #551a0f;
 
+  /* Color: llama (solo el Ojo de Barad-dûr). Naranja encendido; nunca un rol de la UI. */
+  --color-flame-300: #ffd23f;
+  --color-flame-400: #ffab0f;
+  --color-flame-500: #ff7a00;
+
   /* Color: ocre (solo la ilustración del Hero: el pasto seco del primer plano). Es el hermano
      cálido del ámbar, en OKLCH con tono 80 y poco croma; nunca un rol de la UI. */
   --color-ochre-100: #f9edd9;
@@ -129,6 +134,20 @@
   --animate-pulse-glow: pulse-glow 3.4s ease-in-out infinite alternate;
   --animate-smoke: smoke var(--smoke-duration, 10s) ease-out var(--smoke-delay, 0s) infinite;
   --animate-ember: ember var(--ember-duration, 6s) ease-out var(--ember-delay, 0s) infinite;
+
+  /* El Ojo de Sobre mí: la pupila mira de un lado al otro, se detiene y vuelve. */
+  --animate-eye-scan: eye-scan 11s ease-in-out infinite alternate;
+
+  @keyframes eye-scan {
+    0%,
+    30% {
+      transform: translateX(-7px) scaleX(0.85);
+    }
+    70%,
+    100% {
+      transform: translateX(7px) scaleX(1.15);
+    }
+  }
 
   @keyframes drift {
     from {
