@@ -1,6 +1,7 @@
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { SkipLink } from '@/components/layout/SkipLink';
+import { SceneStage } from '@/components/scene/relay/SceneStage';
 import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
 import { useSmoothScroll } from '@/hooks/motion/useSmoothScroll';
 import { Hero } from '@/sections/hero/Hero';
@@ -9,12 +10,14 @@ export default function App() {
   useSmoothScroll(!usePrefersReducedMotion());
 
   return (
-    <div id="top" className="flex min-h-svh flex-col">
+    <div id="top" className="isolate flex min-h-svh flex-col">
       <SkipLink />
       <Navbar />
-      <main id="main" className="flex-1">
-        <Hero />
-      </main>
+      <SceneStage>
+        <main id="main" className="flex-1">
+          <Hero />
+        </main>
+      </SceneStage>
       <Footer />
     </div>
   );

@@ -7,7 +7,7 @@ export function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line bg-canvas">
       <Container className="flex flex-col items-center justify-between gap-4 py-8 sm:flex-row">
         <p className="text-center text-sm text-ink-muted sm:text-left">
           {t('footer.rights', { year: new Date().getFullYear() })}

@@ -8,6 +8,7 @@ import {
   shadeHatch,
   shadowFace,
   volcano,
+  volcanoEdge,
 } from '@/lib/scene/mountainScene';
 
 /**
@@ -19,7 +20,7 @@ export function VolcanoBody() {
   return (
     <g>
       <path d={volcano} fill="url(#hero-rock)" />
-      <g clipPath="url(#hero-rock-clip)">
+      <g clipPath="url(#hero-rock-clip)" mask="url(#hero-foot-mask)">
         <path d={rockWarmth} className="fill-ochre-300/35 dark:fill-ochre-900/40" />
         <path d={rockShade} className="fill-cloud-400/30 dark:fill-cloud-950/35" />
         <path d={couloirs} className="fill-cloud-500/30 dark:fill-cloud-950/50" />
@@ -48,7 +49,7 @@ export function VolcanoBody() {
       </g>
       {/* El borde: el agua se junta en el filo y lo oscurece, como en una aguada. */}
       <path
-        d={volcano}
+        d={volcanoEdge}
         fill="none"
         strokeWidth="1.4"
         strokeLinejoin="round"

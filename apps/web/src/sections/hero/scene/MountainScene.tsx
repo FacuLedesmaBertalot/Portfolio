@@ -5,9 +5,11 @@ import {
   LAYERS,
   midHatch,
   midRange,
+  VOLCANO_FOOT,
 } from '@/lib/scene/mountainScene';
+import { relayAnchor } from '@/lib/scene/relay/relayAttrs';
 import { farMist, flankClouds, lowMist, peakClouds, skyClouds } from '@/lib/scene/sceneAtmosphere';
-import { Clouds, Mist } from '@/sections/hero/scene/SceneAtmosphere';
+import { Clouds, Mist } from '@/components/scene/SceneAtmosphere';
 import { SceneDefs } from '@/sections/hero/scene/SceneDefs';
 import { SceneGround } from '@/sections/hero/scene/SceneGround';
 import { SceneLayer } from '@/sections/hero/scene/SceneLayer';
@@ -70,6 +72,7 @@ export function MountainScene() {
       </SceneLayer>
       <SceneLayer layer={LAYERS.volcano}>
         <VolcanoBody />
+        <circle {...relayAnchor} cx={VOLCANO_FOOT.x} cy={VOLCANO_FOOT.y} r="1" fill="none" />
       </SceneLayer>
       <SceneLayer layer={LAYERS.volcano}>
         <Mist bands={lowMist} />
