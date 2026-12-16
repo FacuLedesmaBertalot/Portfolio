@@ -70,26 +70,77 @@ function toPath(line: readonly Point[]): string {
   return line.map(([x, y]) => `${String(x)} ${String(y)}`).join(' L');
 }
 
+/** Una línea abierta con los puntos dados: un trazo de pluma. */
+export function polyline(line: readonly Point[]): string {
+  return `M${toPath(line)}`;
+}
+
 /** Un polígono cerrado con los puntos dados. */
 export function closed(line: readonly Point[]): string {
   return `M${toPath(line)} Z`;
 }
 
+/** Hasta dónde llega una cresta: el piso y los dos costados, en unidades del `viewBox`. */
+export interface RidgeFrame {
+  floor: number;
+  left: number;
+  right: number;
+  /**
+   * Sigue plana este tramo más allá de cada punta de la línea y después baja en pendiente hasta
+   * el piso. Sin `taper` sigue plana hasta los costados del marco.
+   */
+  taper?: number;
+}
+
+/** El marco del paisaje del Hero: sobra `bleed` a cada lado y por debajo. */
+const LANDSCAPE_FRAME: RidgeFrame = {
+  floor: SCENE.height + SCENE.bleed,
+  left: -SCENE.bleed,
+  right: SCENE.width + SCENE.bleed,
+};
+
 /**
- * Una cresta como polígono que se apoya en el piso. Se extiende `bleed` unidades a cada lado y
- * por debajo, para que el parallax nunca deje ver el corte de la capa.
+ * Sigue una línea a cada costado con su reflejo (`copies` veces): la silueta continúa con picos
+ * parecidos en vez de cortarse o seguir plana. Lo que se agrega queda fuera del lienzo.
  */
-export function ridge(line: readonly Point[]): string {
+export function mirrored(line: readonly Point[], copies: number): Point[] {
+  const first = line.at(0);
+  const last = line.at(-1);
+  if (!first || !last) return [];
+  const width = last[0] - first[0];
+  const tiles = Array.from({ length: copies * 2 + 1 }, (_, index) => {
+    const shift = (index - copies) * width;
+    if ((index - copies) % 2 === 0) return line.map(([x, y]): Point => [x + shift, y]);
+    return line.map(([x, y]): Point => [first[0] + last[0] + shift - x, y]).reverse();
+  });
+  return tiles.flat();
+}
+
+/**
+ * El tramo vertical de una aguada (`Wash`) que pinta una cresta: de su punto más alto a `floor`.
+ * Fijarlo permite estirar la cresta hacia abajo sin cambiar cómo se ve la aguada.
+ */
+export function washSpan(line: readonly Point[], floor: number): readonly [number, number] {
+  return [Math.min(...line.map(([, y]) => y)), floor];
+}
+
+/**
+ * Una cresta como polígono que se apoya en el piso. Se extiende más allá del lienzo a cada lado y
+ * por debajo (`frame`), para que el parallax nunca deje ver el corte de la capa.
+ */
+export function ridge(line: readonly Point[], frame: RidgeFrame = LANDSCAPE_FRAME): string {
   const first = line.at(0);
   const last = line.at(-1);
   if (!first || !last) return '';
-  const floor = SCENE.height + SCENE.bleed;
-  const right = SCENE.width + SCENE.bleed;
+  const { floor, left, right, taper } = frame;
+  if (taper === undefined) {
+    return closed([[left, floor], [left, first[1]], ...line, [right, last[1]], [right, floor]]);
+  }
   return closed([
-    [-SCENE.bleed, floor],
-    [-SCENE.bleed, first[1]],
+    [left, floor],
+    [first[0] - taper, first[1]],
     ...line,
-    [right, last[1]],
+    [last[0] + taper, last[1]],
     [right, floor],
   ]);
 }

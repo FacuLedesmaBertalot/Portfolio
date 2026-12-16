@@ -61,6 +61,8 @@ export const flankClouds: readonly CloudBank[] = [
 export interface MistBand extends Drifting {
   y: number;
   height: number;
+  /** De dónde a dónde va la banda, en x. Por defecto, el ancho del paisaje del Hero con sobra. */
+  span?: readonly [start: number, end: number];
 }
 
 /** Bandas de niebla que tapan la base de las montañas lejanas. */
@@ -74,18 +76,18 @@ export const lowMist: readonly MistBand[] = [
 ];
 
 const MIST_STEP = 210;
-const MIST_START = -320;
-const MIST_END = 1760;
+const MIST_SPAN = [-320, 1760] as const;
 
 /**
  * Una banda de niebla como una fila de manchas anchas que se pisan, de alto y largo distintos:
  * se lee como una pincelada de agua y no como un rectángulo. Sobra a los costados para que el
  * vaivén nunca muestre el borde.
  */
-export function mistBlobs({ y, height }: MistBand) {
-  const count = Math.ceil((MIST_END - MIST_START) / MIST_STEP);
+export function mistBlobs({ y, height, span = MIST_SPAN }: MistBand) {
+  const [start, end] = span;
+  const count = Math.ceil((end - start) / MIST_STEP);
   return Array.from({ length: count }, (_, index) => ({
-    cx: MIST_START + index * MIST_STEP,
+    cx: start + index * MIST_STEP,
     cy: y + height / 2 + ((index * 37) % 17) - 8,
     rx: 190 + ((index * 53) % 90),
     ry: (height / 2) * (0.75 + ((index * 29) % 7) / 20),

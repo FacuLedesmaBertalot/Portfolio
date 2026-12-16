@@ -1,8 +1,9 @@
 import { Download } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Container } from '@/components/ui/Container';
+import { ScenePlace } from '@/components/scene/relay/ScenePlace';
 import { MotionToggle } from '@/components/toggles/MotionToggle';
 import { SocialLink } from '@/components/ui/SocialLink';
 import { cv } from '@/data/site/cv';
@@ -12,10 +13,13 @@ import { useHeroSequence } from '@/hooks/typewriter/useHeroSequence';
 import { useInView } from '@/hooks/motion/useInView';
 import { usePageVisible } from '@/hooks/motion/usePageVisible';
 import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
+import { useSceneryMotion } from '@/hooks/scene/sceneStageContext';
 import { cx } from '@/lib/ui/cx';
-import { HeroBackdrop } from '@/sections/hero/HeroBackdrop';
+import { HeroBackdrop, HeroVeil } from '@/sections/hero/HeroBackdrop';
 import { HeroTitle } from '@/sections/hero/HeroTitle';
+import { SCENE_HEIGHT } from '@/sections/hero/scene/sceneHeight';
 
+const SECTION_ID = 'hero';
 const TITLE_ID = 'hero-title';
 const PROJECTS_HREF = '#projects' satisfies `#${NavSectionId}`;
 
@@ -35,17 +39,24 @@ export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef);
   const pageVisible = usePageVisible();
-  const [userPaused, setUserPaused] = useState(false);
+  const { paused: userPaused, togglePaused } = useSceneryMotion();
   const paused = userPaused || !inView || !pageVisible;
   const { name, role, roleId } = useHeroSequence({ paused });
 
   return (
     <section
       ref={sectionRef}
+      id={SECTION_ID}
       aria-labelledby={TITLE_ID}
-      className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden pt-16 pb-(--scene-h) [--scene-h:clamp(14rem,40vw,26rem)] md:pt-24 lg:pb-24"
+      className={cx(
+        'relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden pt-16 pb-(--scene-h) md:pt-24 lg:pb-24',
+        SCENE_HEIGHT,
+      )}
     >
-      <HeroBackdrop hostRef={sectionRef} role={roleId} running={!paused} />
+      <ScenePlace id="mount-doom">
+        <HeroBackdrop hostRef={sectionRef} role={roleId} running={!userPaused && pageVisible} />
+      </ScenePlace>
+      <HeroVeil />
       <Container>
         <div className="lg:w-3/5">
           <HeroTitle titleId={TITLE_ID} name={name} role={role} />
@@ -70,14 +81,7 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            {!reduced && (
-              <MotionToggle
-                paused={userPaused}
-                onToggle={() => {
-                  setUserPaused((value) => !value);
-                }}
-              />
-            )}
+            {!reduced && <MotionToggle paused={userPaused} onToggle={togglePaused} />}
           </div>
         </div>
       </Container>

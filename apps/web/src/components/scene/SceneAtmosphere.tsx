@@ -16,6 +16,12 @@ const DRIFT = animated('animate-drift');
 const REVERSE = '[--drift-direction:alternate-reverse]';
 
 /**
+ * El prefijo de los degradés que pinta cada escena (`hero` o `about`): `<prefijo>-mist`,
+ * `<prefijo>-cloud-lit`, `<prefijo>-murk-ash`... Cada escena define los suyos.
+ */
+type Defs = 'hero' | 'about';
+
+/**
  * Lo que va y viene despacio. El vaivén va en su propio `g`: la animación CSS pisaría el
  * `transform` de SVG que ubica a cada pieza.
  */
@@ -27,11 +33,16 @@ function Drift({ duration, reverse, children }: Readonly<Drifting & { children: 
   );
 }
 
+interface CloudsProps {
+  banks: readonly CloudBank[];
+  defs?: Defs;
+}
+
 /**
  * Nubes: cada una es un racimo de manchas suaves (la panza gris abajo, el borde claro arriba).
  * La posición va en un `g` y el vaivén en otro.
  */
-export function Clouds({ banks }: Readonly<{ banks: readonly CloudBank[] }>) {
+export function Clouds({ banks, defs = 'hero' }: Readonly<CloudsProps>) {
   return (
     <g>
       {banks.map(({ x, y, scale, duration, reverse }) => (
@@ -47,7 +58,7 @@ export function Clouds({ banks }: Readonly<{ banks: readonly CloudBank[] }>) {
                 cy={dy}
                 rx={rx}
                 ry={ry}
-                fill={`url(#hero-cloud-${tone})`}
+                fill={`url(#${defs}-cloud-${tone})`}
               />
             ))}
           </Drift>
@@ -57,14 +68,19 @@ export function Clouds({ banks }: Readonly<{ banks: readonly CloudBank[] }>) {
   );
 }
 
+interface MistProps {
+  bands: readonly MistBand[];
+  defs?: Defs;
+}
+
 /** Bandas de niebla que van y vienen despacio, más anchas que la escena para no mostrar bordes. */
-export function Mist({ bands }: Readonly<{ bands: readonly MistBand[] }>) {
+export function Mist({ bands, defs = 'hero' }: Readonly<MistProps>) {
   return (
     <g>
       {bands.map((band) => (
         <Drift key={band.y} duration={band.duration} reverse={band.reverse}>
           {mistBlobs(band).map(({ cx: x, cy, rx, ry }) => (
-            <ellipse key={x} cx={x} cy={cy} rx={rx} ry={ry} fill="url(#hero-mist)" />
+            <ellipse key={x} cx={x} cy={cy} rx={rx} ry={ry} fill={`url(#${defs}-mist)`} />
           ))}
         </Drift>
       ))}
@@ -72,8 +88,13 @@ export function Mist({ bands }: Readonly<{ bands: readonly MistBand[] }>) {
   );
 }
 
+interface MurkProps {
+  banks: readonly MurkBank[];
+  defs?: Defs;
+}
+
 /** El manto de ceniza del cielo: manchas anchas que se pisan y que se mueven casi sin verse. */
-export function Murk({ banks }: Readonly<{ banks: readonly MurkBank[] }>) {
+export function Murk({ banks, defs = 'hero' }: Readonly<MurkProps>) {
   return (
     <g>
       {banks.map(({ x, y, rx, ry, tone, weight, duration, reverse }) => (
@@ -84,7 +105,7 @@ export function Murk({ banks }: Readonly<{ banks: readonly MurkBank[] }>) {
             rx={rx}
             ry={ry}
             opacity={weight}
-            fill={`url(#hero-murk-${tone})`}
+            fill={`url(#${defs}-murk-${tone})`}
           />
         </Drift>
       ))}

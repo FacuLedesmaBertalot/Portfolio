@@ -1,5 +1,13 @@
 import { Bloom, Wash } from '@/components/scene/SvgGradients';
-import { farRange, midRange, shadowFace, volcano } from '@/lib/scene/mountainScene';
+import {
+  farRange,
+  midRange,
+  RANGE_WASH,
+  shadowFace,
+  volcano,
+  VOLCANO_BASE,
+} from '@/lib/scene/mountainScene';
+import { SCENE } from '@/lib/scene/sceneGeometry';
 import { plain } from '@/lib/scene/sceneGround';
 
 /** Manchas redondas: el resplandor, el humo, las nubes y la niebla. */
@@ -38,12 +46,16 @@ function SceneBlooms() {
   );
 }
 
+// El tono de la roca al pie, que se entibia hacia el llano.
+const WARM_ROCK = 'text-ochre-200 dark:text-ochre-900';
+
 /** Aguadas verticales: cada cadena, de su tono arriba a la bruma abajo. */
 function SceneWashes() {
   return (
     <>
       <Wash
         id="hero-haze"
+        span={RANGE_WASH.haze}
         stops={[
           [0, 'text-sky-100 dark:text-cloud-900'],
           [0.45, 'text-cloud-50 dark:text-cloud-950', 0.6],
@@ -51,6 +63,7 @@ function SceneWashes() {
       />
       <Wash
         id="hero-far"
+        span={RANGE_WASH.far}
         stops={[
           [0, 'text-sky-200 dark:text-cloud-800'],
           [0.35, 'text-sky-100 dark:text-cloud-900'],
@@ -59,6 +72,7 @@ function SceneWashes() {
       />
       <Wash
         id="hero-mid"
+        span={RANGE_WASH.mid}
         stops={[
           [0, 'text-cloud-200 dark:text-cloud-800'],
           [0.4, 'text-ochre-100 dark:text-cloud-900'],
@@ -66,10 +80,14 @@ function SceneWashes() {
       />
       <Wash
         id="hero-rock"
+        span={RANGE_WASH.rock}
         stops={[
           [0, 'text-cloud-400 dark:text-cloud-800'],
           [0.35, 'text-cloud-300 dark:text-cloud-900'],
-          [0.75, 'text-ochre-200 dark:text-ochre-900'],
+          [0.75, WARM_ROCK],
+          // Debajo del llano (tapado en reposo) la aguada se desvanece: al alejarse, el pie del
+          // volcán se funde con las lomas en vez de cortarse.
+          [0.86, WARM_ROCK, 0],
         ]}
       />
       <Wash
@@ -87,6 +105,39 @@ function SceneWashes() {
           [1, 'text-canvas'],
         ]}
       />
+    </>
+  );
+}
+
+// Un rectángulo que tapa de sobra todo lo que puede llegar a verse de una capa.
+const EVERYWHERE = {
+  x: -SCENE.width * 5,
+  y: -SCENE.height * 5,
+  width: SCENE.width * 11,
+  height: SCENE.height * 12,
+};
+
+/**
+ * Los trazos de la roca se desvanecen en el pie del volcán, que en reposo queda debajo del
+ * llano. Así, cuando la cámara lo aleja, no termina en un corte recto.
+ */
+function FootMask() {
+  return (
+    <>
+      <linearGradient
+        id="hero-foot-fade"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        x2="0"
+        y1={VOLCANO_BASE - 40}
+        y2={VOLCANO_BASE}
+      >
+        <stop offset="0" stopColor="white" />
+        <stop offset="1" stopColor="black" />
+      </linearGradient>
+      <mask id="hero-foot-mask" maskUnits="userSpaceOnUse" {...EVERYWHERE}>
+        <rect {...EVERYWHERE} fill="url(#hero-foot-fade)" />
+      </mask>
     </>
   );
 }
@@ -110,6 +161,7 @@ function SceneClips() {
       <clipPath id="hero-shade-clip">
         <path d={shadowFace} />
       </clipPath>
+      <FootMask />
     </>
   );
 }

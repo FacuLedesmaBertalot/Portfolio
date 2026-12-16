@@ -1,4 +1,16 @@
-import { closed, points, ridge, roughen, type Point } from '@/lib/scene/sceneGeometry';
+import {
+  closed,
+  mirrored,
+  points,
+  polyline,
+  ridge,
+  roughen,
+  SCENE,
+  washSpan,
+  type Point,
+  type RidgeFrame,
+} from '@/lib/scene/sceneGeometry';
+import type { RelayKind } from '@/lib/scene/relay/relayAttrs';
 import { blooms, gullies, hatch, shards } from '@/lib/scene/sceneStrokes';
 
 // Cada forma lleva su propia semilla: el dibujo es siempre el mismo y se puede retocar una capa
@@ -7,15 +19,36 @@ import { blooms, gullies, hatch, shards } from '@/lib/scene/sceneStrokes';
 const crag = (text: string, amplitude: number, seed: number) =>
   roughen(points(text), { depth: 3, amplitude, seed });
 
+// El piso de antes, hasta donde llegan las aguadas de las cadenas.
+const WASH_FLOOR = SCENE.height + SCENE.bleed;
+
+// Las cadenas y el volcán se alejan con la cámara: se achican hacia el horizonte y entonces se
+// verían sus bordes. Por eso las cadenas siguen muy por debajo y a los costados, fuera de la
+// pantalla en reposo, con su reflejo (la silueta continúa) y recién muy lejos bajan en pendiente.
+// Sus aguadas quedan fijas en el tramo de antes (`RANGE_WASH`), así en reposo se ven igual. El
+// volcán no necesita tanto: su aguada se desvanece bajo el llano; pasadas sus faldas, baja.
+const RANGE_FRAME: RidgeFrame = {
+  floor: SCENE.height * 6,
+  left: -SCENE.width * 4,
+  right: SCENE.width * 5,
+  taper: 160,
+};
+const VOLCANO_FRAME: RidgeFrame = {
+  floor: WASH_FLOOR,
+  left: -SCENE.width,
+  right: SCENE.width * 2,
+  taper: 160,
+};
+const range = (line: readonly Point[]) => ridge(mirrored(line, 2), RANGE_FRAME);
+
 /** Lo más lejano: una cadena casi borrada por la bruma, sin detalle. */
-export const hazeRange = ridge(
-  crag(
-    `0,236 70,214 140,228 210,190 290,222 360,206 430,236 520,222 600,248 680,230 760,254 840,236
-     920,250 1000,226 1080,240 1160,196 1240,218 1320,184 1400,214 1440,202`,
-    14,
-    7,
-  ),
+const hazeLine = crag(
+  `0,236 70,214 140,228 210,190 290,222 360,206 430,236 520,222 600,248 680,230 760,254 840,236
+   920,250 1000,226 1080,240 1160,196 1240,218 1320,184 1400,214 1440,202`,
+  14,
+  7,
 );
+export const hazeRange = range(hazeLine);
 
 // Las dos moles lejanas que flanquean el volcán. La de la izquierda queda detrás del texto en
 // pantallas anchas: es la más pálida y no lleva trazos.
@@ -26,7 +59,7 @@ const farLine = crag(
   16,
   11,
 );
-export const farRange = ridge(farLine);
+export const farRange = range(farLine);
 // Manchas frías sobre la mole derecha: la aguada se junta en algunas partes y en otras no. La
 // izquierda queda lisa, porque está detrás del texto.
 export const farBlooms = blooms(
@@ -41,7 +74,7 @@ const midLine = crag(
   10,
   23,
 );
-export const midRange = ridge(midLine);
+export const midRange = range(midLine);
 // Solo del lado del volcán: del otro lado, en pantallas anchas, las lomas quedan detrás del texto.
 export const midHatch = hatch(
   { x: 460, y: 296, width: 440, height: 110 },
@@ -70,8 +103,22 @@ const rightFlank = crag(
 const outline = [...leftFlank, ...rim, ...rightFlank];
 
 /** El volcán: faldas con filo de roca y un cráter roto, cuyo centro es `CRATER`. */
-export const volcano = ridge(outline);
+export const volcano = ridge(outline, VOLCANO_FRAME);
+/** El filo del volcán, solo la silueta (sin la base, que la cámara deja ver al alejarlo). */
+export const volcanoEdge = polyline(outline);
+/** Hasta dónde llegan la roca y sus trazos: el pie del volcán, que en reposo tapa el llano. */
+export const VOLCANO_BASE = 455;
 export const CRATER = { x: 997, y: 143 } as const;
+/** El tramo vertical de la aguada de cada cadena y del volcán (ver `RANGE_FRAME`). */
+export const RANGE_WASH = {
+  haze: washSpan(hazeLine, WASH_FLOOR),
+  far: washSpan(farLine, WASH_FLOOR),
+  mid: washSpan(midLine, WASH_FLOOR),
+  rock: washSpan(outline, WASH_FLOOR),
+} as const;
+
+/** El pie del volcán bajo el cráter: el anclaje del Hero para la cámara del fondo. */
+export const VOLCANO_FOOT = { x: CRATER.x, y: 432 } as const;
 
 // La cara que no da a la luz: del cráter hacia abajo por una arista, hasta la falda derecha.
 const shadeRidge = crag(
@@ -124,18 +171,24 @@ export const rockWarmth = blooms(
 );
 
 /**
- * Profundidad de cada capa para los dos parallax. `depth`: cuántos píxeles se corre con el
- * cursor (más cerca, más). `speed`: qué fracción del scroll se queda atrás (lo lejano se queda
- * más y se hunde detrás de lo cercano). El pasto va con la página (0): lleva el borde de la hoja,
- * que tiene que quedar siempre al pie del Hero.
+ * Profundidad de cada capa. `depth`: cuántos píxeles se corre con el cursor (más cerca, más).
+ * `relay`: su distancia para la cámara del fondo (ver `relayDepth`): al irse del Hero, el volcán y
+ * las lomas se achican hacia el horizonte, lo cercano más que lo lejano. Por debajo de `lg` se
+ * juntan en tres planos. El cielo de ceniza y la llanura no se alejan (el
+ * cielo está en el infinito y el suelo sigue bajo la cámara): se desvanecen mientras llega la torre.
  */
+export interface SceneLayerDepth {
+  depth: number;
+  relay: RelayKind;
+}
+
 export const LAYERS = {
-  murkHigh: { depth: 1, speed: 0.5 },
-  murkLow: { depth: 2, speed: 0.46 },
-  sky: { depth: 3, speed: 0.42 },
-  far: { depth: 6, speed: 0.36 },
-  mistFar: { depth: 8, speed: 0.3 },
-  mid: { depth: 10, speed: 0.24 },
-  volcano: { depth: 16, speed: 0.14 },
-  ground: { depth: 24, speed: 0 },
-} as const;
+  murkHigh: { depth: 1, relay: 'still' },
+  murkLow: { depth: 2, relay: 'still' },
+  sky: { depth: 3, relay: { z: 3.2, compact: 2.6 } },
+  far: { depth: 6, relay: { z: 2.6 } },
+  mistFar: { depth: 8, relay: { z: 2.2, compact: 2.6 } },
+  mid: { depth: 10, relay: { z: 1.6, compact: 1.25 } },
+  volcano: { depth: 16, relay: { z: 1.25 } },
+  ground: { depth: 24, relay: 'still' },
+} as const satisfies Record<string, SceneLayerDepth>;
