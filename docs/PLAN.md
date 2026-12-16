@@ -129,18 +129,20 @@ portfolio/
 - [x] Botones "Ver proyectos" y "Descargar CV" (el de CV queda armado y oculto hasta M5: `data/site/cv.ts`)
 - [x] Links a GitHub y LinkedIn
 - [x] Paisaje de fondo a la acuarela, inspirado en el estilo de Alan Lee (ilustración original, no una copia): roca con pluma, niebla y llanura de pasto ocre
-- [x] Parallax multicapa al hacer scroll en el Hero, junto con el del cursor, y la primitiva reutilizable para el resto de las secciones (`useScrollParallax`, `ParallaxScene` y `ParallaxLayer`)
+- [x] Profundidad al hacer scroll en el Hero, junto con el parallax del cursor (hoy es el primer lugar del relevo de escenas, `mount-doom`, armado en M2-02)
 
-> Parallax multicapa al scroll: cada sección que tenga fondo decorativo lo declara con `ParallaxScene` (reglas en DESIGN.md, "Parallax multicapa al hacer scroll"). Solo el fondo se mueve; el contenido nunca.
-> Decisión de Facundo: a medida que se sumen las secciones, cada una tendrá su propia escena del Señor de los Anillos (mismo estilo acuarela y misma paleta que el Hero). Cada escena se define cuando se arma su módulo; no se dibujan por adelantado.
+> Relevo de escenas: el fondo es un solo viaje por la Tierra Media y una cámara pasa de un lugar al siguiente con el scroll, en profundidad (al bajar se aleja). Cada sección suma su lugar en `data/scene/places.ts` y lo dibuja dentro de `<ScenePlace id="...">`, con sus capas declaradas con `relayProps` (reglas en DESIGN.md, "Relevo de escenas al hacer scroll"). Solo el fondo se mueve; el contenido nunca.
+> Decisión de Facundo: cada sección tiene su escena del Señor de los Anillos (mismo estilo acuarela y misma paleta que el Hero), en este orden: Hero → Monte del Destino, Sobre mí → Barad-dûr, Stack técnico → la Puerta Negra, Proyectos → Minas Tirith (muy alejada), Certificados → Edoras, CV → Rivendel, Contacto → la Comarca. Cada escena se dibuja cuando se arma su módulo; no por adelantado.
 
 #### M2-02 · Sección Sobre mí
 
-- [ ] Redactar la bio
-- [ ] Formación (UNCo) y experiencia
-- [ ] Layout texto + imagen responsive
-- [ ] Mostrar la terminal decorativa que ya está armada (`components/typewriter/TerminalWindow`, textos en `about.terminal`); se dispara con `ready` al entrar en pantalla
-- [ ] Fondo con parallax multicapa al scroll (`ParallaxScene`), sutil y solo decorativo
+- [x] Redactar la bio
+- [x] Formación (UNCo) y experiencia
+- [x] Layout texto + imagen responsive
+- [x] Mostrar la terminal decorativa que ya está armada (`components/typewriter/TerminalWindow`, textos en `about.terminal`); se dispara con `ready` al entrar en pantalla
+- [x] Fondo de Barad-dûr, la torre del Ojo, y el relevo de escenas con el scroll (`SceneStage`, `ScenePlace`, `useSceneRelay`, `data/scene/places.ts`): la cámara se aleja del Monte del Destino y la torre llega desde el frente
+- [x] Scroll más pausado: pista de scroll entre el Hero y Sobre mí (`SceneRunway`) y scroll suave con la rueda en toda la página (Lenis, apagado con movimiento reducido)
+- [x] Barad-dûr dibujada a partir de las proporciones de una miniatura de referencia: el Ojo al centro, entre los cuernos, en naranja encendido; piedra negra con pilares, costillas, rocas en bloques, torrecillas sueltas y fortaleza; la torre entera a la vista en Sobre mí; al llegar se funde como un solo cuerpo
 
 > El stack técnico (antes M2-03) pasó a ser el Módulo 10, con sección propia. Los códigos M2-01, M2-02 y M2-04 no cambian.
 
@@ -172,7 +174,7 @@ portfolio/
 - [ ] Filtro por tecnología o categoría
 - [ ] Destacados primero
 - [ ] Mensaje cuando un filtro no devuelve resultados
-- [ ] Fondo de la sección con parallax multicapa al scroll (`ParallaxScene`), sin mover las tarjetas
+- [ ] Escena de Minas Tirith, muy alejada, como lugar del relevo (`ScenePlace`), sin mover las tarjetas
 
 #### M3-04 · Detalle de proyecto (opcional)
 
@@ -204,7 +206,7 @@ portfolio/
 - [ ] Ordenar por fecha (más reciente primero)
 - [ ] Filtro por emisor o tema
 - [ ] "Ver más" si hay muchos certificados
-- [ ] Fondo de la sección con parallax multicapa al scroll (`ParallaxScene`), sin mover la lista
+- [ ] Escena de Edoras como lugar del relevo (`ScenePlace`), sin mover la lista
 
 #### M4-04 · Visor
 
@@ -225,7 +227,7 @@ portfolio/
 - [ ] `<a href="/cv/..." download>` en el hero y en la navbar
 - [ ] Descarga la versión del idioma activo
 - [ ] Ícono y texto accesible
-- [ ] Franja del CV con parallax multicapa al scroll (`ParallaxScene`), si no le quita protagonismo al botón
+- [ ] Escena de Rivendel como lugar del relevo (`ScenePlace`), si no le quita protagonismo al botón
 
 #### M5-03 · Métricas de descargas (opcional)
 
@@ -248,7 +250,7 @@ portfolio/
 - [ ] Errores inline debajo de cada campo
 - [ ] Estados: enviando, éxito y error
 - [ ] Deshabilitar el botón mientras envía
-- [ ] Fondo de Contacto con parallax multicapa al scroll (`ParallaxScene`), sin mover el formulario
+- [ ] Escena de la Comarca como lugar del relevo (`ScenePlace`), sin mover el formulario
 
 #### M6-03 · Endpoint en la API
 
@@ -301,7 +303,7 @@ portfolio/
 
 - [ ] Revisar en 360 px, tablet y desktop
 - [ ] Probar en Chrome, Firefox y un navegador móvil
-- [ ] Probar los dos parallax y las animaciones del Hero en Safari, Firefox y un móvil real (táctil), y medir el scroll en un teléfono de gama media
+- [ ] Probar el relevo de escenas, el parallax del cursor y las animaciones del Hero en Safari, Firefox y un móvil real (táctil), y medir el scroll en un teléfono de gama media
 
 ### Módulo 8 — Deploy y CI/CD
 
@@ -366,9 +368,9 @@ portfolio/
 
 #### M9-04 · Contenido traducible
 
-- [ ] Tipo `Localized<T> = { es: T; en: T }` en `packages/shared`
+- [x] Tipo `Localized<T> = { es: T; en: T }` en `packages/shared`
 - [ ] Usarlo en `Project`, `Certificate` y `Skill` (títulos y descripciones)
-- [ ] Helper `useLocalized()` que devuelve el texto según el idioma activo
+- [x] Helper `useLocalized()` que devuelve el texto según el idioma activo
 - [ ] Traducir descripciones de proyectos y bio
 
 #### M9-05 · Fechas, CV, formulario y emails
@@ -414,7 +416,7 @@ portfolio/
 - [ ] Títulos y textos con `t('stack.*')` en español e inglés
 - [ ] Link "Stack" en la navbar y el menú mobile, con ancla y resaltado de sección activa
 - [ ] Ubicarla entre Sobre mí y Proyectos
-- [ ] Fondo de la sección con parallax multicapa al scroll (`ParallaxScene`)
+- [ ] Escena de la Puerta Negra como lugar del relevo (`ScenePlace`)
 
 #### M10-04 · Tests y accesibilidad del stack
 
