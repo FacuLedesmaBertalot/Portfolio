@@ -153,9 +153,9 @@ portfolio/
 
 #### M2-05 · Experiencia desplegable y ajustes de Sobre mí
 
-- [ ] Experiencia desplegable: a la vista el puesto, la empresa y el período; al hacer clic, los detalles y las tareas
-- [ ] Dejar armada la forma para cargar después los textos de Sobre mí y Experiencia
-- [ ] Quitar la terminal decorativa de Sobre mí
+- [x] Experiencia desplegable: a la vista el puesto, la empresa y el período; al hacer clic, los detalles y las tareas
+- [x] Dejar armada la forma para cargar después los textos de Sobre mí y Experiencia
+- [x] Quitar la terminal decorativa de Sobre mí
 
 ## 4. Módulos 3 a 5
 
