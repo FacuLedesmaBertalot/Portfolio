@@ -2,10 +2,6 @@ import { paths, picker, shape } from '@/lib/scene/baradDur/model';
 import { rubble, type Mass } from '@/lib/scene/baradDur/rubble';
 import { num, points, type Point } from '@/lib/scene/sceneGeometry';
 
-// La roca de la miniatura (unidades del modelo), picada en bloques (ver `rubble`): las masas que
-// trepan en diagonal por la parte baja de la aguja, los riscos a los costados de la fortaleza y
-// el borde de roca donde se apoya todo, con su cara de frente en estratos.
-
 const SPIRE_BLOCKS = [9, 19] as const;
 const CLIFF_BLOCKS = [11, 24] as const;
 
@@ -15,10 +11,6 @@ const rock = (outline: readonly Point[], size: Mass['size'], seed: number): Mass
   seed,
 });
 
-/**
- * Las masas sobre la aguja: la columna de la izquierda, la gran laja en diagonal que sube hacia la
- * derecha, un saliente a la derecha y el faldón de roca que la abraza por encima de la fortaleza.
- */
 export const spireRocks = rubble([
   rock(
     points(
@@ -52,7 +44,6 @@ export const spireRocks = rubble([
   rock(points(`226,906 230,880 240,858 256,846 274,852 286,872 282,902`), SPIRE_BLOCKS, 733),
 ]);
 
-/** Los riscos a los costados de la fortaleza: lejos, a la izquierda, y bajos, a la derecha. */
 export const cliffs = rubble([
   rock(
     points(
@@ -82,7 +73,6 @@ export const cliffs = rubble([
   ),
 ]);
 
-/** El borde de roca del frente: una laja ancha con el canto de arriba con luz. */
 const RIM_FACE: readonly Point[] = [
   [22, 1086],
   [120, 1080],
@@ -97,7 +87,6 @@ const RIM_FACE: readonly Point[] = [
   [20, 1110],
 ];
 
-/** La laja del borde, el canto con luz y los estratos de la cara de frente. */
 export const rim = (() => {
   const pick = picker(761);
   const strata = Array.from({ length: 9 }, () => {

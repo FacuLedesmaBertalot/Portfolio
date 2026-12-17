@@ -2,10 +2,6 @@ import { paths, picker, shape } from '@/lib/scene/baradDur/model';
 import { masonry } from '@/lib/scene/baradDur/piers';
 import { num, polyline, type Point } from '@/lib/scene/sceneGeometry';
 
-// El pie de la torre (unidades del modelo): las dos torrecillas sueltas, con cielo entre ellas y
-// la aguja, y la fortaleza, con su cuerpo almenado al centro y la hilera de contrafuertes con
-// remates en punta y portales oscuros al frente.
-
 interface Turret {
   x: number;
   half: number;
@@ -14,13 +10,11 @@ interface Turret {
   seed: number;
 }
 
-// La izquierda, más alta; la derecha, más baja y un poco más gruesa.
 const TURRETS: readonly Turret[] = [
   { x: 199, half: 16, top: 742, bottom: 1000, seed: 601 },
   { x: 505, half: 15, top: 815, bottom: 1000, seed: 607 },
 ];
 
-/** Una torrecilla: la corona de púas, más ancha que el fuste, y el fuste con anillos. */
 function turret({ x, half, top, bottom, seed }: Turret) {
   const pick = picker(seed);
   const wide = half + 5;
@@ -76,7 +70,6 @@ function turret({ x, half, top, bottom, seed }: Turret) {
 
 const [left, right] = TURRETS.map(turret);
 
-/** Las dos torrecillas, juntas en un `path` por cómo se pinta cada parte. */
 export const turrets = {
   outline: left.outline + right.outline,
   rings: left.rings + right.rings,
@@ -85,7 +78,6 @@ export const turrets = {
   shade: left.shade + right.shade,
 };
 
-/** La masa de la fortaleza: el cuerpo almenado al centro y las alas bajas a los costados. */
 const WALLS: readonly Point[] = [
   [138, 1084],
   [140, 1004],
@@ -116,7 +108,6 @@ const WALLS: readonly Point[] = [
 
 export const fortressWalls = paths([shape(WALLS, 611, 0.8)]);
 
-/** Los pilares del cuerpo y de las alas, recortados a la muralla. */
 export const fortressMasonry = masonry([
   { top: 908, bottom: 1000, left: 282, right: 454, width: [5, 9], spires: 0.15, seed: 613 },
   { top: 930, bottom: 1000, left: 228, right: 282, width: [5, 9], spires: 0.2, seed: 617 },
@@ -124,10 +115,6 @@ export const fortressMasonry = masonry([
   { top: 1004, bottom: 1084, left: 140, right: 562, width: [6, 10], spires: 0.1, seed: 631 },
 ]);
 
-/**
- * La hilera del frente: contrafuertes con remate en punta a distintas alturas y, entre ellos,
- * portales con el arco en punta y aguilones con el filo de la izquierda con luz.
- */
 function frontRow() {
   const pick = picker(641);
   const bays = Array.from({ length: 11 }, (_, index) => 152 + index * 39.6 + pick(-4, 4));
@@ -171,7 +158,6 @@ function frontRow() {
 
 export const fortressFront = frontRow();
 
-/** La puerta: un escudo chico de luz ámbar en el medio del borde de roca. */
 export const gate = paths([
   [
     [359, 1078],

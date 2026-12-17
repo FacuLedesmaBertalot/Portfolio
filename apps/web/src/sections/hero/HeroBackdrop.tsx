@@ -9,20 +9,11 @@ import { SCENE_HEIGHT } from '@/sections/hero/scene/sceneHeight';
 import { SkyMurk } from '@/sections/hero/scene/SkyMurk';
 
 interface HeroBackdropProps {
-  /** El elemento sobre el que el cursor mueve las capas. */
   hostRef: RefObject<HTMLElement | null>;
   role: HeroRoleId;
-  /** `false` apaga el parallax del cursor (las animaciones las pausa el escenario). */
   running: boolean;
 }
 
-/**
- * El fondo del Hero, el primer lugar del viaje: un paisaje de montaña a la acuarela, con un
- * volcán, una llanura de pasto seco y un cielo de ceniza y niebla espesa, como el de Mordor. El
- * rol que se escribe cambia la luz: el frontend es amanecer y el backend, forja. Las capas se
- * mueven con el cursor y, al bajar, la cámara las aleja (cada una a su ritmo). Se monta en el
- * escenario con `ScenePlace`; el cielo queda detrás de todo el viaje por Mordor.
- */
 export function HeroBackdrop({ hostRef, role, running }: Readonly<HeroBackdropProps>) {
   const sceneRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
@@ -45,15 +36,11 @@ export function HeroBackdrop({ hostRef, role, running }: Readonly<HeroBackdropPr
   );
 }
 
-/**
- * Lo que va con el texto del Hero y no con el paisaje: en modo claro, el papel que aclara el
- * fondo detrás del texto, y el grano. Sube con la página.
- */
 export function HeroVeil() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
       <div className="absolute inset-0 bg-radial-[ellipse_110%_55%_at_45%_40%] from-canvas via-canvas/90 to-transparent lg:bg-radial-[ellipse_54%_50%_at_28%_48%] dark:opacity-50" />
-      <div className="absolute inset-0 bg-grain opacity-[0.07] [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)] dark:opacity-[0.09] dark:invert" />
+      <div className="absolute inset-0 bg-grain opacity-[0.07] mask-[linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)] dark:opacity-[0.09] dark:invert" />
     </div>
   );
 }

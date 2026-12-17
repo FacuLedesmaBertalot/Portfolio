@@ -1,7 +1,3 @@
-// La piedra negra de Barad-dûr, de día y de noche: las caras que miran a la luz, las de costado,
-// lo hundido y la sombra, más los trazos de pluma. De noche todo sube un paso, para que la torre
-// se recorte contra el cielo oscuro en vez de perderse.
-
 export const STONE = {
   lit: 'fill-cloud-500 dark:fill-cloud-600',
   sheen: 'fill-cloud-600 dark:fill-cloud-700',

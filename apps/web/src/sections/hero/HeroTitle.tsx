@@ -14,10 +14,6 @@ interface HeroTitleProps {
   role: TypingView;
 }
 
-/**
- * El nombre (`h1`) y el rol, con efecto de máquina de escribir. Para el lector de pantalla son
- * el nombre completo y el rol principal, fijos: el cursor y la rotación son solo visuales.
- */
 export function HeroTitle({ titleId, name, role }: Readonly<HeroTitleProps>) {
   const { t } = useTranslation('hero');
 

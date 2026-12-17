@@ -4,11 +4,9 @@ import { embers, lavaVeins, smokePuffs } from '@/lib/scene/volcanoEffects';
 import { cssVars } from '@/lib/ui/cssVars';
 import { cx } from '@/lib/ui/cx';
 
-// Cuánto brilla el volcán según el rol: el backend es la forja, el frontend es el amanecer.
 const GLOW_BY_ROLE =
   'opacity-70 transition-opacity duration-700 group-data-[role=backend]:opacity-100 group-data-[role=frontend]:opacity-40';
 
-/** El resplandor detrás de la cumbre: un halo grande que respira y un núcleo en el cráter. */
 export function CraterGlow() {
   return (
     <g className={GLOW_BY_ROLE}>
@@ -23,7 +21,6 @@ export function CraterGlow() {
   );
 }
 
-/** El resplandor bajo el cielo de ceniza: una franja de brasas que asoma sobre las cumbres. */
 export function HorizonGlow() {
   return (
     <ellipse
@@ -37,7 +34,6 @@ export function HorizonGlow() {
   );
 }
 
-/** Las vetas de lava sobre la falda y el cráter encendido. Cada veta vacila a su ritmo. */
 export function LavaVeins() {
   return (
     <g className={GLOW_BY_ROLE}>
@@ -59,7 +55,6 @@ export function LavaVeins() {
   );
 }
 
-/** Humo: sube desde el cráter, se ensancha y se disipa. Sin animación no se dibuja. */
 export function Smoke() {
   return (
     <g>
@@ -83,7 +78,6 @@ export function Smoke() {
   );
 }
 
-/** Brasas que se desprenden del cráter. Sin animación no se dibujan. */
 export function Embers() {
   return (
     <g>

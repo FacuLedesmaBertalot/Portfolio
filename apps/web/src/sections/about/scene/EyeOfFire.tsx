@@ -16,7 +16,6 @@ import { PEN, STONE } from '@/sections/about/scene/towerTones';
 
 const FLICKER = animated('animate-flicker');
 
-/** Los dos cuernos, delante de la llama: sus puntas abrazan el Ojo a los costados. */
 function Horns() {
   return (
     <g>
@@ -31,12 +30,6 @@ function Horns() {
   );
 }
 
-/**
- * El Ojo: lo único encendido de la escena, como la lava en el Hero. Una llama ancha en forma de
- * almendra, roja en el borde deshilachado y naranja hasta el amarillo del centro, con una luz tenue que la
- * sigue y respira. Las capas vacilan a ritmos distintos y la pupila mira despacio de un lado al
- * otro. Sin animación queda quieto y completo.
- */
 export function EyeOfFire() {
   return (
     <g transform={MODEL_FIT}>

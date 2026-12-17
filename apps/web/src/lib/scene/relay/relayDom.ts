@@ -10,7 +10,6 @@ import {
   type Pose,
 } from '@/lib/scene/relay/relayMath';
 
-/** `depth`: la cámara se mueve. `fade`: movimiento reducido; los lugares solo se funden. */
 export type RelayMode = 'depth' | 'fade';
 
 export interface RelayOptics {
@@ -23,24 +22,19 @@ type LayerNode = HTMLElement | SVGElement;
 interface RelayLayer {
   node: LayerNode;
   place: number;
-  /** Distancia en reposo; `null` para lo que la cámara no aleja (`still` y `backdrop`). */
   z: number | null;
   base: boolean;
-  /** Si va en un grupo que llega como un solo cuerpo (`relayGroup`). */
   grouped: boolean;
-  /** La esquina de arriba a la izquierda de la capa, en reposo, sobre el escenario. */
   origin: Point;
   written: string;
 }
 
-/** Un grupo de capas que se funde entero mientras su lugar llega (`relayGroup`). */
 type RelayGroup = Pick<RelayLayer, 'place' | 'written'> & { node: HTMLElement };
 
 interface RelayPlace {
   slot: HTMLElement;
   section: HTMLElement | null;
   follows: boolean;
-  /** El alto de la pista que va antes de la sección (`SceneRunway`), o 0. */
   lead: number;
 }
 
@@ -54,7 +48,6 @@ export interface RelayScene {
   horizons: (Point | null)[];
 }
 
-/** Lo que se mide: capas (`data-relay`), lugares (`data-place`) y anclajes (`data-relay-anchor`). */
 const LAYER = '[data-relay]';
 const PLACE = '[data-place]';
 const ANCHOR = '[data-relay-anchor]';
@@ -69,7 +62,6 @@ function readDepth(node: LayerNode, compact: boolean): number | null {
   return Number((compact ? zCompact : undefined) ?? z ?? 1);
 }
 
-/** Pasa un rectángulo medido dentro de un lugar a coordenadas del escenario, con el lugar en reposo. */
 function restPoint(slot: HTMLElement, slotBox: DOMRect, point: Point): Point {
   return {
     x: point.x - slotBox.left + slot.offsetLeft,
@@ -112,11 +104,6 @@ function measurePlace(place: RelayPlace, index: number, compact: boolean) {
   };
 }
 
-/**
- * Mide el escenario: dónde está cada capa en reposo y dónde se apoya cada lugar. Se llama al
- * montar, cuando cambia el tamaño del escenario o de una sección y cuando llega una escena; nunca
- * por cuadro.
- */
 export function measureRelay(stage: HTMLElement, compact: boolean, reversed: boolean): RelayScene {
   const slots = Array.from(stage.querySelectorAll<HTMLElement>(PLACE));
   const places = slots.map((slot) => {
@@ -129,8 +116,6 @@ export function measureRelay(stage: HTMLElement, compact: boolean, reversed: boo
       lead: runway instanceof HTMLElement && runway.matches(RUNWAY) ? runway.offsetHeight : 0,
     };
   });
-  // Primero las escrituras (el alto de los marcos que siguen a su sección: nunca menos que la
-  // pantalla), después las lecturas.
   const fill = stage.clientHeight;
   places.forEach((place, index) => {
     const height = Math.max(fill, place.section?.offsetHeight ?? 0);
@@ -157,7 +142,6 @@ function poseOf(layer: RelayLayer, camera: Camera, { mode, lens }: RelayOptics):
   return depthPose({ z: layer.z, place: layer.place, grouped: layer.grouped }, camera, lens);
 }
 
-/** Escribe una pose: `transform` (escala desde la esquina de la capa) y `opacity`, nada más. */
 function write(layer: RelayLayer, pose: Pose) {
   const shrink = 1 - pose.scale;
   const x = pose.x - layer.origin.x * shrink;
@@ -173,11 +157,9 @@ function write(layer: RelayLayer, pose: Pose) {
   const { style } = layer.node;
   style.transform = transform;
   style.opacity = opacity;
-  // Una capa invisible no se pinta ni se compone.
   style.visibility = pose.opacity > 0 ? '' : 'hidden';
 }
 
-/** La opacidad de cada grupo: solo con la cámara en movimiento (con `fade`, cada capa se funde sola). */
 function writeGroups(scene: RelayScene, camera: Camera, { mode, lens }: RelayOptics) {
   for (const group of scene.groups) {
     const opacity = mode === 'depth' ? groupOpacity(group.place, camera, lens) : 1;
@@ -189,7 +171,6 @@ function writeGroups(scene: RelayScene, camera: Camera, { mode, lens }: RelayOpt
   }
 }
 
-/** Un cuadro: lee dónde están las secciones, ubica la cámara y escribe cada capa. */
 export function applyRelay(scene: RelayScene, optics: RelayOptics) {
   const boxes = scene.places.map(({ section }) => section?.getBoundingClientRect() ?? null);
   const at = boxes
@@ -213,7 +194,6 @@ export function applyRelay(scene: RelayScene, optics: RelayOptics) {
   writeGroups(scene, camera, optics);
 }
 
-/** Prepara las capas para el compositor (una vez por medición) y las limpia al desmontar. */
 export function primeRelay(scene: RelayScene, mode: RelayMode) {
   for (const layer of scene.layers) {
     const moves = mode === 'depth' && layer.z !== null;

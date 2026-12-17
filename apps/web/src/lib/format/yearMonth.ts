@@ -2,7 +2,6 @@ import type { YearMonth } from '@/data/about/background';
 
 const LOCALES = { es: 'es-AR', en: 'en-US' } as const;
 
-/** El valor para el atributo `datetime`: `2026` o `2026-09`. */
 export function toDateTime({ year, month }: YearMonth): string {
   return month ? `${String(year)}-${String(month).padStart(2, '0')}` : String(year);
 }

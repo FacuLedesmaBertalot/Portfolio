@@ -8,7 +8,6 @@ export function ProfilePhoto() {
   const { t } = useTranslation('about');
   const { src, width, height } = profilePhoto;
 
-  // El hueco es decorativo: hasta que haya foto no hay nada que anunciar.
   if (!src) {
     return (
       <div aria-hidden="true" className={`${FRAME} grid place-items-center bg-sunken`}>

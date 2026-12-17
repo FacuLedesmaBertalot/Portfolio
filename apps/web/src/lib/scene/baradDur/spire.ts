@@ -1,12 +1,6 @@
 import { paths, shape } from '@/lib/scene/baradDur/model';
 import { closed, polyline, type Point } from '@/lib/scene/sceneGeometry';
 
-// La silueta de la aguja, con las proporciones de la miniatura (unidades del modelo, ver `MODEL_FIT`): la
-// corona erizada de aletas y púas, el fuste alto y angosto con su anillo de púas, y el cuerpo
-// que se ensancha hacia abajo con pináculos a distintas alturas. Sigue detrás de las rocas y de
-// la fortaleza hasta y 960.
-
-/** El filo de arriba de la corona, de izquierda a derecha: la cúpula con sus púas. */
 const CROWN_TOP: readonly Point[] = [
   [301, 190],
   [310, 184],
@@ -24,7 +18,6 @@ const CROWN_TOP: readonly Point[] = [
   [422, 189],
 ];
 
-/** El costado derecho, de arriba abajo: la corona en embudo, el fuste, el anillo y los pináculos. */
 const RIGHT_SIDE: readonly Point[] = [
   [424, 204],
   [420, 232],
@@ -68,7 +61,6 @@ const RIGHT_SIDE: readonly Point[] = [
   [452, 960],
 ];
 
-/** El costado izquierdo, de abajo arriba. */
 const LEFT_SIDE: readonly Point[] = [
   [262, 960],
   [262, 860],
@@ -110,10 +102,6 @@ const LEFT_SIDE: readonly Point[] = [
   [299, 204],
 ];
 
-/**
- * Las aletas de la corona: hojas de piedra que salen a los costados, con la punta hacia arriba y
- * afuera, y otras que cuelgan más abajo, como en la miniatura.
- */
 const LEFT_BLADES: readonly (readonly Point[])[] = [
   [
     [306, 196],
@@ -148,16 +136,10 @@ export const crownBlades = paths(
   ),
 );
 
-/** El filo con luz de cada aleta: el borde de afuera de las de la izquierda. */
 export const bladeLights = LEFT_BLADES.map((blade) => polyline(blade.slice(1, 5))).join('');
 
-/** La aguja entera en un `path`: el cuerpo, las rocas y los detalles se recortan a ella. */
 export const spire = paths([shape([...CROWN_TOP, ...RIGHT_SIDE, ...LEFT_SIDE], 401, 1)]);
 
-/**
- * La cara en sombra: lo que queda a la derecha del eje, que corre apenas a la derecha del centro
- * (la luz viene de arriba a la izquierda). Se pinta recortada a la aguja.
- */
 export const spireShade = closed([
   [384, 150],
   [470, 150],
@@ -168,7 +150,6 @@ export const spireShade = closed([
   [384, 300],
 ]);
 
-/** El filo con luz: el costado izquierdo de la corona y del fuste. */
 export const spireLight = closed([
   [280, 150],
   [312, 150],

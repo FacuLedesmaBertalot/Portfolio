@@ -1,32 +1,21 @@
 import { paths, picker, type Pick } from '@/lib/scene/baradDur/model';
 import { num, type Point } from '@/lib/scene/sceneGeometry';
 
-// La mampostería de la miniatura: tramos de pilares angostos y apretados, con hendijas oscuras
-// entre uno y otro, remates en punta a distintas alturas, ventanas finitas y cornisas cortadas.
-// Cada pilar tiene el filo izquierdo con luz. Se pinta recortada a la forma que cubre.
-
-/** Un tramo de pilares, en unidades del modelo. */
 export interface Band {
   top: number;
   bottom: number;
   left: number;
   right: number;
-  /** El ancho mínimo y máximo de cada pilar. */
   width: readonly [number, number];
-  /** Cuántos pilares (de 0 a 1) asoman un remate en punta por encima del tramo. */
   spires: number;
   seed: number;
 }
 
-/** Lo que se dibuja de un tramo, separado por cómo se pinta. */
 export interface Masonry {
-  /** Las caras de los pilares (tono medio), las de los hundidos y la franja que mira a la luz. */
   faces: string;
   sunk: string;
   lit: string;
-  /** Los filos con luz (trazo claro). */
   lights: string;
-  /** Ventanas y cornisas en sombra (relleno y trazo oscuro). */
   windows: string;
   ledges: string;
 }
@@ -36,10 +25,6 @@ interface Pier {
   width: number;
 }
 
-/**
- * Los pilares de un tramo, de izquierda a derecha, con su hendija oscura entre uno y otro: casi
- * todos angostos y, cada tanto, un contrafuerte del doble de ancho.
- */
 function columns({ left, right, width }: Band, pick: Pick): Pier[] {
   const result: Pier[] = [];
   let x = left;
@@ -51,7 +36,6 @@ function columns({ left, right, width }: Band, pick: Pick): Pier[] {
   return result;
 }
 
-/** Una ventana angosta con el remate en punta, con el borde de arriba en `top`. */
 function slit(center: number, top: number, [width, height]: readonly [number, number]): Point[] {
   const half = width / 2;
   return [
@@ -66,7 +50,6 @@ function slit(center: number, top: number, [width, height]: readonly [number, nu
 const line = (from: Point, to: Point) =>
   `M${num(from[0])} ${num(from[1])}L${num(to[0])} ${num(to[1])}`;
 
-/** Las ventanas de un pilar: ranuras finitas y, en los contrafuertes anchos, nichos en punta. */
 function openings({ x, width }: Pier, [top, bottom]: readonly [number, number], pick: Pick) {
   const center = x + width / 2;
   const height = bottom - top;
@@ -80,11 +63,6 @@ function openings({ x, width }: Pier, [top, bottom]: readonly [number, number], 
   }).filter((window) => window.length > 0);
 }
 
-/**
- * Un pilar: su cara con remate, la franja con luz, el filo y sus cornisas. Algunos quedan hundidos
- * (sin luz, en el tono de la sombra) y otros son contrafuertes largos que bajan hasta el tramo de
- * abajo: así los tramos no se leen como pisos parejos.
- */
 function pier(column: Pier, band: Band, pick: Pick) {
   const { x, width } = column;
   const top = band.top + pick(-8, 14);
@@ -124,7 +102,6 @@ function pier(column: Pier, band: Band, pick: Pick) {
   };
 }
 
-/** Balcones: cornisas en sombra que cruzan varios pilares a alturas sueltas. */
 function balconies(band: Band, pick: Pick) {
   const count = Math.round((band.bottom - band.top) / 40);
   return Array.from({ length: count }, () => {
@@ -135,7 +112,6 @@ function balconies(band: Band, pick: Pick) {
   });
 }
 
-/** Los tramos de pilares, listos para pintar (ver `Masonry`). */
 export function masonry(bands: readonly Band[]): Masonry {
   const piers = bands.flatMap((band) => {
     const pick = picker(band.seed);

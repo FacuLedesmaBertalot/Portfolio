@@ -32,7 +32,6 @@ export function getSystemTheme(): Theme {
   return getDarkSchemeQuery().matches ? 'dark' : 'light';
 }
 
-/** La elección guardada y, si no hay, el sistema: la misma regla que `public/theme-init.js`. */
 export function resolveTheme(): Theme {
   return readStoredTheme() ?? getSystemTheme();
 }

@@ -4,7 +4,6 @@ import { cliffs, spireRocks } from '@/lib/scene/baradDur/rocks';
 import { spire } from '@/lib/scene/baradDur/spire';
 import { crags, farRange } from '@/lib/scene/gorgoroth';
 
-/** Manchas redondas: la ceniza, la niebla y la luz de la puerta. */
 function TowerBlooms() {
   return (
     <>
@@ -38,7 +37,6 @@ function TowerBlooms() {
   );
 }
 
-/** Aguadas verticales: cada forma, de su tono arriba a la bruma abajo. */
 function TowerWashes() {
   return (
     <>
@@ -70,11 +68,9 @@ function TowerWashes() {
   );
 }
 
-/** Recortes: el sombreado y las manchas no se salen de la forma que pintan. */
 function TowerClips() {
   return (
     <>
-      {/* En unidades del modelo de la torre: se usan dentro de su `MODEL_FIT`. */}
       <clipPath id="about-spire-clip">
         <path d={spire} />
       </clipPath>
@@ -97,7 +93,6 @@ function TowerClips() {
   );
 }
 
-/** Los degradés y recortes de la escena, en un `svg` sin tamaño (como `SceneDefs` del Hero). */
 export function TowerDefs() {
   return (
     <svg aria-hidden="true" width="0" height="0" className="absolute">

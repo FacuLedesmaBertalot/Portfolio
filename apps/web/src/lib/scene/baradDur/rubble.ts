@@ -1,28 +1,21 @@
 import { paths, picker, shape, toneOf, type Pick, type Tone } from '@/lib/scene/baradDur/model';
 import { polyline, type Point } from '@/lib/scene/sceneGeometry';
 
-// La roca de la miniatura no es lisa: es un montón de bloques angulosos, apilados y quebrados, con
-// la cara de arriba a la izquierda con luz. `rubble` llena una masa de roca con esos bloques.
-
-/** Una masa de roca: su contorno y el tamaño de los bloques que la forman. */
 export interface Mass {
   outline: readonly Point[];
   size: readonly [min: number, max: number];
   seed: number;
 }
 
-/** Una masa ya picada: el contorno, cada cara de los bloques y los trazos de pluma. */
 export interface Rubble {
   body: string;
   lit: string;
   mid: string;
   dark: string;
-  /** El contorno de cada bloque (hendija oscura) y el filo que mira a la luz (trazo claro). */
   seams: string;
   lights: string;
 }
 
-/** Si un punto cae dentro de un polígono (regla par-impar). */
 function inside([x, y]: Point, polygon: readonly Point[]): boolean {
   return polygon.reduce((hit, [x1, y1], index) => {
     const [x2, y2] = polygon[(index + 1) % polygon.length];
@@ -31,7 +24,6 @@ function inside([x, y]: Point, polygon: readonly Point[]): boolean {
   }, false);
 }
 
-/** Un bloque: un polígono de seis lados, más ancho que alto y apenas inclinado. */
 function block([cx, cy]: Point, radius: number, pick: Pick): Point[] {
   const tilt = pick(-0.7, 0.3);
   return Array.from({ length: 6 }, (_, index): Point => {
@@ -46,7 +38,6 @@ function block([cx, cy]: Point, radius: number, pick: Pick): Point[] {
   });
 }
 
-/** Los bloques de una masa, de arriba abajo (los de abajo tapan a los de arriba). */
 function blocks({
   outline,
   size,
@@ -72,11 +63,6 @@ function blocks({
     .sort((a, b) => a.center[1] - b.center[1]);
 }
 
-/**
- * Pica masas de roca en bloques. Cada bloque se talla desde un punto corrido hacia la luz: cada
- * tramo de su borde forma un triángulo con ese punto y toma la cara que le toca según hacia dónde
- * mira (ver `toneOf`).
- */
 export function rubble(masses: readonly Mass[]): Rubble {
   const faces: Record<Tone, Point[][]> = { lit: [], mid: [], dark: [] };
   const lights: Point[][] = [];

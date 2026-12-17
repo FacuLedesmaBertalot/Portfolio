@@ -5,7 +5,6 @@ import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion'
 import { useSceneRelay } from '@/hooks/motion/useSceneRelay';
 import { SceneStageContext, type SceneStageValue } from '@/hooks/scene/sceneStageContext';
 
-// El marco de cada lugar dentro del escenario (ver `PlaceFrame`).
 function frameClass(frame: PlaceFrame): string {
   switch (frame) {
     case 'section':
@@ -15,11 +14,6 @@ function frameClass(frame: PlaceFrame): string {
   }
 }
 
-/**
- * El escenario del fondo: fijo detrás de toda la página, debajo de la navbar, con un marco por
- * lugar (en el orden de `scenePlaces`). Cada sección monta su escena en su marco con
- * `ScenePlace` y la cámara la recorre con el scroll (`useSceneRelay`).
- */
 export function SceneStage({ children }: Readonly<{ children: ReactNode }>) {
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
   const [paused, setPaused] = useState(false);
