@@ -283,19 +283,25 @@ Desktop                                           Mobile
 ┌────────────────────────────────────────────┐    ┌──────────────────────┐
 │  Stack técnico                             │    │  Stack técnico       │
 │                                            │    │                      │
-│  Lenguajes      [TS] [JS] [SQL] ...        │    │  Lenguajes           │
-│  Front-End      [React] [Tailwind] ...     │    │  [TS] [JS] [SQL]     │
-│  Back-End       [Node] [Express] ...       │    │  Front-End           │
-│  Databases      [PostgreSQL] ...           │    │  [React] [Tailwind]  │
-│  Herramientas   [Git] [Docker] ...         │    │  …                   │
-│  Aprendiendo    [ ... ]                    │    │                      │
+│  ◇ Lenguajes                               │    │  ◇ Lenguajes         │
+│  [JavaScript] [TypeScript] [PHP]           │    │  [◦ JavaScript]      │
+│                                            │    │  [◦ TypeScript]      │
+│  ◇ Back-End                                │    │                      │
+│  [   ⬢   ] [Express] [NestJS] ...          │    │  ◇ Back-End          │
+│                                            │    │  [◦ Node.js] ...     │
 └────────────────────────────────────────────┘    └──────────────────────┘
 ```
 
-Filas con la etiqueta a la izquierda y los badges a la derecha (no una grilla de tarjetas iguales). En mobile la etiqueta pasa arriba.
+Cada grupo es una tarjeta con su nombre, un ícono chico y sus tecnologías. Las tarjetas se apilan al scrollear (no forman una grilla).
 
-- Íconos de un solo color, con el color del texto (no los colores de cada marca).
-- Solo el grupo Aprendiendo lleva una línea de texto debajo del nombre.
+- Apilado (`components/ui/CardStack`): el bloque queda fijo bajo la navbar y cada gesto de rueda o touchpad trae una sola tarjeta desde abajo, que se apoya sobre las anteriores; al subir, se va. Un gesto largo no salta tarjetas: mientras dura la pila, `hooks/motion/useStepScroll` avanza de a una. Cada muesca o barrida nueva avanza enseguida y la inercia de la anterior se ignora (`lib/scroll/stepGate`). Fuera de la pila, y con teclado o la barra, el scroll es libre. Cada tarjeta queda 52 px más abajo que la anterior, así los títulos siguen a la vista, y las de atrás se achican un 3,5 % por cada tarjeta que tienen encima. Transición de 350 ms, `ease-out-expo`. En táctil, con movimiento reducido, o si la pila no entra en la pantalla (menos de 560 px de alto, o de 720 px en ventanas angostas), los grupos van uno debajo del otro, siempre a la vista.
+
+- Cada tecnología es una caja con borde y radio `sm`, sin relleno, con el nombre en negrita.
+- Al pasar el mouse, el nombre se reemplaza por el ícono de la tecnología, centrado. La transición es pausada: 400 ms el ícono y 300 ms el nombre. El ancho lo da el nombre y no cambia, así ninguna caja vecina se mueve ni salta de renglón.
+- En táctil (sin mouse) se ven el ícono y el nombre juntos.
+- Íconos de un solo color, con el color del texto (no los colores de cada marca). Son decorativos: el nombre sigue en el documento para los lectores de pantalla.
+- El cursor es `pointer` sobre cada caja.
+- Aprendiendo se distingue con borde punteado, además de su título y su nota. Es el único grupo con nota.
 - Los datos están en `data/stack/` (tecnologías, y nombres y orden de los grupos); `lib/stack/groupSkills` arma los seis grupos y manda a Aprendiendo las que tienen `learning: true`.
 
 ### Proyectos
