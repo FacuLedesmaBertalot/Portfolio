@@ -411,14 +411,15 @@ portfolio/
 
 #### M10-02 · Componentes del stack
 
-- [ ] `SkillBadge` (ícono + nombre): el ícono es decorativo (`aria-hidden`) y el nombre va como texto
-- [ ] `SkillGroup`: título + lista semántica (`<ul>`) de badges
-- [ ] Mapa de íconos (devicon o simple-icons vía react-icons) con fallback para tecnologías sin ícono
-- [ ] Variante visual para "Aprendiendo", distinguible sin depender solo del color
+- [x] `SkillBadge` (ícono + nombre): el ícono es decorativo (`aria-hidden`) y el nombre va como texto
+- [x] `SkillGroup`: título + lista semántica (`<ul>`) de badges
+- [x] Mapa de íconos (devicon o simple-icons vía react-icons) con fallback para tecnologías sin ícono
+- [x] Variante visual para "Aprendiendo", distinguible sin depender solo del color
+- [x] Grupos en tarjetas apiladas: cada gesto de scroll trae una (en táctil o con movimiento reducido, en lista)
 
 #### M10-03 · Sección Stack técnico
 
-- [ ] Sección `Stack` con los 6 grupos en filas: el nombre a la izquierda y las tecnologías a la derecha (en mobile, el nombre arriba)
+- [ ] Sección `Stack` con los 6 grupos apilados: el nombre del grupo y debajo sus tecnologías
 - [ ] Títulos y textos con `t('stack.*')` en español e inglés
 - [ ] Link "Stack" en la navbar y el menú mobile, con ancla y resaltado de sección activa
 - [ ] Ubicarla entre Sobre mí y Proyectos

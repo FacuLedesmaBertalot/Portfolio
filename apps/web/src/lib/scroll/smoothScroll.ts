@@ -8,6 +8,9 @@ const notify = () => {
 };
 
 const LERP = 0.08;
+const STEP_SECONDS = 0.25;
+
+let active: Lenis | null = null;
 
 export function startSmoothScroll(): () => void {
   const lenis = new Lenis({
@@ -17,9 +20,16 @@ export function startSmoothScroll(): () => void {
     stopInertiaOnNavigate: true,
   });
   lenis.on('scroll', notify);
+  active = lenis;
   return () => {
+    active = null;
     lenis.destroy();
   };
+}
+
+export function scrollToY(top: number): void {
+  if (active) active.scrollTo(top, { duration: STEP_SECONDS });
+  else window.scrollTo({ top });
 }
 
 export function onSmoothScroll(listener: Listener): () => void {
