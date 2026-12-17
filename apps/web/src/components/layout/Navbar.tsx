@@ -28,7 +28,7 @@ export function Navbar() {
           {t('brand')}
         </a>
 
-        <nav aria-label={tNav('label')} className="hidden md:block">
+        <nav aria-label={tNav('label')} className="hidden lg:block">
           <NavLinks layout="bar" activeId={activeId} />
         </nav>
 
@@ -38,7 +38,7 @@ export function Navbar() {
             ref={buttonRef}
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             aria-expanded={open}
             aria-controls={MENU_ID}
             aria-label={open ? tNav('closeMenu') : tNav('openMenu')}
@@ -50,7 +50,7 @@ export function Navbar() {
       </Container>
 
       {open && (
-        <nav id={MENU_ID} aria-label={tNav('label')} className="border-t border-line md:hidden">
+        <nav id={MENU_ID} aria-label={tNav('label')} className="border-t border-line lg:hidden">
           <Container className="py-3">
             <NavLinks layout="stack" activeId={activeId} onNavigate={close} />
           </Container>
