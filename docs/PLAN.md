@@ -28,7 +28,7 @@ portfolio/
 │  │  └─ src/
 │  │     ├─ components/    # UI reutilizable, en subcarpetas: ui/, layout/, toggles/, scene/, typewriter/
 │  │     ├─ sections/      # una carpeta por sección: hero/ (con hero/scene/), about/, stack/...
-│  │     ├─ data/          # por tema: site/ (nav, social, cv), hero/, about/, projects.ts, certificates.ts, skills.ts
+│  │     ├─ data/          # por tema: site/ (nav, social, cv), hero/, about/, projects.ts, certificates.ts, stack/
 │  │     ├─ locales/       # es/*.json, en/*.json
 │  │     ├─ types/         # Project, Certificate, Skill, SkillGroup
 │  │     ├─ hooks/         # layout/, motion/, typewriter/
@@ -400,14 +400,14 @@ portfolio/
 
 ## 7. Módulo 10 — Stack técnico
 
-**Enfoque:** una sección propia con las tecnologías que manejo, agrupadas en **Lenguajes, Front-End, Back-End, Databases, Herramientas y Aprendiendo**. Los datos viven en `data/skills.ts` (tipados, con textos `Localized`) y la sección solo los renderiza. Reemplaza al antiguo M2-03 y se hace junto con el Módulo 2. Sus textos nacen como claves de i18n (namespace `stack`).
+**Enfoque:** una sección propia con las tecnologías que manejo, agrupadas en **Lenguajes, Front-End, Back-End, Databases, Herramientas y Aprendiendo**. Los datos viven en `data/stack/` (tipados, con textos `Localized`) y la sección solo los renderiza. Reemplaza al antiguo M2-03 y se hace junto con el Módulo 2. Sus textos nacen como claves de i18n (namespace `stack`).
 
 #### M10-01 · Modelo de datos del stack
 
-- [ ] Tipos `SkillGroup` (`languages`, `frontend`, `backend`, `databases`, `tools`) y `Skill` (id, name, group, icon, `learning`) en `types/`
-- [ ] Archivo `data/skills.ts` tipado: el grupo Aprendiendo se arma con las skills marcadas `learning: true`
-- [ ] Nombres de grupo y notas opcionales como `Localized<string>`
-- [ ] Cargar mis tecnologías reales en cada grupo
+- [x] Tipos `SkillGroup` (`languages`, `frontend`, `backend`, `databases`, `tools`) y `Skill` (id, name, group, icon, `learning`) en `types/`
+- [x] Archivo `data/stack/skills.ts` tipado: el grupo Aprendiendo se arma con las skills marcadas `learning: true`
+- [x] Nombres de grupo y notas opcionales como `Localized<string>`
+- [x] Cargar mis tecnologías reales en cada grupo
 
 #### M10-02 · Componentes del stack
 
@@ -418,7 +418,7 @@ portfolio/
 
 #### M10-03 · Sección Stack técnico
 
-- [ ] Sección `Stack` con los 6 grupos en grilla responsive (1 columna en mobile, 2 en tablet, 3 en desktop)
+- [ ] Sección `Stack` con los 6 grupos en filas: el nombre a la izquierda y las tecnologías a la derecha (en mobile, el nombre arriba)
 - [ ] Títulos y textos con `t('stack.*')` en español e inglés
 - [ ] Link "Stack" en la navbar y el menú mobile, con ancla y resaltado de sección activa
 - [ ] Ubicarla entre Sobre mí y Proyectos
