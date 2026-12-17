@@ -294,6 +294,10 @@ Desktop                                           Mobile
 
 Filas con la etiqueta a la izquierda y los badges a la derecha (no una grilla de tarjetas iguales). En mobile la etiqueta pasa arriba.
 
+- Íconos de un solo color, con el color del texto (no los colores de cada marca).
+- Solo el grupo Aprendiendo lleva una línea de texto debajo del nombre.
+- Los datos están en `data/stack/` (tecnologías, y nombres y orden de los grupos); `lib/stack/groupSkills` arma los seis grupos y manda a Aprendiendo las que tienen `learning: true`.
+
 ### Proyectos
 
 ```
