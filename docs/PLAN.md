@@ -151,6 +151,12 @@ portfolio/
 - [ ] Timeline de estudios y experiencia
 - [ ] Animaciones de entrada sutiles, respetando `prefers-reduced-motion`
 
+#### M2-05 · Experiencia desplegable y ajustes de Sobre mí
+
+- [ ] Experiencia desplegable: a la vista el puesto, la empresa y el período; al hacer clic, los detalles y las tareas
+- [ ] Dejar armada la forma para cargar después los textos de Sobre mí y Experiencia
+- [ ] Quitar la terminal decorativa de Sobre mí
+
 ## 4. Módulos 3 a 5
 
 ### Módulo 3 — Proyectos
@@ -423,6 +429,12 @@ portfolio/
 - [ ] Test: se renderizan los 6 grupos y ninguno queda vacío
 - [ ] Test: una skill con `learning: true` aparece solo en Aprendiendo
 - [ ] Revisar contraste en modo claro y oscuro, y lectura con lector de pantalla
+
+#### M10-05 · Buscador de tecnologías en la terminal (opcional)
+
+- [ ] Buscar en la terminal las tecnologías que manejo (por ejemplo, NestJS); si no está, avisarlo
+- [ ] Sumarla a la sección sin reemplazar los grupos
+- [ ] Accesibilidad y textos en español e inglés
 
 ## 8. Roadmap
 
