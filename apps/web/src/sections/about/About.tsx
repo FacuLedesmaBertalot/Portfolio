@@ -9,7 +9,6 @@ import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion'
 import { useSceneryMotion } from '@/hooks/scene/sceneStageContext';
 import { cx } from '@/lib/ui/cx';
 import { AboutBio } from '@/sections/about/AboutBio';
-import { AboutTerminal } from '@/sections/about/AboutTerminal';
 import { BackgroundList } from '@/sections/about/BackgroundList';
 import { ProfilePhoto } from '@/sections/about/ProfilePhoto';
 import { AboutBackdrop, AboutVeil } from '@/sections/about/scene/AboutBackdrop';
@@ -23,9 +22,6 @@ export function About() {
   const reduced = usePrefersReducedMotion();
   const { paused, togglePaused } = useSceneryMotion();
 
-  // La torre vive en el escenario del fondo: desde `lg`, a la izquierda, detrás de una columna
-  // libre; por debajo, en una franja de `--tower-h` arriba de la pantalla, que la sección deja
-  // libre como padding. El texto va sobre su propio papel (`AboutVeil`).
   return (
     <section
       id={SECTION_ID}
@@ -52,7 +48,6 @@ export function About() {
           </div>
           <BackgroundList title={t('experience')} entries={experience} />
           <BackgroundList title={t('education')} entries={education} />
-          <AboutTerminal />
           {!reduced && <MotionToggle paused={paused} onToggle={togglePaused} />}
         </div>
       </Container>

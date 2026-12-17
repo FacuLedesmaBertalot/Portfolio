@@ -7,10 +7,5 @@
   "experience": "Experience",
   "education": "Education",
   "present": "present",
-  "photoAlt": "Photo of Facundo Ledesma Bertalot",
-  "terminal": {
-    "whoami": "Full-Stack Developer",
-    "stack": "React · TypeScript · Node.js · Tailwind",
-    "status": "Available for new projects"
-  }
+  "photoAlt": "Photo of Facundo Ledesma Bertalot"
 }
