@@ -4,6 +4,9 @@
   "theme": {
     "toggle": "Modo oscuro"
   },
+  "language": {
+    "toggle": "ES: cambiar idioma a inglés"
+  },
   "social": {
     "github": "GitHub",
     "linkedin": "LinkedIn",

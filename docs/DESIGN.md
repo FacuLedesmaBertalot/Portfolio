@@ -76,6 +76,11 @@ Reglas que salen de esa tabla:
 - **Sin parpadeo:** `public/theme-init.js` (un script clásico y bloqueante, cargado desde el `<head>`) aplica la clase antes del primer pintado. No es un módulo porque se diferiría y volvería el parpadeo. Su lógica es la misma que `lib/theme.ts`: si cambia una, cambia la otra. `index.html` no lleva código, solo referencias.
 - **Botón:** `ThemeToggle` en la navbar, visible también en mobile. Es un botón de estado: el nombre no cambia ("Modo oscuro") y `aria-pressed` indica si está activo. El ícono muestra la acción (luna en claro, sol en oscuro).
 
+### Idioma y navbar
+
+- **Selector** (`LanguageSwitcher`): un solo botón con la sigla del idioma en que está la página ("ES" en español, "EN" en inglés); al pulsarlo cambia al otro y cursor `pointer`. El nombre accesible empieza con la sigla ("ES: cambiar idioma a inglés"). La primera vez se usa el idioma del navegador (si no es español ni inglés, español) y la elección queda en `localStorage`.
+- **Corte de la navbar:** los enlaces y el selector se ven desde `lg`; por debajo van en el menú hamburguesa. Con `md`, los cinco enlaces se partían en dos líneas a 768 px.
+
 ## Tipografía
 
 Tres roles, tres familias variables autoalojadas con `@fontsource-variable` (sin pedirle nada a Google en cada visita, sin salto de layout por una fuente externa).

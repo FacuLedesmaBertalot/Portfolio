@@ -4,6 +4,9 @@
   "theme": {
     "toggle": "Dark mode"
   },
+  "language": {
+    "toggle": "EN: switch language to Spanish"
+  },
   "social": {
     "github": "GitHub",
     "linkedin": "LinkedIn",

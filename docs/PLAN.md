@@ -320,9 +320,9 @@ portfolio/
 
 #### M8-02 · Integración continua
 
-- [ ] Workflow de GitHub Actions en cada PR: install, lint, typecheck, test y build
-- [ ] Caché de dependencias de npm
-- [ ] Proteger `main`: merge solo con CI en verde
+- [x] Workflow de GitHub Actions en cada PR: install, lint, typecheck, test y build
+- [x] Caché de dependencias de npm
+- [x] Proteger `main`: merge solo con CI en verde
 
 #### M8-03 · Deploy del front
 
@@ -361,10 +361,10 @@ portfolio/
 
 #### M9-02 · Selector de idioma
 
-- [ ] Botón ES / EN en la navbar y en el menú mobile
-- [ ] Detectar el idioma del navegador la primera vez
-- [ ] Guardar la elección en localStorage
-- [ ] Cambio sin recargar la página y con `aria-label` descriptivo
+- [x] Botón ES / EN en la navbar y en el menú mobile
+- [x] Detectar el idioma del navegador la primera vez
+- [x] Guardar la elección en localStorage
+- [x] Cambio sin recargar la página y con `aria-label` descriptivo
 
 #### M9-03 · Traducir los textos de la UI
 
