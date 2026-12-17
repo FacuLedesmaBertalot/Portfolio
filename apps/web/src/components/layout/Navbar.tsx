@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { NavLinks } from '@/components/layout/NavLinks';
+import { LanguageSwitcher } from '@/components/toggles/LanguageSwitcher';
 import { ThemeToggle } from '@/components/toggles/ThemeToggle';
 import { navSections } from '@/data/site/navigation';
 import { useActiveSection } from '@/hooks/layout/useActiveSection';
@@ -33,6 +34,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <LanguageSwitcher className="max-lg:hidden" />
           <ThemeToggle />
           <Button
             ref={buttonRef}
@@ -53,6 +55,9 @@ export function Navbar() {
         <nav id={MENU_ID} aria-label={tNav('label')} className="border-t border-line lg:hidden">
           <Container className="py-3">
             <NavLinks layout="stack" activeId={activeId} onNavigate={close} />
+            <div className="mt-2 border-t border-line pt-3">
+              <LanguageSwitcher />
+            </div>
           </Container>
         </nav>
       )}
