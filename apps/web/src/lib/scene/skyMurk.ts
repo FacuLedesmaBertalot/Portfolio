@@ -1,13 +1,7 @@
-// El cielo de Mordor: un manto de nubes de ceniza que cubre todo el Hero, pesado y bajo, con las
-// últimas brasas del horizonte asomando por debajo. Son manchas anchas que se pisan, como una
-// aguada gris sobre papel mojado.
-
 import type { Drifting } from '@/lib/scene/sceneAtmosphere';
 
-/** El lienzo del cielo: ocupa todo el Hero y se ancla arriba (el paisaje se ancla abajo). */
 export const SKY = { width: 1440, height: 900, anchor: 'xMidYMin' } as const;
 
-/** `ash` es la ceniza gris; `ember` es la ceniza teñida por el resplandor del horizonte. */
 export type MurkTone = 'ash' | 'ember';
 
 export interface MurkBank extends Drifting {
@@ -16,11 +10,9 @@ export interface MurkBank extends Drifting {
   rx: number;
   ry: number;
   tone: MurkTone;
-  /** Qué tan espeso es (0 a 1). Del lado del texto es más ralo para no ensuciar la lectura. */
   weight: number;
 }
 
-/** El manto alto: cubre toda la parte de arriba y se mueve poco con el cursor. */
 export const highMurk: readonly MurkBank[] = [
   { x: 120, y: 70, rx: 460, ry: 90, tone: 'ash', weight: 0.45, duration: '110s', reverse: false },
   { x: 620, y: 40, rx: 520, ry: 100, tone: 'ash', weight: 0.7, duration: '96s', reverse: true },
@@ -40,7 +32,6 @@ export const highMurk: readonly MurkBank[] = [
   },
 ];
 
-/** El manto bajo: pesa sobre las cumbres, más espeso del lado del volcán y con brasas debajo. */
 export const lowMurk: readonly MurkBank[] = [
   { x: 260, y: 360, rx: 420, ry: 70, tone: 'ash', weight: 0.3, duration: '78s', reverse: false },
   { x: 700, y: 340, rx: 560, ry: 90, tone: 'ash', weight: 0.75, duration: '86s', reverse: true },

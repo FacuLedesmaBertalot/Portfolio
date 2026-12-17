@@ -1,9 +1,7 @@
-/** Geometría del paisaje del Hero. Todo está en las unidades del `viewBox`, no en píxeles. */
 export const SCENE = { width: 1440, height: 480, bleed: 80 } as const;
 
 export type Point = readonly [x: number, y: number];
 
-/** Lee una lista escrita como pares `x,y` separados por espacios. */
 export function points(text: string): Point[] {
   return text
     .trim()
@@ -14,7 +12,6 @@ export function points(text: string): Point[] {
     });
 }
 
-/** Generador pseudoaleatorio con semilla: el dibujo es siempre el mismo, en cada carga. */
 export function seeded(seed: number): () => number {
   let state = seed;
   return () => {
@@ -23,24 +20,16 @@ export function seeded(seed: number): () => number {
   };
 }
 
-/** Redondea a un decimal: el `path` pesa menos y nadie ve la diferencia. */
 export const round = (value: number) => Math.round(value * 10) / 10;
 
-/** Un número como texto de un `path`, ya redondeado. */
 export const num = (value: number) => String(round(value));
 
 interface RoughenOptions {
-  /** Cuántas veces se parte cada tramo. */
   depth: number;
-  /** Cuánto se corre, como máximo, el primer punto medio (en unidades del `viewBox`). */
   amplitude: number;
   seed: number;
 }
 
-/**
- * Parte cada tramo por la mitad y corre el punto medio al azar, varias veces y cada vez menos.
- * Una línea recta pasa a ser un filo de roca, como dibujado a mano, sin costo al dibujar.
- */
 export function roughen(line: readonly Point[], { depth, amplitude, seed }: RoughenOptions) {
   const random = seeded(seed);
   let current = [...line];
@@ -70,39 +59,27 @@ function toPath(line: readonly Point[]): string {
   return line.map(([x, y]) => `${String(x)} ${String(y)}`).join(' L');
 }
 
-/** Una línea abierta con los puntos dados: un trazo de pluma. */
 export function polyline(line: readonly Point[]): string {
   return `M${toPath(line)}`;
 }
 
-/** Un polígono cerrado con los puntos dados. */
 export function closed(line: readonly Point[]): string {
   return `M${toPath(line)} Z`;
 }
 
-/** Hasta dónde llega una cresta: el piso y los dos costados, en unidades del `viewBox`. */
 export interface RidgeFrame {
   floor: number;
   left: number;
   right: number;
-  /**
-   * Sigue plana este tramo más allá de cada punta de la línea y después baja en pendiente hasta
-   * el piso. Sin `taper` sigue plana hasta los costados del marco.
-   */
   taper?: number;
 }
 
-/** El marco del paisaje del Hero: sobra `bleed` a cada lado y por debajo. */
 const LANDSCAPE_FRAME: RidgeFrame = {
   floor: SCENE.height + SCENE.bleed,
   left: -SCENE.bleed,
   right: SCENE.width + SCENE.bleed,
 };
 
-/**
- * Sigue una línea a cada costado con su reflejo (`copies` veces): la silueta continúa con picos
- * parecidos en vez de cortarse o seguir plana. Lo que se agrega queda fuera del lienzo.
- */
 export function mirrored(line: readonly Point[], copies: number): Point[] {
   const first = line.at(0);
   const last = line.at(-1);
@@ -116,18 +93,10 @@ export function mirrored(line: readonly Point[], copies: number): Point[] {
   return tiles.flat();
 }
 
-/**
- * El tramo vertical de una aguada (`Wash`) que pinta una cresta: de su punto más alto a `floor`.
- * Fijarlo permite estirar la cresta hacia abajo sin cambiar cómo se ve la aguada.
- */
 export function washSpan(line: readonly Point[], floor: number): readonly [number, number] {
   return [Math.min(...line.map(([, y]) => y)), floor];
 }
 
-/**
- * Una cresta como polígono que se apoya en el piso. Se extiende más allá del lienzo a cada lado y
- * por debajo (`frame`), para que el parallax nunca deje ver el corte de la capa.
- */
 export function ridge(line: readonly Point[], frame: RidgeFrame = LANDSCAPE_FRAME): string {
   const first = line.at(0);
   const last = line.at(-1);
@@ -147,16 +116,10 @@ export function ridge(line: readonly Point[], frame: RidgeFrame = LANDSCAPE_FRAM
 
 interface BlobOptions {
   seed: number;
-  /** Cuánto se aplana la mitad de abajo (de 0 a 1): una piedra apoyada en el pasto. */
   flat?: number;
-  /** Cuánto varía el radio de un punto a otro (0 es una elipse perfecta). */
   wobble?: number;
 }
 
-/**
- * Una forma redondeada e irregular, como una piedra o una mancha de agua en el papel: una elipse
- * con el radio movido al azar en cada punto, unida con curvas suaves.
- */
 export function blob(center: Point, radius: Point, { seed, flat = 0, wobble = 0.24 }: BlobOptions) {
   const random = seeded(seed);
   const [cx, cy] = center;

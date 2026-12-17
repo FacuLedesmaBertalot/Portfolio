@@ -18,7 +18,6 @@ const linkClasses = cx(
   focusRing,
 );
 
-/** Link con ícono a un perfil o al email. El nombre accesible sale de `social.<id>`. */
 export function SocialLink({ id, href }: Readonly<SocialLinkData>) {
   const { t } = useTranslation();
   const Icon = icons[id];

@@ -11,7 +11,6 @@ import { cliffs, rim, spireRocks } from '@/lib/scene/baradDur/rocks';
 import { CarvedRock } from '@/sections/about/scene/CarvedRock';
 import { PEN, STONE } from '@/sections/about/scene/towerTones';
 
-/** Las dos torrecillas sueltas: fuste con anillos, ventanas y la corona de púas. */
 function Turrets() {
   return (
     <g>
@@ -27,7 +26,6 @@ function Turrets() {
   );
 }
 
-/** La fortaleza: la muralla con sus pilares y, al frente, contrafuertes, aguilones y portales. */
 function Fortress() {
   return (
     <g>
@@ -54,7 +52,6 @@ function Fortress() {
   );
 }
 
-/** El borde de roca del frente y la puerta, el único punto de luz del pie. */
 function Rim() {
   return (
     <g>
@@ -70,11 +67,6 @@ function Rim() {
   );
 }
 
-/**
- * El pie de la torre: las rocas que trepan por la aguja, las torrecillas, los riscos de los
- * costados, la fortaleza y el borde de roca. Va un poco más cerca que la aguja: al llegar, se
- * separa apenas de ella.
- */
 export function TowerBase() {
   return (
     <g transform={MODEL_FIT}>

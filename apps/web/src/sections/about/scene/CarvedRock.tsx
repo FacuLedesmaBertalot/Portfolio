@@ -3,14 +3,9 @@ import { PEN, STONE } from '@/sections/about/scene/towerTones';
 
 interface CarvedRockProps {
   rock: Rubble;
-  /** El `id` del recorte con la forma de la masa (ver `TowerDefs`). */
   clip: string;
 }
 
-/**
- * Roca picada en bloques (ver `rubble`): la masa, y dentro de ella cada bloque con su cara de luz,
- * la de costado y la de sombra, las hendijas entre bloques y el filo con luz; el contorno, a pluma.
- */
 export function CarvedRock({ rock, clip }: Readonly<CarvedRockProps>) {
   return (
     <g>

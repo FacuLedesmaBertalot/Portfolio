@@ -4,7 +4,6 @@ import { cx } from '@/lib/ui/cx';
 
 interface ButtonLinkProps extends ComponentProps<'a'>, ButtonStyleProps {}
 
-/** Un `<a>` con el aspecto de un botón: para navegar o descargar, no para ejecutar una acción. */
 export function ButtonLink({
   variant,
   size,

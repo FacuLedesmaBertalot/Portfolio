@@ -3,14 +3,9 @@ export type Stop = readonly [offset: number, className: string, opacity?: number
 interface WashProps {
   id: string;
   stops: readonly Stop[];
-  /**
-   * De dónde a dónde va la aguada, en unidades del `viewBox`. Por defecto, del borde de arriba al
-   * de abajo de la forma que pinta.
-   */
   span?: readonly [top: number, bottom: number];
 }
 
-/** Una aguada vertical: los tonos de `stops`, de arriba hacia abajo. */
 export function Wash({ id, stops, span }: Readonly<WashProps>) {
   const extent = span
     ? { gradientUnits: 'userSpaceOnUse', y1: span[0], y2: span[1] }

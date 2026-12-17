@@ -1,6 +1,3 @@
-// La lava, el humo y las brasas del cráter. El centro del cráter es `CRATER` (mountainScene).
-
-/** Vetas de lava que bajan por la falda; cada una vacila a su ritmo. */
 export const lavaVeins = [
   { path: 'M996 151 C988 182 1004 206 994 236 S1006 280 1012 312', delay: '0s', duration: '2.6s' },
   {
@@ -11,10 +8,6 @@ export const lavaVeins = [
   { path: 'M984 150 C974 168 982 186 968 206', delay: '1.7s', duration: '2.2s' },
 ] as const;
 
-/**
- * Humo: parte del cráter, sube inclinado por el viento, se ensancha y se disipa. Nueve bocanadas
- * de tamaños distintos, desfasadas para que siempre haya alguna a medio camino.
- */
 export const smokePuffs = [
   { dx: 90, delay: '0s', duration: '11s', rx: 34 },
   { dx: 150, delay: '1.2s', duration: '13s', rx: 46 },
@@ -27,7 +20,6 @@ export const smokePuffs = [
   { dx: 240, delay: '10.3s', duration: '15s', rx: 56 },
 ] as const;
 
-/** Brasas: puntos que se desprenden del cráter y suben antes de apagarse. */
 export const embers = [
   { x: 985, r: 2, dx: -26, rise: -130, delay: '0s', duration: '5.5s' },
   { x: 1001, r: 1.6, dx: 20, rise: -170, delay: '1.1s', duration: '6.8s' },

@@ -11,14 +11,8 @@ import {
   stones,
 } from '@/lib/scene/sceneGround';
 
-// La franja donde la acuarela se desvanece en el papel, justo encima del borde irregular. Sobra
-// por debajo del borde, así el cursor (que corre la capa hasta 10 unidades) nunca deja ver un corte.
 const FADE = { top: 428, height: 44 };
 
-/**
- * El primer plano: la llanura de pasto seco en ocre, un camino claro, piedras oscuras y, abajo,
- * el borde de la hoja. Es estático: miles de trazos, dibujados una sola vez.
- */
 export function SceneGround() {
   return (
     <g>

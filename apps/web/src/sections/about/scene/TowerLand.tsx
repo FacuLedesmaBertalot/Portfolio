@@ -12,12 +12,10 @@ import {
   towerMurk,
 } from '@/lib/scene/gorgoroth';
 
-/** El cielo: el manto de ceniza, apenas teñido de brasa a la altura del Ojo. */
 export function TowerSky() {
   return <Murk banks={towerMurk} defs="about" />;
 }
 
-/** La cadena lejana, pálida y lisa, con la niebla que tapa su base. */
 export function FarRange() {
   return (
     <g>
@@ -32,7 +30,6 @@ export function FarRange() {
   );
 }
 
-/** La meseta donde se apoya la torre: va con ella, detrás de los cimientos. */
 export function Plateau() {
   return (
     <g>
@@ -48,7 +45,6 @@ export function Plateau() {
   );
 }
 
-/** El primer plano: niebla al pie de la torre y, delante, los peñascos oscuros con trazos. */
 export function NearGround() {
   return (
     <g>

@@ -8,11 +8,6 @@ interface ScenePlaceProps {
   children: ReactNode;
 }
 
-/**
- * Monta la escena de una sección en su marco del escenario. La escena sigue siendo de la
- * sección (su estado, sus props), pero se pinta detrás de toda la página, donde la cámara la
- * recorre. Dentro, cada capa declara su profundidad con `relayDepth` o `relayStill`.
- */
 export function ScenePlace({ id, children }: Readonly<ScenePlaceProps>) {
   const { stage } = useSceneStage();
   const slot = useMemo(

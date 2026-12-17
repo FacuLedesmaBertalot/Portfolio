@@ -9,10 +9,8 @@ import {
 import { crownDetail, spireMasonry, spireRing } from '@/lib/scene/baradDur/spireDetail';
 import { PEN, STONE } from '@/sections/about/scene/towerTones';
 
-// El tramo de la corona con la jaula de costillas (en sombra entre una y otra), recortado a la aguja.
 const CROWN_FACE = 'M280 150H440V300H280Z';
 
-/** La corona: la cara, las costillas con su filo de luz, el borde de la cúpula y la ventana. */
 function Crown() {
   return (
     <g>
@@ -27,7 +25,6 @@ function Crown() {
   );
 }
 
-/** Los tramos de pilares, el anillo de púas y la luz y la sombra de los costados. */
 function Masonry() {
   return (
     <g>
@@ -47,11 +44,6 @@ function Masonry() {
   );
 }
 
-/**
- * La aguja de Barad-dûr, como la miniatura de referencia: piedra negra, apretada de pilares y
- * nervaduras, con el filo izquierdo de cada relieve tocado por la luz. Es estática: se dibuja una
- * sola vez (el Ojo y los cuernos van en su propia capa).
- */
 export function TowerBody() {
   return (
     <g transform={MODEL_FIT}>

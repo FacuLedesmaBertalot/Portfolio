@@ -23,11 +23,8 @@ const SECTION_ID = 'hero';
 const TITLE_ID = 'hero-title';
 const PROJECTS_HREF = '#projects' satisfies `#${NavSectionId}`;
 
-// El email vive en el footer y en Contacto; el Hero muestra solo los perfiles.
 const profileLinks = socialLinks.filter(({ id }) => id !== 'email');
 
-// Entrada escalonada: no espera al typewriter, para no demorar la acción principal. Cada
-// bloque llega con menos recorrido y menos duración que el anterior, y a un ritmo distinto.
 const rise = 'animate-rise motion-reduce:animate-none';
 const riseTagline = cx(rise, '[--rise-delay:250ms] [--rise-duration:600ms] [--rise-y:0.75rem]');
 const riseActions = cx(rise, '[--rise-delay:380ms] [--rise-duration:500ms] [--rise-y:0.5rem]');
@@ -72,7 +69,6 @@ export function Hero() {
               </ButtonLink>
             )}
           </div>
-          {/* -ml-3: el ícono (20 px) está centrado en un área táctil de 44 px; así queda a ras del texto. */}
           <div className={cx(riseProfiles, '-ml-3 mt-8 flex items-center gap-1')}>
             <ul aria-label={t('profiles')} className="flex gap-1">
               {profileLinks.map((link) => (

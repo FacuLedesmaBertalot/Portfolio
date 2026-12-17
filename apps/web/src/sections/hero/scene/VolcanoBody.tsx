@@ -11,11 +11,6 @@ import {
   volcanoEdge,
 } from '@/lib/scene/mountainScene';
 
-/**
- * La roca del volcán, como una acuarela con pluma: una aguada clara que se entibia hacia la base,
- * canaletas y una cara en sombra en gris frío, sombreado a lápiz que sigue la pendiente y grietas
- * que bajan desde la cresta. Es estática: se dibuja una sola vez.
- */
 export function VolcanoBody() {
   return (
     <g>
@@ -47,7 +42,6 @@ export function VolcanoBody() {
           className="stroke-cloud-800/35 dark:stroke-cloud-950/40"
         />
       </g>
-      {/* El borde: el agua se junta en el filo y lo oscurece, como en una aguada. */}
       <path
         d={volcanoEdge}
         fill="none"

@@ -10,7 +10,6 @@ import {
 import { SCENE } from '@/lib/scene/sceneGeometry';
 import { plain } from '@/lib/scene/sceneGround';
 
-/** Manchas redondas: el resplandor, el humo, las nubes y la niebla. */
 function SceneBlooms() {
   return (
     <>
@@ -46,10 +45,8 @@ function SceneBlooms() {
   );
 }
 
-// El tono de la roca al pie, que se entibia hacia el llano.
 const WARM_ROCK = 'text-ochre-200 dark:text-ochre-900';
 
-/** Aguadas verticales: cada cadena, de su tono arriba a la bruma abajo. */
 function SceneWashes() {
   return (
     <>
@@ -85,8 +82,6 @@ function SceneWashes() {
           [0, 'text-cloud-400 dark:text-cloud-800'],
           [0.35, 'text-cloud-300 dark:text-cloud-900'],
           [0.75, WARM_ROCK],
-          // Debajo del llano (tapado en reposo) la aguada se desvanece: al alejarse, el pie del
-          // volcán se funde con las lomas en vez de cortarse.
           [0.86, WARM_ROCK, 0],
         ]}
       />
@@ -109,7 +104,6 @@ function SceneWashes() {
   );
 }
 
-// Un rectángulo que tapa de sobra todo lo que puede llegar a verse de una capa.
 const EVERYWHERE = {
   x: -SCENE.width * 5,
   y: -SCENE.height * 5,
@@ -117,10 +111,6 @@ const EVERYWHERE = {
   height: SCENE.height * 12,
 };
 
-/**
- * Los trazos de la roca se desvanecen en el pie del volcán, que en reposo queda debajo del
- * llano. Así, cuando la cámara lo aleja, no termina en un corte recto.
- */
 function FootMask() {
   return (
     <>
@@ -142,7 +132,6 @@ function FootMask() {
   );
 }
 
-/** Recortes: el sombreado y las manchas no se salen de la forma que pintan. */
 function SceneClips() {
   return (
     <>
@@ -166,10 +155,6 @@ function SceneClips() {
   );
 }
 
-/**
- * Los degradés y recortes que usan las capas. Va en un `svg` sin tamaño: las referencias
- * `url(#id)` funcionan entre `svg` del mismo documento.
- */
 export function SceneDefs() {
   return (
     <svg aria-hidden="true" width="0" height="0" className="absolute">

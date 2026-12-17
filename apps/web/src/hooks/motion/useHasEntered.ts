@@ -1,6 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
 
-/** Pasa a `true` la primera vez que el elemento se ve en pantalla, y ya no vuelve atrás. */
 export function useHasEntered(ref: RefObject<Element | null>): boolean {
   const [entered, setEntered] = useState(false);
 

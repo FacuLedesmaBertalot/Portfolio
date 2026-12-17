@@ -1,16 +1,11 @@
 {
   "bio": {
-    "origin": "Llegué a la programación por curiosidad: quería entender cómo funcionan las aplicaciones y el software en general, y la lógica que hay detrás.",
-    "today": "Me formé en desarrollo web en la Universidad Nacional del Comahue y hoy trabajo como desarrollador frontend en Talently Lab.",
-    "goal": "Busco trabajo en desarrollo de software. Cuando no estoy programando, me gusta ver películas."
+    "origin": "Soy desarrollador full-stack y vivo en Neuquén. Trabajo en todo el stack, y lo que más disfruto es el backend: modelar la base de datos, pensar la lógica de negocio y armar APIs claras.",
+    "today": "Hoy trabajo como frontend en Talently Lab, en un e-commerce donde armé la autenticación y las rutas por rol. En diciembre de 2026 me recibí en Desarrollo Web en la Universidad Nacional del Comahue; como proyecto final hicimos en equipo un sistema interno (SaaS) para una empresa de alquiler de maquinaria pesada.",
+    "goal": "Busco un puesto full-stack. Estoy disponible y abierto a trabajar presencial, híbrido o remoto. Hablo español y tengo inglés B1/B2. Fuera del código: cine, fútbol, NBA, Fórmula 1 y UFC."
   },
   "experience": "Experiencia",
   "education": "Formación",
   "present": "actualidad",
-  "photoAlt": "Foto de Facundo Ledesma Bertalot",
-  "terminal": {
-    "whoami": "Desarrollador Full-Stack",
-    "stack": "React · TypeScript · Node.js · Tailwind",
-    "status": "Disponible para nuevos proyectos"
-  }
+  "photoAlt": "Foto de Facundo Ledesma Bertalot"
 }

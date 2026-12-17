@@ -2,16 +2,8 @@ import { paths, picker } from '@/lib/scene/baradDur/model';
 import { masonry, type Band } from '@/lib/scene/baradDur/piers';
 import { num, type Point } from '@/lib/scene/sceneGeometry';
 
-// Los detalles de la aguja (unidades del modelo): la jaula de costillas de la corona, el anillo
-// de púas y arcos en punta del fuste, y los tramos de pilares que bajan hasta la fortaleza.
-
-/** Un punto entre `a` y `b` (`t` de 0 a 1). */
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-/**
- * La jaula de la corona: costillas que bajan del borde de la cúpula, se juntan hacia abajo y se
- * curvan apenas hacia afuera. Cada una es una hendija oscura con el filo izquierdo con luz.
- */
 function cage(count: number) {
   const ribs = Array.from({ length: count }, (_, index) => {
     const t = index / (count - 1);
@@ -36,7 +28,6 @@ function cage(count: number) {
 
 const ribs = cage(26);
 
-/** La corona: costillas, el borde de la cúpula y la ventana grande que mira al frente. */
 export const crownDetail = {
   grooves: ribs.grooves,
   lights: ribs.lights,
@@ -52,7 +43,6 @@ export const crownDetail = {
   ]),
 };
 
-/** El anillo del fuste: una corona de púas apretadas y, debajo, una hilera de arcos en punta. */
 function ring() {
   const pick = picker(503);
   const teeth = Array.from({ length: 17 }, (_, index): Point[] => {
@@ -81,7 +71,6 @@ function ring() {
 
 export const spireRing = ring();
 
-/** Los tramos de pilares, de arriba abajo: cada uno más ancho y con pilares más gruesos. */
 const BANDS: readonly Band[] = [
   { top: 300, bottom: 352, left: 312, right: 404, width: [5, 9], spires: 0.1, seed: 521 },
   { top: 400, bottom: 474, left: 298, right: 418, width: [5, 10], spires: 0.35, seed: 523 },

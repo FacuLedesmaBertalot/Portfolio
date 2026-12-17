@@ -1,21 +1,13 @@
 import { EYE, paths, picker, shape } from '@/lib/scene/baradDur/model';
 import { closed, num, polyline, type Point } from '@/lib/scene/sceneGeometry';
 
-// El Ojo y los dos cuernos que lo abrazan, en unidades del modelo (ver `MODEL_FIT`). El Ojo es una
-// llama ancha y horizontal, con forma de almendra y el borde deshilachado; la pupila, una raja
-// vertical. Los cuernos suben gruesos desde la corona y curvan las puntas hacia él, a los lados.
-
 const [CX, CY] = EYE;
 
-/** Medio ancho y medio alto de la almendra, y cuánto se inclina (la punta derecha sube). */
 const ALMOND = { rx: 60, ry: 32, tilt: -0.05 } as const;
 
 interface Flame {
-  /** El tamaño, desde el centro del Ojo (1 es la llama entera). */
   size: number;
-  /** Cuánto salen y entran las lenguas del borde (de 0 a 1). */
   ragged: number;
-  /** Cuánto se corre del centro: las capas no son anillos parejos. */
   shift: Point;
   seed: number;
 }
@@ -27,7 +19,6 @@ function almond({ size, ragged, shift, seed }: Flame): Point[] {
   return Array.from({ length: steps }, (_, index): Point => {
     const angle = (index / steps) * Math.PI * 2;
     const sin = Math.sin(angle);
-    // Más finita cerca de las puntas: la almendra, no la elipse.
     const lens = sin * (0.45 + 0.55 * Math.abs(sin));
     const lick = index % 2 === 0 ? pick(0, ragged) : -pick(0, ragged * 0.5);
     const x = Math.cos(angle) * ALMOND.rx * size * (1 + lick * 0.5);
@@ -72,8 +63,6 @@ export const eyePupil = (() => {
   )} ${num(CY - 2)} ${num(x)} ${num(top)}Z`;
 })();
 
-// El cuerno izquierdo, de la punta hacia abajo por el filo de afuera (con una púa chica) y de
-// vuelta hacia arriba por el de adentro. El derecho es su reflejo, apenas más alto.
 const OUTER: readonly Point[] = [
   [314, 84],
   [311, 98],
@@ -99,16 +88,13 @@ const mirror = (line: readonly Point[]) => line.map(([x, y]): Point => [723 - x,
 
 export const horns = paths([shape(LEFT_HORN, 741, 0.8), shape(mirror(LEFT_HORN), 743, 0.8)]);
 
-/** La cara en sombra: la de adentro del cuerno izquierdo y la de afuera del derecho. */
 export const hornShade = paths([
   [OUTER[0], ...[...INNER].reverse(), [330, 191], [324, 178], [317, 160], [313, 140], [312, 118]],
   mirror([OUTER[0], ...OUTER.slice(1), [318, 188], [314, 172], [312, 156], [313, 136], [316, 112]]),
 ]);
 
-/** El filo de cada cuerno que mira al Ojo: el que toma su luz. */
 export const hornRims = [[OUTER[0], INNER[5], INNER[4]], mirror([OUTER[0], INNER[5], INNER[4]])]
   .map(polyline)
   .join('');
 
-/** El filo con luz (la luz viene de la izquierda): el de afuera del izquierdo, el de adentro del derecho. */
 export const hornLights = [OUTER, mirror(INNER)].map(polyline).join('');
