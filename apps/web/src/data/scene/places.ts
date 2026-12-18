@@ -9,6 +9,7 @@ export interface ScenePlaceEntry {
 export const scenePlaces = [
   { id: 'mount-doom', section: 'hero', frame: 'section' },
   { id: 'barad-dur', section: 'about', frame: 'stage' },
+  { id: 'black-gate', section: 'stack', frame: 'stage' },
 ] as const satisfies readonly ScenePlaceEntry[];
 
 export type ScenePlaceId = (typeof scenePlaces)[number]['id'];
