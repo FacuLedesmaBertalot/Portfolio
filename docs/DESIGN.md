@@ -315,6 +315,7 @@ Cada grupo es una tarjeta con su nombre, un ícono chico y sus tecnologías. Las
 
 - Cada tecnología es una caja con borde y radio `sm`, sin relleno, con el nombre en negrita.
 - Al pasar el mouse, el nombre se reemplaza por el ícono de la tecnología, centrado. La transición es pausada: 400 ms el ícono y 300 ms el nombre. El ancho lo da el nombre y no cambia, así ninguna caja vecina se mueve ni salta de renglón.
+- Tamaño de los íconos: no todos llenan su cuadro (MySQL, PHP o Mongoose son anchos; MongoDB, angosto). `skillIconScale` en `lib/stack/skillIcons.ts` agranda los que dibujan menos, hasta igualar el área visible (unos 0,9 del cuadro, tope 1,35×). Un ícono nuevo se mide y, si queda chico, se suma ahí.
 - En táctil (sin mouse) se ven el ícono y el nombre juntos.
 - Íconos de un solo color, con el color del texto (no los colores de cada marca). Son decorativos: el nombre sigue en el documento para los lectores de pantalla.
 - El cursor es `pointer` sobre cada caja.
