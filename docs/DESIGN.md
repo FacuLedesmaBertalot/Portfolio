@@ -8,7 +8,7 @@ Un portfolio claro, aireado y técnico, sin ruido. Tres colores con roles fijos 
 
 - **Cloudy White** es el fondo y los neutros, con un tinte frío (no grises puros).
 - **Sky Blue** es el color de la acción: botones primarios, links y foco.
-- **Amber Red** es el acento y se usa poco: el cursor del typewriter, el botón de CV y detalles puntuales. Si aparece en todos lados, deja de acentuar.
+- **Amber Red** es el acento y se usa poco: el cursor del typewriter y detalles puntuales. El botón de CV no lo usa: el rojo pleno junto al celeste de "Ver proyectos" competía con él. Si aparece en todos lados, deja de acentuar.
 - El modo claro es la base. El oscuro se compone aparte (no es el claro invertido) y se activa con la clase `dark` en `<html>` (M1-04, ver "Modo oscuro").
 
 Referencias de criterio: las skills `impeccable`, `design-taste-frontend` y `emil-design-eng`, con sus listas de cosas a evitar (eyebrows sobre los títulos, tarjetas iguales como estructura de página, texto con degradé, sombras duras, íconos que son emoji).
@@ -211,7 +211,7 @@ Desktop (1440)                                    Mobile (390)
                                                   └──────────────────────┘
 ```
 
-El boceto es el de la idea inicial; el Hero real no tiene foto ni avatar (ver "Como quedó"). El nombre se escribe con el typewriter y el rol en mono se escribe después. La frase corta y los botones aparecen sin esperar a que termine la animación, para no retrasar la acción principal. "Descargar CV" usa el acento; "Ver proyectos", el primario.
+El boceto es el de la idea inicial; el Hero real no tiene foto ni avatar (ver "Como quedó"). El nombre se escribe con el typewriter y el rol en mono se escribe después. La frase corta y los botones aparecen sin esperar a que termine la animación, para no retrasar la acción principal. "Ver proyectos" es el único botón con relleno (primario); "Descargar CV" va en variante `soft`, un botón de apoyo.
 
 **Como quedó (M2-01):** sin foto, sin avatar y sin terminal: una columna tipográfica a la izquierda (`lg:w-3/5`) y el paisaje de fondo. La terminal existe, pero hoy no se usa (ver más abajo).
 
@@ -248,7 +248,7 @@ El boceto es el de la idea inicial; el Hero real no tiene foto ni avatar (ver "C
 - **Entrada del resto** (`animate-rise`, curva `ease-out-expo`): la frase, los botones y los perfiles suben mientras aparecen, solapados con el typewriter. Cada uno con recorrido, duración y demora distintos, para que se lea como una ola y no como un metrónomo.
 - **Tamaño del nombre:** el token `display` bajó a `clamp(2.125rem, 1.2rem + 4.6vw, 4.75rem)`. Con el nombre completo, "Facundo Ledesma" quedaba justo en el borde de la columna y el salto de línea cambiaba entre cuadros. Se verificó de 300 a 1600 px, una vez cargada la fuente. A 320 px el nombre ocupa tres líneas, siempre tres.
 - **Movimiento reducido:** el nombre y el rol aparecen completos; sin cursor, sin rotación y con el paisaje quieto.
-- **"Descargar CV"** usa el mismo `DownloadCvButton` que la navbar y el footer; los PDF están en `public/cv/` y se declaran en `data/site/cv.ts`. **"Ver proyectos"** apunta a `#projects`, que existe desde M3.
+- **"Descargar CV"** es el `DownloadCvButton` en variante `soft` (ver "Descargar CV"), con un tratamiento distinto al de la navbar y el footer; los PDF están en `public/cv/` y se declaran en `data/site/cv.ts`. **"Ver proyectos"** apunta a `#projects`, que existe desde M3.
 - Los textos viven en el namespace `hero`; las etiquetas de los links sociales, compartidas con el footer, en `social`.
 - **Terminal guardada para el buscador del stack** (`components/typewriter/TerminalWindow`): una ventana decorativa (`aria-hidden`) que "ejecuta" las líneas que recibe por props (`title`, `lines` con el texto ya traducido) cuando `ready` pasa a `true`. Reserva su alto desde el principio, así no empuja nada. Estuvo en Sobre mí hasta M2-05; hoy no se usa y queda para M10-05.
 
@@ -360,13 +360,19 @@ Lista cronológica en filas con separadores, no tarjetas: se lee como un histori
 
 ### Descargar CV
 
-No tiene sección propia: el botón `DownloadCvButton` (`components/cv/`) vive en la navbar, en el footer y en el Hero.
+No tiene sección propia: el componente `DownloadCvButton` (`components/cv/`) vive en la navbar, en el footer y en el Hero, y cada lugar usa una variante distinta para que no se repita el mismo botón tres veces. Solo "Ver proyectos" lleva relleno; el CV nunca usa el acento.
 
-- **Navbar:** a la derecha de los links, en variante `secondary`, a partir de `lg`; en mobile va dentro del menú, junto al selector de idioma, y lo cierra al tocarlo.
-- **Footer:** antes de los íconos sociales, también `secondary`. El footer pasa a columna por debajo de `md` para que el botón y los íconos no se partan en dos filas.
-- **Hero:** variante `accent`, la acción principal.
+| Lugar          | Variante  | Cómo se ve                                                                                                                                                                                  |
+| -------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero           | `soft`    | Botón con borde `line-strong`, fondo `surface` al 60 % con desenfoque y el ícono en `link` (`sky-700` en claro, `sky-300` en oscuro). Al pasar el mouse el fondo se vuelve `surface` pleno. |
+| Navbar (`lg+`) | `icon`    | Solo el ícono de descarga, ghost de 44 × 44, con `aria-label` y `title` "Descargar CV". Va a la izquierda del selector de idioma.                                                           |
+| Menú mobile    | `outline` | Botón con borde y texto, junto al selector de idioma; cierra el menú al tocarlo.                                                                                                            |
+| Footer         | `link`    | Link de texto chico (`CvTextLink`) con ícono y subrayado que se dibuja al pasar el mouse. Va antes de los íconos sociales; el footer pasa a columna por debajo de `md`.                     |
+
 - Descarga la versión del idioma activo (`data/site/cv.ts`: `files` es un `Localized<string>`) y no se dibuja si `available` es `false`.
-- El ícono es decorativo (`aria-hidden`); el texto visible es el nombre accesible.
+- El ícono es decorativo (`aria-hidden`); el nombre accesible es el texto visible, o el `aria-label` en la variante `icon`.
+- El subrayado del footer queda quieto con movimiento reducido.
+- La variante `accent` del botón sigue definida, pero hoy no se usa; si más adelante el CV tiene su propio bloque en la escena de Rivendel (M5-02), ahí puede ir el acento.
 
 ### Contacto
 
