@@ -35,7 +35,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1">
-          <DownloadCvButton variant="secondary" className="mr-2 max-lg:hidden" />
+          <DownloadCvButton variant="icon" className="max-lg:hidden" />
           <LanguageSwitcher className="max-lg:hidden" />
           <ThemeToggle />
           <Button
@@ -58,7 +58,7 @@ export function Navbar() {
           <Container className="py-3">
             <NavLinks layout="stack" activeId={activeId} onNavigate={close} />
             <div className="mt-2 flex items-center gap-2 border-t border-line pt-3">
-              <DownloadCvButton variant="secondary" onNavigate={close} />
+              <DownloadCvButton variant="outline" onNavigate={close} />
               <LanguageSwitcher />
             </div>
           </Container>

@@ -55,7 +55,7 @@ export function Hero() {
           </p>
           <div className={cx(riseActions, 'mt-10 flex flex-wrap items-center gap-3')}>
             <ButtonLink href={PROJECTS_HREF}>{t('projects')}</ButtonLink>
-            <DownloadCvButton />
+            <DownloadCvButton variant="soft" />
           </div>
           <div className={cx(riseProfiles, '-ml-3 mt-8 flex items-center gap-1')}>
             <ul aria-label={t('profiles')} className="flex gap-1">

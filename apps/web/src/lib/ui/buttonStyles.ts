@@ -1,7 +1,7 @@
 import { cx } from '@/lib/ui/cx';
 import { focusRing } from '@/lib/ui/focusRing';
 
-export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ghost';
+export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'soft' | 'ghost';
 export type ButtonSize = 'default' | 'icon';
 
 export interface ButtonStyleProps {
@@ -13,6 +13,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-primary text-on-primary hover:bg-primary-hover',
   accent: 'bg-accent text-on-accent hover:bg-accent-hover',
   secondary: 'border border-line-strong text-ink hover:bg-sunken',
+  soft: 'border border-line-strong bg-surface/60 text-ink backdrop-blur-sm hover:bg-surface',
   ghost: 'text-ink hover:bg-sunken',
 };
 
