@@ -1,11 +1,10 @@
-import { Download } from 'lucide-react';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { DownloadCvButton } from '@/components/cv/DownloadCvButton';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Container } from '@/components/ui/Container';
 import { ScenePlace } from '@/components/scene/relay/ScenePlace';
 import { SocialLink } from '@/components/ui/SocialLink';
-import { cv } from '@/data/site/cv';
 import type { NavSectionId } from '@/data/site/navigation';
 import { socialLinks } from '@/data/site/social';
 import { useHeroSequence } from '@/hooks/typewriter/useHeroSequence';
@@ -56,12 +55,7 @@ export function Hero() {
           </p>
           <div className={cx(riseActions, 'mt-10 flex flex-wrap items-center gap-3')}>
             <ButtonLink href={PROJECTS_HREF}>{t('projects')}</ButtonLink>
-            {cv.available && (
-              <ButtonLink href={cv.href} download variant="accent">
-                <Download size={18} aria-hidden />
-                {t('cv')}
-              </ButtonLink>
-            )}
+            <DownloadCvButton />
           </div>
           <div className={cx(riseProfiles, '-ml-3 mt-8 flex items-center gap-1')}>
             <ul aria-label={t('profiles')} className="flex gap-1">

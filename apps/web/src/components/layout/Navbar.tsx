@@ -1,5 +1,6 @@
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { DownloadCvButton } from '@/components/cv/DownloadCvButton';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { NavLinks } from '@/components/layout/NavLinks';
@@ -34,6 +35,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <DownloadCvButton variant="secondary" className="mr-2 max-lg:hidden" />
           <LanguageSwitcher className="max-lg:hidden" />
           <ThemeToggle />
           <Button
@@ -55,7 +57,8 @@ export function Navbar() {
         <nav id={MENU_ID} aria-label={tNav('label')} className="border-t border-line lg:hidden">
           <Container className="py-3">
             <NavLinks layout="stack" activeId={activeId} onNavigate={close} />
-            <div className="mt-2 border-t border-line pt-3">
+            <div className="mt-2 flex items-center gap-2 border-t border-line pt-3">
+              <DownloadCvButton variant="secondary" onNavigate={close} />
               <LanguageSwitcher />
             </div>
           </Container>

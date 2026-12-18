@@ -1,9 +1,14 @@
+import type { Localized } from '@portfolio/shared';
+
 export interface CvFile {
   available: boolean;
-  href: string;
+  files: Localized<string>;
 }
 
 export const cv: CvFile = {
   available: false,
-  href: '/cv/CV-Facundo-Ledesma-FullStack.pdf',
+  files: {
+    es: '/cv/CV-Facundo-Ledesma-FullStack-es.pdf',
+    en: '/cv/CV-Facundo-Ledesma-FullStack-en.pdf',
+  },
 };
