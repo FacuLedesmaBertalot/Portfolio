@@ -4,18 +4,18 @@
 
 **Objetivo:** un portfolio rápido, accesible y fácil de mantener, donde agregar un proyecto o un certificado nuevo sea editar un archivo de datos (sin tocar componentes). Secciones: Sobre mí, Stack técnico, Proyectos, Certificados, Descargar CV y Contacto. Bilingüe (español / inglés).
 
-| Capa       | Tecnología                                | Para qué                                                          |
-| ---------- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Front-end  | React + Vite + TypeScript                 | SPA rápida, tipado de datos (proyectos, certificados)             |
-| Estilos    | Tailwind CSS                              | Diseño consistente con tokens (colores, tipografía, espaciado)    |
-| Back-end   | Node.js + Express + TypeScript            | API mínima: formulario de contacto y contador de descargas del CV |
-| Validación | Zod                                       | Mismo esquema para validar el formulario en front y back          |
-| Email      | Nodemailer (SMTP) o Resend                | Envío del mensaje de contacto                                     |
-| i18n       | i18next + react-i18next                   | Español / inglés                                                  |
-| Calidad    | ESLint, Prettier, Vitest, Testing Library | Lint, formato y tests                                             |
-| DevOps     | Docker, GitHub Actions                    | Contenedor de la API y pipeline CI/CD                             |
+| Capa       | Tecnología                                | Para qué                                                       |
+| ---------- | ----------------------------------------- | -------------------------------------------------------------- |
+| Front-end  | React + Vite + TypeScript                 | SPA rápida, tipado de datos (proyectos, certificados)          |
+| Estilos    | Tailwind CSS                              | Diseño consistente con tokens (colores, tipografía, espaciado) |
+| Back-end   | Node.js + Express + TypeScript            | API mínima: formulario de contacto                             |
+| Validación | Zod                                       | Mismo esquema para validar el formulario en front y back       |
+| Email      | Nodemailer (SMTP) o Resend                | Envío del mensaje de contacto                                  |
+| i18n       | i18next + react-i18next                   | Español / inglés                                               |
+| Calidad    | ESLint, Prettier, Vitest, Testing Library | Lint, formato y tests                                          |
+| DevOps     | Docker, GitHub Actions                    | Contenedor de la API y pipeline CI/CD                          |
 
-**Arquitectura:** monorepo con dos apps. El front consume datos estáticos tipados (TS/JSON) para proyectos y certificados, y llama a la API solo para contacto (y opcionalmente métricas). El sitio funciona aunque la API esté caída.
+**Arquitectura:** monorepo con dos apps. El front consume datos estáticos tipados (TS/JSON) para proyectos y certificados, y llama a la API solo para contacto. El sitio funciona aunque la API esté caída.
 
 **Estructura de carpetas:**
 
@@ -132,7 +132,7 @@ portfolio/
 - [x] Profundidad al hacer scroll en el Hero, junto con el parallax del cursor (hoy es el primer lugar del relevo de escenas, `mount-doom`, armado en M2-02)
 
 > Relevo de escenas: el fondo es un solo viaje por la Tierra Media y una cámara pasa de un lugar al siguiente con el scroll, en profundidad (al bajar se aleja). Cada sección suma su lugar en `data/scene/places.ts` y lo dibuja dentro de `<ScenePlace id="...">`, con sus capas declaradas con `relayProps` (reglas en DESIGN.md, "Relevo de escenas al hacer scroll"). Solo el fondo se mueve; el contenido nunca.
-> Decisión de Facundo: cada sección tiene su escena del Señor de los Anillos (mismo estilo acuarela y misma paleta que el Hero), en este orden: Hero → Monte del Destino, Sobre mí → Barad-dûr, Stack técnico → la Puerta Negra, Proyectos → Minas Tirith (muy alejada), Certificados → Edoras, CV → Rivendel, Contacto → la Comarca. Cada escena se dibuja cuando se arma su módulo; no por adelantado.
+> Decisión de Facundo: cada sección tiene su escena del Señor de los Anillos (mismo estilo acuarela y misma paleta que el Hero), en este orden: Hero → Monte del Destino, Sobre mí → Barad-dûr, Stack técnico → la Puerta Negra, Proyectos → Minas Tirith (muy alejada), Certificados → Rivendel, Contacto → la Comarca. El CV no tiene escena propia, porque es un botón y no una sección. Cada escena se dibuja cuando se arma su módulo; no por adelantado. El detalle de cada proyecto (Módulo 11) reutiliza Minas Tirith como fondo fijo.
 
 #### M2-02 · Sección Sobre mí
 
@@ -177,11 +177,7 @@ portfolio/
 - [ ] Mensaje cuando un filtro no devuelve resultados
 - [ ] Escena de Minas Tirith, muy alejada, como lugar del relevo (`ScenePlace`), sin mover las tarjetas
 
-#### M3-04 · Detalle de proyecto (opcional)
-
-- [ ] Modal o ruta `/proyectos/:slug` con React Router
-- [ ] Galería de capturas
-- [ ] Problema, solución, desafíos y aprendizajes
+> El detalle de proyecto (antes M3-04) pasó a ser el Módulo 11, con una página por proyecto. Los códigos M3-01 a M3-03 y M3-05 no cambian.
 
 #### M3-05 · Capturas
 
@@ -207,7 +203,7 @@ portfolio/
 - [ ] Ordenar por fecha (más reciente primero)
 - [ ] Filtro por emisor o tema
 - [ ] "Ver más" si hay muchos certificados
-- [ ] Escena de Edoras como lugar del relevo (`ScenePlace`), sin mover la lista
+- [ ] Escena de Rivendel como lugar del relevo (`ScenePlace`), sin mover la lista
 
 #### M4-04 · Visor
 
@@ -228,12 +224,8 @@ portfolio/
 - [x] `<a href="/cv/..." download>` en la navbar y en el footer (y en el hero), con un solo componente, `DownloadCvButton`
 - [x] Descarga la versión del idioma activo
 - [x] Ícono y texto accesible
-- [ ] Escena de Rivendel como lugar del relevo (`ScenePlace`), si no le quita protagonismo al botón
 
-#### M5-03 · Métricas de descargas (opcional)
-
-- [ ] Endpoint `GET /api/cv/:lang` que registra la descarga y sirve el archivo
-- [ ] O bien un evento en la herramienta de analytics
+> Las métricas de descargas (antes M5-03) se descartaron.
 
 ## 5. Módulos 6 a 8
 
@@ -324,6 +316,7 @@ portfolio/
 Se hace recién cuando el sitio está completo; la preview automática por PR espera con él.
 
 - [ ] Vercel, Netlify o Cloudflare Pages
+- [ ] Reescritura a `index.html` para que `/projects/:slug` abra también al entrar directo o al compartir el link
 - [ ] Variable `VITE_API_URL` por entorno
 - [ ] Preview automática por PR
 
@@ -434,27 +427,64 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 - [ ] Sumarla a la sección sin reemplazar los grupos
 - [ ] Accesibilidad y textos en español e inglés
 
-## 8. Roadmap
+## 8. Módulo 11 — Detalle de proyecto
 
-| Semana | Módulos               | Resultado                                                         |
-| ------ | --------------------- | ----------------------------------------------------------------- |
-| 1      | M0 + M8-02            | Monorepo, front y API corriendo en local, CI básico en verde      |
-| 2      | M1 + M9-01 + M9-02    | Diseño definido, componentes base, navbar, modo oscuro, i18n base |
-| 3      | M2 + M10 + M5         | Hero, Sobre mí, stack técnico y CV descargable (solo en local)    |
-| 4      | M3                    | Sección de proyectos completa con filtros                         |
-| 5      | M4                    | Sección de certificados con visor                                 |
-| 6      | M6                    | Formulario de contacto funcionando de punta a punta               |
-| 7      | M7                    | SEO, accesibilidad, performance y tests                           |
-| 8      | M9-03 a M9-07         | Sitio completo en los dos idiomas                                 |
-| 9      | M8-01 y M8-03 a M8-06 | Todo publicado de una vez: front, API en Docker y dominio final   |
+**Enfoque:** cada proyecto tiene su propia página, `/projects/:slug`, para quien quiera saber más: de qué trata, cómo se implementó y cómo se desplegó. Las tarjetas siguen en el home (M3), con Minas Tirith de fondo; el detalle reutiliza esa misma escena de Minas Tirith como fondo fijo. Reemplaza al antiguo M3-04 y depende de M3-01, M3-02 y M3-03. Con M9-06 las rutas pasan a vivir bajo `/es` y `/en`. Los datos son `Localized` y los textos nacen como claves de i18n.
+
+#### M11-01 · Ruta y navegación
+
+- [ ] Instalar `react-router` y la ruta `/projects/:slug`, con el home en `/`
+- [ ] Las tarjetas de M3-02 enlazan al detalle; "Código" y "Demo" siguen yendo directo
+- [ ] Un slug inexistente muestra un aviso con el link para volver a Proyectos
+- [ ] "Volver a proyectos" regresa al home en `#projects`, con el scroll en su lugar
+- [ ] La navbar y el footer funcionan en el detalle: los links de sección llevan al home
+
+#### M11-02 · Contenido del detalle
+
+- [ ] Ampliar `Project` con campos opcionales `Localized`: `overview` (de qué trata), `implementation`, `deployment`, `challenges` y `learnings`
+- [ ] Cargar el detalle de los proyectos reales de M3-01
+- [ ] Página con un bloque por tema, sus links a código y demo, y los badges de tecnologías
+- [ ] Los bloques sin dato no se dibujan
+
+#### M11-03 · Galería de capturas
+
+- [ ] Miniaturas de las capturas de M3-05, con su `alt` en cada imagen
+- [ ] Ampliar una captura con navegación por teclado y cierre con Esc
+- [ ] Imágenes con lazy loading y proporción fija
+
+#### M11-04 · Fondo del detalle
+
+- [ ] Usar la escena de Minas Tirith de M3-03 como fondo fijo del detalle, detrás de la página
+- [ ] Un `SceneStage` con un solo lugar, sin relevo
+- [ ] Parallax del cursor y movimiento reducido respetados; el contenido nunca se mueve
+
+#### M11-05 · Título e imagen para compartir (opcional)
+
+- [ ] Título, descripción y Open Graph propios por proyecto
+- [ ] Prerender de `/projects/:slug` en el build, porque los crawlers no ejecutan JavaScript
+- [ ] Sumar las rutas al `sitemap.xml` (M7-01 y M9-06)
+
+## 9. Roadmap
+
+| Semana | Módulos               | Resultado                                                             |
+| ------ | --------------------- | --------------------------------------------------------------------- |
+| 1      | M0 + M8-02            | Monorepo, front y API corriendo en local, CI básico en verde          |
+| 2      | M1 + M9-01 + M9-02    | Diseño definido, componentes base, navbar, modo oscuro, i18n base     |
+| 3      | M2 + M10 + M5         | Hero, Sobre mí, stack técnico y CV descargable (solo en local)        |
+| 4      | M3 + M11              | Proyectos con filtros en el home y una página de detalle por cada uno |
+| 5      | M4                    | Sección de certificados con visor                                     |
+| 6      | M6                    | Formulario de contacto funcionando de punta a punta                   |
+| 7      | M7                    | SEO, accesibilidad, performance y tests                               |
+| 8      | M9-03 a M9-07         | Sitio completo en los dos idiomas                                     |
+| 9      | M8-01 y M8-03 a M8-06 | Todo publicado de una vez: front, API en Docker y dominio final       |
 
 **Prioridades:**
 
-- MVP: Hero, Sobre mí, Stack técnico, Proyectos, CV y contacto por email. Certificados, backend y extras se suman después.
-- Opcionales (solo si sobra tiempo): M3-04, M5-03.
+- MVP: Hero, Sobre mí, Stack técnico, Proyectos con su detalle, CV y contacto por email. Certificados, backend y extras se suman después.
+- Opcionales (solo si sobra tiempo): M11-05.
 - No se publica nada hasta terminar los módulos 0 a 7 y el 9: el deploy (M8-03 a M8-06) va al final. Mientras tanto, el sitio se mide y se prueba en local (`npm run build` y `vite preview`, también desde el teléfono por la red local).
 
-## 9. Ideas para más adelante (fuera del alcance actual)
+## 10. Ideas para más adelante (fuera del alcance actual)
 
 | Idea                                                                                  | Qué aporta                               | Esfuerzo |
 | ------------------------------------------------------------------------------------- | ---------------------------------------- | -------- |

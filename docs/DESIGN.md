@@ -131,10 +131,10 @@ El fondo de la página es un solo viaje por la Tierra Media. Cada sección tiene
 | 1     | Sobre mí      | Barad-dûr (`barad-dur`)          | hecho (M2-02)  |
 | 2     | Stack técnico | La Puerta Negra (`black-gate`)   | hecho (M10-03) |
 | 3     | Proyectos     | Minas Tirith, muy alejada        | pendiente (M3) |
-| 4     | Certificados  | Edoras                           | pendiente (M4) |
-| 5     | CV            | Rivendel                         | pendiente (M5) |
-| 6     | Contacto      | La Comarca                       | pendiente (M6) |
+| 4     | Certificados  | Rivendel                         | pendiente (M4) |
+| 5     | Contacto      | La Comarca                       | pendiente (M6) |
 
+- **El detalle de proyecto** (`/projects/:slug`, M11) no es parte del relevo: reutiliza Minas Tirith como fondo fijo, con un `SceneStage` de un solo lugar. La escena se dibuja una sola vez, en M3-03. El CV no tiene escena propia: es un botón, no una sección.
 - **El viaje** (`data/scene/places.ts`): la lista ordenada de lugares, cada uno con la sección que lo trae y su marco. Sumar un lugar es agregarlo ahí, en el orden de su sección, y dibujarlo en la sección dentro de `<ScenePlace id="...">`. Los lugares que ya están no se tocan.
 - **La dirección** (`CAMERA_MOVE`, un solo valor): `pull-back` (la de hoy) hace que al bajar la cámara retroceda: el lugar que se deja se achica hacia el horizonte del que llega, y el que llega entra grande desde el frente y los bordes y se acomoda en su sitio. Al subir, la cámara vuelve a avanzar por el mismo camino. `fly-in` invierte el viaje entero (el que se deja crece y pasa de largo; el que llega crece desde el fondo), sin tocar las escenas.
 - **El escenario** (`SceneStage`, en `App`): una capa fija detrás de toda la página, debajo de la navbar (`fixed top-16`, `aria-hidden`, sin clics), con un marco por lugar. Cada sección monta su escena en su marco con `ScenePlace` (un portal). El marco `section` es la sección misma (el Hero: el paisaje sube con él hasta que su borde de abajo llega al de la pantalla); el marco `stage` es la pantalla (Sobre mí: la torre queda quieta en su sitio mientras se lee).
@@ -338,7 +338,29 @@ Desktop                                           Mobile
 └────────────────────────────────────────────┘    └──────────────────────┘
 ```
 
-El primer proyecto destacado ocupa más lugar; el resto va en una grilla de 1, 2 o 3 columnas según el ancho.
+El primer proyecto destacado ocupa más lugar; el resto va en una grilla de 1, 2 o 3 columnas según el ancho. Cada tarjeta lleva al detalle del proyecto (`/projects/:slug`, M11); "Código" y "Demo" van directo a sus destinos. Esta sección tiene de fondo Minas Tirith, muy alejada, como lugar del relevo.
+
+### Detalle de proyecto
+
+```
+Desktop                                           Mobile
+┌────────────────────────────────────────────┐    ┌──────────────────────┐
+│  ← Volver a proyectos                      │    │  ← Volver            │
+│                                            │    │                      │
+│  Título del proyecto                       │    │  Título del proyecto │
+│  badge · badge · badge   [Código] [Demo]   │    │  badge · badge       │
+│                                            │    │  [Código] [Demo]     │
+│  Qué es                                    │    │  Qué es              │
+│  Implementación                            │    │  Implementación      │
+│  Despliegue                                │    │  Despliegue          │
+│  Desafíos y aprendizajes                   │    │  Desafíos            │
+│                                            │    │                      │
+│  ┌────┐ ┌────┐ ┌────┐   galería            │    │  ┌────┐ ┌────┐ galería│
+│  └────┘ └────┘ └────┘                      │    │  └────┘ └────┘       │
+└────────────────────────────────────────────┘    └──────────────────────┘
+```
+
+Página propia por proyecto, en `/projects/:slug` (M11). Arriba, el link para volver a Proyectos, que regresa al home en `#projects`. Cada tema es un bloque con su encabezado; los bloques sin dato no se dibujan. El fondo es Minas Tirith, fijo, y el contenido scrollea por encima sin moverse. Un slug inexistente muestra un aviso con el link para volver.
 
 ### Certificados
 
@@ -372,7 +394,7 @@ No tiene sección propia: el componente `DownloadCvButton` (`components/cv/`) vi
 - Descarga la versión del idioma activo (`data/site/cv.ts`: `files` es un `Localized<string>`) y no se dibuja si `available` es `false`.
 - El ícono es decorativo (`aria-hidden`); el nombre accesible es el texto visible, o el `aria-label` en la variante `icon`.
 - El subrayado del footer queda quieto con movimiento reducido.
-- La variante `accent` del botón sigue definida, pero hoy no se usa; si más adelante el CV tiene su propio bloque en la escena de Rivendel (M5-02), ahí puede ir el acento.
+- La variante `accent` del botón sigue definida, pero hoy no se usa; si más adelante el CV tiene su propio bloque, ahí puede ir el acento.
 
 ### Contacto
 
