@@ -230,9 +230,9 @@ portfolio/
 
 #### M5-02 · Botón de descarga
 
-- [ ] `<a href="/cv/..." download>` en el hero y en la navbar
-- [ ] Descarga la versión del idioma activo
-- [ ] Ícono y texto accesible
+- [x] `<a href="/cv/..." download>` en la navbar y en el footer (y en el hero), con un solo componente, `DownloadCvButton`; queda oculto hasta que estén los PDF de M5-01
+- [x] Descarga la versión del idioma activo
+- [x] Ícono y texto accesible
 - [ ] Escena de Rivendel como lugar del relevo (`ScenePlace`), si no le quita protagonismo al botón
 
 #### M5-03 · Métricas de descargas (opcional)
