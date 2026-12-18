@@ -6,9 +6,9 @@ export interface CvFile {
 }
 
 export const cv: CvFile = {
-  available: false,
+  available: true,
   files: {
-    es: '/cv/CV-Facundo-Ledesma-FullStack-es.pdf',
-    en: '/cv/CV-Facundo-Ledesma-FullStack-en.pdf',
+    es: '/cv/LedesmaFacundoCV.pdf',
+    en: '/cv/LedesmaFacundoCVEn.pdf',
   },
 };
