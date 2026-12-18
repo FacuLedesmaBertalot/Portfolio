@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { scenePlaces, type PlaceFrame } from '@/data/scene/places';
 import { usePageVisible } from '@/hooks/motion/usePageVisible';
 import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
@@ -16,25 +16,18 @@ function frameClass(frame: PlaceFrame): string {
 
 export function SceneStage({ children }: Readonly<{ children: ReactNode }>) {
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
-  const [paused, setPaused] = useState(false);
   const reduced = usePrefersReducedMotion();
   const pageVisible = usePageVisible();
   useSceneRelay(stage, reduced ? 'fade' : 'depth');
 
-  const togglePaused = useCallback(() => {
-    setPaused((value) => !value);
-  }, []);
-  const value = useMemo<SceneStageValue>(
-    () => ({ stage, paused, togglePaused }),
-    [stage, paused, togglePaused],
-  );
+  const value = useMemo<SceneStageValue>(() => ({ stage }), [stage]);
 
   return (
     <SceneStageContext value={value}>
       <div
         ref={setStage}
         aria-hidden="true"
-        data-running={!paused && pageVisible}
+        data-running={pageVisible}
         className="group pointer-events-none fixed inset-x-0 top-16 bottom-0 -z-10 overflow-hidden"
       >
         {scenePlaces.map((place) => (

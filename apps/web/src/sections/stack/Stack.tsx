@@ -1,13 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { ScenePlace } from '@/components/scene/relay/ScenePlace';
-import { MotionToggle } from '@/components/toggles/MotionToggle';
 import { Container } from '@/components/ui/Container';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import type { NavSectionId } from '@/data/site/navigation';
 import { skillSections } from '@/data/stack/skillSections';
 import { skills } from '@/data/stack/skills';
-import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
-import { useSceneryMotion } from '@/hooks/scene/sceneStageContext';
 import { groupSkills } from '@/lib/stack/groupSkills';
 import { cx } from '@/lib/ui/cx';
 import { GateBackdrop, GateVeil } from '@/sections/stack/scene/GateBackdrop';
@@ -20,8 +17,6 @@ const sections = groupSkills(skills, skillSections);
 
 export function Stack() {
   const { t } = useTranslation(['stack', 'nav']);
-  const reduced = usePrefersReducedMotion();
-  const { paused, togglePaused } = useSceneryMotion();
 
   return (
     <section
@@ -43,13 +38,6 @@ export function Stack() {
             <p className="text-ink-muted">{t('intro')}</p>
           </div>
           <SkillStack sections={sections} />
-          {!reduced && (
-            <MotionToggle
-              paused={paused}
-              onToggle={togglePaused}
-              className="border border-line bg-surface"
-            />
-          )}
         </div>
       </Container>
     </section>
