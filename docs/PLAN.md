@@ -423,7 +423,7 @@ portfolio/
 - [x] Títulos y textos con `t('stack.*')` en español e inglés
 - [x] Link "Stack" en la navbar y el menú mobile, con ancla y resaltado de sección activa
 - [x] Ubicarla entre Sobre mí y Proyectos
-- [ ] Escena de la Puerta Negra como lugar del relevo (`ScenePlace`)
+- [x] Escena de la Puerta Negra como lugar del relevo (`ScenePlace`)
 
 #### M10-04 · Tests y accesibilidad del stack
 
