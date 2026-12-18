@@ -18,6 +18,7 @@ export interface Lens {
   enter: readonly [number, number];
   arrive: readonly [number, number];
   fog: readonly [number, number];
+  clearing: number;
 }
 
 const LENS = {
@@ -27,6 +28,7 @@ const LENS = {
   enter: [1.9, 1.3],
   arrive: [1.8, 1.55],
   fog: [3.5, 7],
+  clearing: 1.3,
 } as const;
 
 export function lensFor(move: CameraMove): Lens {
@@ -77,6 +79,11 @@ export function presencePose({ place, base }: PresenceLayer, camera: Camera, len
   return below ? RESTING : { ...RESTING, opacity: 1 - Math.abs(offset) };
 }
 
+function fogAt(offset: number, { fog, clearing }: Lens): readonly [number, number] {
+  const shift = Math.max(0, offset - 1) * clearing;
+  return [fog[0] + shift, fog[1] + shift];
+}
+
 function travel({ z, place }: DepthLayer, camera: Camera, lens: Lens): Point {
   const scaleAt = (at: number) => z / (z + lens.direction * lens.gap * (at - place));
   let x = 0;
@@ -101,7 +108,7 @@ export function depthPose(layer: DepthLayer, camera: Camera, lens: Lens): Pose {
 
   const scale = layer.z / reach;
   const enter = offset < 0 && layer.grouped === true ? 1 : ramp(lens.enter, scale);
-  const opacity = enter * (1 - ramp(lens.fog, reach));
+  const opacity = enter * (1 - ramp(fogAt(offset, lens), reach));
   if (opacity < 0.004) return HIDDEN;
   if (offset >= 0) return { scale, opacity, ...travel(layer, camera, lens) };
 
