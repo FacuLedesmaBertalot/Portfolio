@@ -1,12 +1,13 @@
 import type { RelayKind } from '@/lib/scene/relay/relayAttrs';
 import type { CloudBank, MistBand } from '@/lib/scene/sceneAtmosphere';
-import { points, ridge, roughen, type RidgeFrame } from '@/lib/scene/sceneGeometry';
+import { points, ridge, roughen, washSpan, type RidgeFrame } from '@/lib/scene/sceneGeometry';
 import type { MurkBank } from '@/lib/scene/skyMurk';
 import { blooms, gullies, hatch, streaks } from '@/lib/scene/sceneStrokes';
 
 export const TOWER_VIEW = { width: 1000, height: 1000 } as const;
 
-const FRAME: RidgeFrame = { floor: 1700, left: -1900, right: 2900 };
+const WASH_FLOOR = 1700;
+const FRAME: RidgeFrame = { floor: 6000, left: -12000, right: 13000 };
 
 const crag = (text: string, amplitude: number, seed: number) =>
   roughen(points(text), { depth: 4, amplitude, seed });
@@ -24,10 +25,12 @@ export const farBlooms = blooms(
   { count: 10, seed: 311, size: [50, 120] },
 );
 
-export const plateau = ridge(
-  crag(`-1900,926 -1000,918 -400,928 0,914 300,922 600,912 900,924 1400,916 2900,926`, 8, 313),
-  FRAME,
+const plateauLine = crag(
+  `-1900,926 -1000,918 -400,928 0,914 300,922 600,912 900,924 1400,916 2900,926`,
+  8,
+  313,
 );
+export const plateau = ridge(plateauLine, FRAME);
 export const plateauStreaks = streaks(
   { x: -200, y: 926, width: 1400, height: 140 },
   { count: 70, seed: 317 },
@@ -41,10 +44,20 @@ const cragLine = crag(
   331,
 );
 export const crags = ridge(cragLine, FRAME);
+export const TOWER_WASH = {
+  far: washSpan(farLine, WASH_FLOOR),
+  plateau: washSpan(plateauLine, WASH_FLOOR),
+  crag: washSpan(cragLine, WASH_FLOOR),
+} as const;
 export const cragGullies = gullies(cragLine, { seed: 337, every: 2, length: [30, 90], lean: 0.25 });
 export const cragHatch = hatch(
   { x: -300, y: 890, width: 1400, height: 160 },
   { count: 120, seed: 347, lean: 0.45, length: [8, 22] },
+);
+
+export const wasteStreaks = streaks(
+  { x: -2200, y: 1080, width: 5600, height: 1500 },
+  { count: 260, seed: 349 },
 );
 
 export const footMist: readonly MistBand[] = [

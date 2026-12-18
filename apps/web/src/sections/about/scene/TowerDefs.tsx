@@ -2,7 +2,7 @@ import { Bloom, Wash } from '@/components/scene/SvgGradients';
 import { fortressWalls } from '@/lib/scene/baradDur/fortress';
 import { cliffs, spireRocks } from '@/lib/scene/baradDur/rocks';
 import { spire } from '@/lib/scene/baradDur/spire';
-import { crags, farRange } from '@/lib/scene/gorgoroth';
+import { crags, farRange, TOWER_WASH } from '@/lib/scene/gorgoroth';
 
 function TowerBlooms() {
   return (
@@ -42,6 +42,7 @@ function TowerWashes() {
     <>
       <Wash
         id="about-far"
+        span={TOWER_WASH.far}
         stops={[
           [0, 'text-sky-200 dark:text-cloud-800'],
           [0.06, 'text-sky-100 dark:text-cloud-900'],
@@ -50,6 +51,7 @@ function TowerWashes() {
       />
       <Wash
         id="about-plateau"
+        span={TOWER_WASH.plateau}
         stops={[
           [0, 'text-cloud-300 dark:text-cloud-800'],
           [0.08, 'text-ochre-100 dark:text-cloud-900'],
@@ -58,10 +60,12 @@ function TowerWashes() {
       />
       <Wash
         id="about-crag"
+        span={TOWER_WASH.crag}
         stops={[
           [0, 'text-cloud-700 dark:text-cloud-950'],
           [0.12, 'text-cloud-600 dark:text-cloud-900'],
           [0.28, 'text-ochre-200 dark:text-ochre-900'],
+          [1, 'text-cloud-200 dark:text-cloud-950'],
         ]}
       />
     </>

@@ -10,6 +10,7 @@ import {
   plateau,
   plateauStreaks,
   towerMurk,
+  wasteStreaks,
 } from '@/lib/scene/gorgoroth';
 
 export function TowerSky() {
@@ -50,6 +51,13 @@ export function NearGround() {
     <g>
       <Mist bands={footMist} defs="about" />
       <path d={crags} fill="url(#about-crag)" />
+      <path
+        d={wasteStreaks}
+        fill="none"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        className="stroke-cloud-600/35 dark:stroke-cloud-700/40"
+      />
       <g clipPath="url(#about-crag-clip)" fill="none" strokeLinecap="round">
         <path
           d={cragHatch}

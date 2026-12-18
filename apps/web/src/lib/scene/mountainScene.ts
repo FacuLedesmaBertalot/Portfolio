@@ -20,8 +20,8 @@ const WASH_FLOOR = SCENE.height + SCENE.bleed;
 
 const RANGE_FRAME: RidgeFrame = {
   floor: SCENE.height * 6,
-  left: -SCENE.width * 4,
-  right: SCENE.width * 5,
+  left: -SCENE.width * 8,
+  right: SCENE.width * 9,
   taper: 160,
 };
 const VOLCANO_FRAME: RidgeFrame = {
@@ -30,7 +30,7 @@ const VOLCANO_FRAME: RidgeFrame = {
   right: SCENE.width * 2,
   taper: 160,
 };
-const range = (line: readonly Point[]) => ridge(mirrored(line, 2), RANGE_FRAME);
+const range = (line: readonly Point[]) => ridge(mirrored(line, 5), RANGE_FRAME);
 
 const hazeLine = crag(
   `0,236 70,214 140,228 210,190 290,222 360,206 430,236 520,222 600,248 680,230 760,254 840,236
