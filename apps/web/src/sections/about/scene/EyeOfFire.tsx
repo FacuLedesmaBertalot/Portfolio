@@ -12,7 +12,7 @@ import { MODEL_FIT } from '@/lib/scene/baradDur/model';
 import { animated, FROM_CENTER } from '@/lib/scene/sceneClasses';
 import { cssVars } from '@/lib/ui/cssVars';
 import { cx } from '@/lib/ui/cx';
-import { PEN, STONE } from '@/sections/about/scene/towerTones';
+import { PEN, STONE } from '@/components/scene/stone/stoneTones';
 
 const FLICKER = animated('animate-flicker');
 

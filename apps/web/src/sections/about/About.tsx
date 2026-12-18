@@ -1,12 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { ScenePlace } from '@/components/scene/relay/ScenePlace';
-import { MotionToggle } from '@/components/toggles/MotionToggle';
 import { Container } from '@/components/ui/Container';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { education, experience } from '@/data/about/background';
 import type { NavSectionId } from '@/data/site/navigation';
-import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
-import { useSceneryMotion } from '@/hooks/scene/sceneStageContext';
 import { cx } from '@/lib/ui/cx';
 import { AboutBio } from '@/sections/about/AboutBio';
 import { BackgroundList } from '@/sections/about/BackgroundList';
@@ -19,8 +16,6 @@ const TITLE_ID = 'about-title';
 
 export function About() {
   const { t } = useTranslation(['about', 'nav']);
-  const reduced = usePrefersReducedMotion();
-  const { paused, togglePaused } = useSceneryMotion();
 
   return (
     <section
@@ -48,7 +43,6 @@ export function About() {
           </div>
           <BackgroundList title={t('experience')} entries={experience} />
           <BackgroundList title={t('education')} entries={education} />
-          {!reduced && <MotionToggle paused={paused} onToggle={togglePaused} />}
         </div>
       </Container>
     </section>

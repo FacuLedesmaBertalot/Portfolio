@@ -48,6 +48,7 @@ export interface RelayScene {
   horizons: (Point | null)[];
 }
 
+const PROMOTED_FROM = 0.75;
 const LAYER = '[data-relay]';
 const PLACE = '[data-place]';
 const ANCHOR = '[data-relay-anchor]';
@@ -142,6 +143,8 @@ function poseOf(layer: RelayLayer, camera: Camera, { mode, lens }: RelayOptics):
   return depthPose({ z: layer.z, place: layer.place, grouped: layer.grouped }, camera, lens);
 }
 
+const promotion = (scale: number) => (scale < PROMOTED_FROM ? 'opacity' : 'transform, opacity');
+
 function write(layer: RelayLayer, pose: Pose) {
   const shrink = 1 - pose.scale;
   const x = pose.x - layer.origin.x * shrink;
@@ -155,6 +158,7 @@ function write(layer: RelayLayer, pose: Pose) {
   if (written === layer.written) return;
   layer.written = written;
   const { style } = layer.node;
+  if (layer.z !== null) style.willChange = promotion(pose.scale);
   style.transform = transform;
   style.opacity = opacity;
   style.visibility = pose.opacity > 0 ? '' : 'hidden';
@@ -192,30 +196,4 @@ export function applyRelay(scene: RelayScene, optics: RelayOptics) {
   const camera = { at, anchors, focuses, horizons };
   for (const layer of scene.layers) write(layer, poseOf(layer, camera, optics));
   writeGroups(scene, camera, optics);
-}
-
-export function primeRelay(scene: RelayScene, mode: RelayMode) {
-  for (const layer of scene.layers) {
-    const moves = mode === 'depth' && layer.z !== null;
-    layer.node.style.transformOrigin = moves ? '0 0' : '';
-    layer.node.style.willChange = moves ? 'transform, opacity' : 'opacity';
-  }
-}
-
-export function resetRelay(scene: RelayScene) {
-  for (const layer of scene.layers) {
-    const { style } = layer.node;
-    style.transform =
-      style.opacity =
-      style.visibility =
-      style.willChange =
-      style.transformOrigin =
-        '';
-  }
-  for (const { node } of scene.groups) {
-    node.style.opacity = node.style.visibility = '';
-  }
-  for (const { slot } of scene.places) {
-    slot.style.transform = slot.style.height = slot.style.zIndex = '';
-  }
 }

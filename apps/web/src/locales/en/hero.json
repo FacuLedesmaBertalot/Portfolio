@@ -9,9 +9,5 @@
   "tagline": "I design and build complete web applications, from the server to the interface.",
   "projects": "View projects",
   "cv": "Download CV",
-  "profiles": "Online profiles",
-  "motion": {
-    "pause": "Pause animations",
-    "resume": "Resume animations"
-  }
+  "profiles": "Online profiles"
 }

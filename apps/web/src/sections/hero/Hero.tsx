@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Container } from '@/components/ui/Container';
 import { ScenePlace } from '@/components/scene/relay/ScenePlace';
-import { MotionToggle } from '@/components/toggles/MotionToggle';
 import { SocialLink } from '@/components/ui/SocialLink';
 import { cv } from '@/data/site/cv';
 import type { NavSectionId } from '@/data/site/navigation';
@@ -12,8 +11,6 @@ import { socialLinks } from '@/data/site/social';
 import { useHeroSequence } from '@/hooks/typewriter/useHeroSequence';
 import { useInView } from '@/hooks/motion/useInView';
 import { usePageVisible } from '@/hooks/motion/usePageVisible';
-import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
-import { useSceneryMotion } from '@/hooks/scene/sceneStageContext';
 import { cx } from '@/lib/ui/cx';
 import { HeroBackdrop, HeroVeil } from '@/sections/hero/HeroBackdrop';
 import { HeroTitle } from '@/sections/hero/HeroTitle';
@@ -32,13 +29,10 @@ const riseProfiles = cx(rise, '[--rise-delay:480ms] [--rise-duration:400ms] [--r
 
 export function Hero() {
   const { t } = useTranslation('hero');
-  const reduced = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef);
   const pageVisible = usePageVisible();
-  const { paused: userPaused, togglePaused } = useSceneryMotion();
-  const paused = userPaused || !inView || !pageVisible;
-  const { name, role, roleId } = useHeroSequence({ paused });
+  const { name, role, roleId } = useHeroSequence({ paused: !inView || !pageVisible });
 
   return (
     <section
@@ -51,7 +45,7 @@ export function Hero() {
       )}
     >
       <ScenePlace id="mount-doom">
-        <HeroBackdrop hostRef={sectionRef} role={roleId} running={!userPaused && pageVisible} />
+        <HeroBackdrop hostRef={sectionRef} role={roleId} running={pageVisible} />
       </ScenePlace>
       <HeroVeil />
       <Container>
@@ -77,7 +71,6 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            {!reduced && <MotionToggle paused={userPaused} onToggle={togglePaused} />}
           </div>
         </div>
       </Container>

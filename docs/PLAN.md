@@ -419,11 +419,11 @@ portfolio/
 
 #### M10-03 · Sección Stack técnico
 
-- [ ] Sección `Stack` con los 6 grupos apilados: el nombre del grupo y debajo sus tecnologías
-- [ ] Títulos y textos con `t('stack.*')` en español e inglés
-- [ ] Link "Stack" en la navbar y el menú mobile, con ancla y resaltado de sección activa
-- [ ] Ubicarla entre Sobre mí y Proyectos
-- [ ] Escena de la Puerta Negra como lugar del relevo (`ScenePlace`)
+- [x] Sección `Stack` con los 6 grupos apilados: el nombre del grupo y debajo sus tecnologías
+- [x] Títulos y textos con `t('stack.*')` en español e inglés
+- [x] Link "Stack" en la navbar y el menú mobile, con ancla y resaltado de sección activa
+- [x] Ubicarla entre Sobre mí y Proyectos
+- [x] Escena de la Puerta Negra como lugar del relevo (`ScenePlace`)
 
 #### M10-04 · Tests y accesibilidad del stack
 

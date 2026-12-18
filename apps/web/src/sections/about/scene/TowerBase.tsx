@@ -8,8 +8,8 @@ import {
 } from '@/lib/scene/baradDur/fortress';
 import { MODEL_FIT } from '@/lib/scene/baradDur/model';
 import { cliffs, rim, spireRocks } from '@/lib/scene/baradDur/rocks';
-import { CarvedRock } from '@/sections/about/scene/CarvedRock';
-import { PEN, STONE } from '@/sections/about/scene/towerTones';
+import { CarvedRock } from '@/components/scene/stone/CarvedRock';
+import { PEN, STONE } from '@/components/scene/stone/stoneTones';
 
 function Turrets() {
   return (

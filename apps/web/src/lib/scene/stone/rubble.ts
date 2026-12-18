@@ -1,4 +1,4 @@
-import { paths, picker, shape, toneOf, type Pick, type Tone } from '@/lib/scene/baradDur/model';
+import { paths, picker, shape, toneOf, type Pick, type Tone } from '@/lib/scene/stone/carve';
 import { polyline, type Point } from '@/lib/scene/sceneGeometry';
 
 export interface Mass {

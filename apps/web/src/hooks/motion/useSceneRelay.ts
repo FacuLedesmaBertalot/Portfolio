@@ -1,13 +1,8 @@
 import { useLayoutEffect } from 'react';
 import { CAMERA_MOVE } from '@/data/scene/places';
-import {
-  applyRelay,
-  measureRelay,
-  primeRelay,
-  resetRelay,
-  type RelayMode,
-} from '@/lib/scene/relay/relayDom';
+import { applyRelay, measureRelay, type RelayMode } from '@/lib/scene/relay/relayDom';
 import { lensFor } from '@/lib/scene/relay/relayMath';
+import { primeRelay, resetRelay } from '@/lib/scene/relay/relayStyles';
 import { onSmoothScroll } from '@/lib/scroll/smoothScroll';
 
 const WIDE = '(min-width: 64rem)';

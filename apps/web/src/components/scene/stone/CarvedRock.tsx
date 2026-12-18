@@ -1,5 +1,5 @@
-import type { Rubble } from '@/lib/scene/baradDur/rubble';
-import { PEN, STONE } from '@/sections/about/scene/towerTones';
+import { PEN, STONE } from '@/components/scene/stone/stoneTones';
+import type { Rubble } from '@/lib/scene/stone/rubble';
 
 interface CarvedRockProps {
   rock: Rubble;

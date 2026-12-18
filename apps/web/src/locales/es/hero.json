@@ -9,9 +9,5 @@
   "tagline": "Diseño y construyo aplicaciones web completas, del servidor a la interfaz.",
   "projects": "Ver proyectos",
   "cv": "Descargar CV",
-  "profiles": "Perfiles en línea",
-  "motion": {
-    "pause": "Pausar las animaciones",
-    "resume": "Reanudar las animaciones"
-  }
+  "profiles": "Perfiles en línea"
 }

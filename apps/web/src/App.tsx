@@ -7,6 +7,7 @@ import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion'
 import { useSmoothScroll } from '@/hooks/motion/useSmoothScroll';
 import { About } from '@/sections/about/About';
 import { Hero } from '@/sections/hero/Hero';
+import { Stack } from '@/sections/stack/Stack';
 
 export default function App() {
   useSmoothScroll(!usePrefersReducedMotion());
@@ -20,6 +21,8 @@ export default function App() {
           <Hero />
           <SceneRunway />
           <About />
+          <SceneRunway />
+          <Stack />
         </main>
       </SceneStage>
       <Footer />

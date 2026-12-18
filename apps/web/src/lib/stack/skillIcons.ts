@@ -62,3 +62,17 @@ export const skillIcons: Readonly<Partial<Record<string, IconType>>> = {
   typescript: SiTypescript,
   vitest: SiVitest,
 };
+
+export const skillIconScale: Readonly<Partial<Record<string, number>>> = {
+  amazonwebservices: 1.22,
+  bootstrap: 1.06,
+  docker: 1.12,
+  express: 1.25,
+  mariadb: 1.18,
+  mongodb: 1.35,
+  mongoose: 1.35,
+  mysql: 1.15,
+  php: 1.31,
+  prisma: 1.04,
+  tailwindcss: 1.22,
+};
