@@ -126,7 +126,7 @@ portfolio/
 
 - [x] Nombre, rol (Desarrollador Full-Stack) y una frase corta
 - [x] ~~Foto o avatar optimizado (WebP, dimensiones fijas)~~ Descartado: el Hero es tipográfico, con el typewriter como protagonista y un paisaje animado de fondo (la terminal decorativa pasó a Sobre mí)
-- [x] Botones "Ver proyectos" y "Descargar CV" (el de CV queda armado y oculto hasta M5: `data/site/cv.ts`)
+- [x] Botones "Ver proyectos" y "Descargar CV" (el de CV está en `data/site/cv.ts` y se muestra desde M5)
 - [x] Links a GitHub y LinkedIn
 - [x] Paisaje de fondo a la acuarela, inspirado en el estilo de Alan Lee (ilustración original, no una copia): roca con pluma, niebla y llanura de pasto ocre
 - [x] Profundidad al hacer scroll en el Hero, junto con el parallax del cursor (hoy es el primer lugar del relevo de escenas, `mount-doom`, armado en M2-02)
@@ -223,14 +223,14 @@ portfolio/
 
 #### M5-01 · Preparar el CV
 
-- [ ] Actualizar el contenido y alinearlo con el portfolio
-- [ ] Exportar un PDF liviano (menos de 1 MB)
-- [ ] Versión en español y en inglés
-- [ ] Nombre claro: `CV-Facundo-Ledesma-FullStack.pdf`
+- [x] Actualizar el contenido y alinearlo con el portfolio
+- [x] Exportar un PDF liviano (menos de 1 MB): cada uno pesa unos 65 KB, con texto seleccionable
+- [x] Versión en español y en inglés
+- [x] ~~Nombre claro: `CV-Facundo-Ledesma-FullStack.pdf`~~ Se mantienen los nombres de los archivos exportados: `LedesmaFacundoCV.pdf` (es) y `LedesmaFacundoCVEn.pdf` (en), en `apps/web/public/cv/`
 
 #### M5-02 · Botón de descarga
 
-- [x] `<a href="/cv/..." download>` en la navbar y en el footer (y en el hero), con un solo componente, `DownloadCvButton`; queda oculto hasta que estén los PDF de M5-01
+- [x] `<a href="/cv/..." download>` en la navbar y en el footer (y en el hero), con un solo componente, `DownloadCvButton`
 - [x] Descarga la versión del idioma activo
 - [x] Ícono y texto accesible
 - [ ] Escena de Rivendel como lugar del relevo (`ScenePlace`), si no le quita protagonismo al botón

@@ -248,7 +248,7 @@ El boceto es el de la idea inicial; el Hero real no tiene foto ni avatar (ver "C
 - **Entrada del resto** (`animate-rise`, curva `ease-out-expo`): la frase, los botones y los perfiles suben mientras aparecen, solapados con el typewriter. Cada uno con recorrido, duración y demora distintos, para que se lea como una ola y no como un metrónomo.
 - **Tamaño del nombre:** el token `display` bajó a `clamp(2.125rem, 1.2rem + 4.6vw, 4.75rem)`. Con el nombre completo, "Facundo Ledesma" quedaba justo en el borde de la columna y el salto de línea cambiaba entre cuadros. Se verificó de 300 a 1600 px, una vez cargada la fuente. A 320 px el nombre ocupa tres líneas, siempre tres.
 - **Movimiento reducido:** el nombre y el rol aparecen completos; sin cursor, sin rotación y con el paisaje quieto.
-- **"Descargar CV"** está armado pero oculto (`data/site/cv.ts`, `available: false`) hasta que existan los PDF de M5-01; se usa el mismo `DownloadCvButton` que en la navbar y el footer. **"Ver proyectos"** apunta a `#projects`, que existe desde M3.
+- **"Descargar CV"** usa el mismo `DownloadCvButton` que la navbar y el footer; los PDF están en `public/cv/` y se declaran en `data/site/cv.ts`. **"Ver proyectos"** apunta a `#projects`, que existe desde M3.
 - Los textos viven en el namespace `hero`; las etiquetas de los links sociales, compartidas con el footer, en `social`.
 - **Terminal guardada para el buscador del stack** (`components/typewriter/TerminalWindow`): una ventana decorativa (`aria-hidden`) que "ejecuta" las líneas que recibe por props (`title`, `lines` con el texto ya traducido) cuando `ready` pasa a `true`. Reserva su alto desde el principio, así no empuja nada. Estuvo en Sobre mí hasta M2-05; hoy no se usa y queda para M10-05.
 
