@@ -7,7 +7,7 @@ import { blooms, gullies, hatch, streaks } from '@/lib/scene/sceneStrokes';
 export const TOWER_VIEW = { width: 1000, height: 1000 } as const;
 
 const WASH_FLOOR = 1700;
-const FRAME: RidgeFrame = { floor: 6000, left: -12000, right: 13000 };
+const FRAME: RidgeFrame = { floor: 4000, left: -7000, right: 8000 };
 
 const crag = (text: string, amplitude: number, seed: number) =>
   roughen(points(text), { depth: 4, amplitude, seed });
