@@ -1,4 +1,5 @@
-import { EYE, paths, picker, shape } from '@/lib/scene/baradDur/model';
+import { EYE } from '@/lib/scene/baradDur/model';
+import { paths, picker, shape } from '@/lib/scene/stone/carve';
 import { closed, num, polyline, type Point } from '@/lib/scene/sceneGeometry';
 
 const [CX, CY] = EYE;

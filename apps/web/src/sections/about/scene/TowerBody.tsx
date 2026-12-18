@@ -7,7 +7,7 @@ import {
   spireShade,
 } from '@/lib/scene/baradDur/spire';
 import { crownDetail, spireMasonry, spireRing } from '@/lib/scene/baradDur/spireDetail';
-import { PEN, STONE } from '@/sections/about/scene/towerTones';
+import { PEN, STONE } from '@/components/scene/stone/stoneTones';
 
 const CROWN_FACE = 'M280 150H440V300H280Z';
 

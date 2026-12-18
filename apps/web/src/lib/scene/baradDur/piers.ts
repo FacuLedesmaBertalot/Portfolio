@@ -1,4 +1,4 @@
-import { paths, picker, type Pick } from '@/lib/scene/baradDur/model';
+import { paths, picker, type Pick } from '@/lib/scene/stone/carve';
 import { num, type Point } from '@/lib/scene/sceneGeometry';
 
 export interface Band {

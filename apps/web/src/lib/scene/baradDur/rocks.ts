@@ -1,5 +1,5 @@
-import { paths, picker, shape } from '@/lib/scene/baradDur/model';
-import { rubble, type Mass } from '@/lib/scene/baradDur/rubble';
+import { paths, picker, shape } from '@/lib/scene/stone/carve';
+import { rubble, type Mass } from '@/lib/scene/stone/rubble';
 import { num, points, type Point } from '@/lib/scene/sceneGeometry';
 
 const SPIRE_BLOCKS = [9, 19] as const;

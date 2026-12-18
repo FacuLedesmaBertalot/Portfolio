@@ -1,4 +1,4 @@
-import { paths, picker } from '@/lib/scene/baradDur/model';
+import { paths, picker } from '@/lib/scene/stone/carve';
 import { masonry, type Band } from '@/lib/scene/baradDur/piers';
 import { num, type Point } from '@/lib/scene/sceneGeometry';
 

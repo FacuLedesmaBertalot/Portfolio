@@ -1,4 +1,4 @@
-import { paths, shape } from '@/lib/scene/baradDur/model';
+import { paths, shape } from '@/lib/scene/stone/carve';
 import { closed, polyline, type Point } from '@/lib/scene/sceneGeometry';
 
 const CROWN_TOP: readonly Point[] = [
