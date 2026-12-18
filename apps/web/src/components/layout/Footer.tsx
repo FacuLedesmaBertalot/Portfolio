@@ -14,7 +14,7 @@ export function Footer() {
           {t('footer.rights', { year: new Date().getFullYear() })}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <DownloadCvButton variant="secondary" />
+          <DownloadCvButton variant="link" />
           <ul className="flex items-center gap-1">
             {socialLinks.map((link) => (
               <li key={link.id}>
