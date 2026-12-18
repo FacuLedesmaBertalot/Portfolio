@@ -144,12 +144,7 @@ portfolio/
 - [x] Scroll más pausado: pista de scroll entre el Hero y Sobre mí (`SceneRunway`) y scroll suave con la rueda en toda la página (Lenis, apagado con movimiento reducido)
 - [x] Barad-dûr dibujada a partir de las proporciones de una miniatura de referencia: el Ojo al centro, entre los cuernos, en naranja encendido; piedra negra con pilares, costillas, rocas en bloques, torrecillas sueltas y fortaleza; la torre entera a la vista en Sobre mí; al llegar se funde como un solo cuerpo
 
-> El stack técnico (antes M2-03) pasó a ser el Módulo 10, con sección propia. Los códigos M2-01, M2-02 y M2-04 no cambian.
-
-#### M2-04 · Línea de tiempo (opcional)
-
-- [ ] Timeline de estudios y experiencia
-- [ ] Animaciones de entrada sutiles, respetando `prefers-reduced-motion`
+> El stack técnico (antes M2-03) pasó a ser el Módulo 10, con sección propia. Los códigos M2-01, M2-02 y M2-05 no cambian. La línea de tiempo (M2-04) se descartó.
 
 #### M2-05 · Experiencia desplegable y ajustes de Sobre mí
 
@@ -456,7 +451,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 **Prioridades:**
 
 - MVP: Hero, Sobre mí, Stack técnico, Proyectos, CV y contacto por email. Certificados, backend y extras se suman después.
-- Opcionales (solo si sobra tiempo): M2-04, M3-04, M5-03.
+- Opcionales (solo si sobra tiempo): M3-04, M5-03.
 - No se publica nada hasta terminar los módulos 0 a 7 y el 9: el deploy (M8-03 a M8-06) va al final. Mientras tanto, el sitio se mide y se prueba en local (`npm run build` y `vite preview`, también desde el teléfono por la red local).
 
 ## 9. Ideas para más adelante (fuera del alcance actual)
