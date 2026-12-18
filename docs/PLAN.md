@@ -326,6 +326,8 @@ portfolio/
 
 #### M8-03 · Deploy del front
 
+Se hace recién cuando el sitio está completo; la preview automática por PR espera con él.
+
 - [ ] Vercel, Netlify o Cloudflare Pages
 - [ ] Variable `VITE_API_URL` por entorno
 - [ ] Preview automática por PR
@@ -443,18 +445,19 @@ portfolio/
 | ------ | --------------------- | ----------------------------------------------------------------- |
 | 1      | M0 + M8-02            | Monorepo, front y API corriendo en local, CI básico en verde      |
 | 2      | M1 + M9-01 + M9-02    | Diseño definido, componentes base, navbar, modo oscuro, i18n base |
-| 3      | M2 + M10 + M5 + M8-03 | Hero, Sobre mí, stack técnico y CV descargable, publicado online  |
+| 3      | M2 + M10 + M5         | Hero, Sobre mí, stack técnico y CV descargable (solo en local)    |
 | 4      | M3                    | Sección de proyectos completa con filtros                         |
 | 5      | M4                    | Sección de certificados con visor                                 |
 | 6      | M6                    | Formulario de contacto funcionando de punta a punta               |
 | 7      | M7                    | SEO, accesibilidad, performance y tests                           |
-| 8      | M8 (resto)            | API en Docker desplegada, dominio final y monitoreo               |
-| 9      | M9-03 a M9-07         | Sitio completo en los dos idiomas                                 |
+| 8      | M9-03 a M9-07         | Sitio completo en los dos idiomas                                 |
+| 9      | M8-01 y M8-03 a M8-06 | Todo publicado de una vez: front, API en Docker y dominio final   |
 
 **Prioridades:**
 
 - MVP: Hero, Sobre mí, Stack técnico, Proyectos, CV y contacto por email. Certificados, backend y extras se suman después.
 - Opcionales (solo si sobra tiempo): M2-04, M3-04, M5-03.
+- No se publica nada hasta terminar los módulos 0 a 7 y el 9: el deploy (M8-03 a M8-06) va al final. Mientras tanto, el sitio se mide y se prueba en local (`npm run build` y `vite preview`, también desde el teléfono por la red local).
 
 ## 9. Ideas para más adelante (fuera del alcance actual)
 
