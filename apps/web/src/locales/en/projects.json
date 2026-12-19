@@ -1,0 +1,9 @@
+{
+  "card": {
+    "code": "Code",
+    "demo": "Demo",
+    "codeLabel": "Code for {{title}}",
+    "demoLabel": "Demo of {{title}}",
+    "stackLabel": "Technologies"
+  }
+}

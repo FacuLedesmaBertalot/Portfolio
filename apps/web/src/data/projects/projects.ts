@@ -138,8 +138,8 @@ export const projects: readonly Project[] = [
       en: 'SMG - Machinery Management System',
     },
     description: {
-      es: 'API REST para administrar equipos, alquileres, mantenimiento preventivo, checklists con QR y postulaciones con análisis de CV por IA. Trabajo final universitario en equipo, donde estuve a cargo del backend.',
-      en: 'REST API to manage equipment, rentals, preventive maintenance, QR checklists and job applications with AI-powered résumé analysis. University final team project, where I was in charge of the backend.',
+      es: 'Trabajo final en equipo, donde hice el backend: una API REST para equipos, alquileres, mantenimiento, checklists con QR y análisis de CV por IA.',
+      en: 'University final team project, where I built the backend: a REST API for equipment, rentals, maintenance, QR checklists and AI-powered résumé analysis.',
     },
     stack: [
       'NestJS',
@@ -163,8 +163,8 @@ export const projects: readonly Project[] = [
     slug: 'novamarket',
     title: { es: 'NovaMarket - E-commerce', en: 'NovaMarket - E-commerce' },
     description: {
-      es: 'MVP de tienda online de tecnología con catálogo, carrito, checkout, historial de pedidos y panel de administración. Proyecto en equipo, donde desarrollé el frontend.',
-      en: 'MVP of an online tech store with catalog, cart, checkout, order history and an admin panel. Team project, where I built the frontend.',
+      es: 'Proyecto en equipo, donde desarrollé el frontend de una tienda online de tecnología: catálogo, carrito, checkout y panel de administración.',
+      en: 'Team project, where I built the frontend of an online tech store: catalog, cart, checkout and admin panel.',
     },
     stack: ['React', 'Vite', TAILWIND, 'React Router', 'Axios', JAVASCRIPT, 'JWT'],
     repoUrl: 'https://github.com/Talently-Lab/s2620-NovaMarket',
