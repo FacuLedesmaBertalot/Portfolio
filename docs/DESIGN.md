@@ -24,7 +24,7 @@ Escalas en OKLCH pasadas a hex, con la luminosidad pareja entre escalas y menos 
 | `amber` (Amber Red)    | Acento   | 50 a 900  | `amber-600` `#d5300a` (acento claro), `amber-400` `#fe7b60` (oscuro) |
 | `ochre` (ocre)         | Dibujo   | 100 a 900 | `ochre-300` `#e3c697`, `ochre-400` `#ceab72` (el pasto del Hero)     |
 
-`flame` (`flame-300` `#ffd23f`, `flame-400` `#ffab0f`, `flame-500` `#ff7a00`) es un naranja encendido solo para el Ojo de Barad-dûr: tampoco es un rol de la UI.
+`flame` (`flame-300` `#ffd23f`, `flame-400` `#ffab0f`, `flame-500` `#ff7a00`) es un naranja encendido para el Ojo de Barad-dûr. En la UI solo lo usa el link "Ver detalles" de las tarjetas (`flame-500`).
 
 `ochre` es el hermano cálido del ámbar (OKLCH, tono 80, poco croma). Es solo de la ilustración del Hero: nunca un rol ni un color de la UI.
 
@@ -388,7 +388,7 @@ Desktop                                           Mobile
 └────────────────────────────────────────────┘    └──────────────────────┘
 ```
 
-Página propia por proyecto, en `/projects/:slug` (M11). Arriba, el link para volver a Proyectos, que regresa al home en `#projects`. Cada tema es un bloque con su encabezado; los bloques sin dato no se dibujan. El fondo es Minas Tirith, fijo, y el contenido scrollea por encima sin moverse. Un slug inexistente muestra un aviso con el link para volver.
+Página propia por proyecto, en `/projects/:slug` (M11). La tarjeta abierta enlaza con "Ver detalles". Hoy muestra título, captura, descripción, tecnologías y los botones; los bloques por tema llegan con M11-02 y el fondo con M11-04. Al volver, el home recupera el scroll y la carta que estaba al centro, sin repetir el reparto. Arriba, el link para volver a Proyectos, que regresa al home en `#projects`. Cada tema es un bloque con su encabezado; los bloques sin dato no se dibujan. El fondo es Minas Tirith, fijo, y el contenido scrollea por encima sin moverse. Un slug inexistente muestra un aviso con el link para volver. Cualquier otra ruta desconocida muestra la página 404 (`pages/notFound`).
 
 ### Certificados
 
