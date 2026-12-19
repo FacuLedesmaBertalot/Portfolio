@@ -6,6 +6,17 @@
     "demoLabel": "Demo of {{title}}",
     "stackLabel": "Technologies"
   },
+  "filters": {
+    "categoryLabel": "Filter by category",
+    "category": {
+      "all": "All",
+      "fullstack": "Full-stack",
+      "frontend": "Front-end",
+      "backend": "Back-end"
+    },
+    "clear": "Clear filters",
+    "removeTechnology": "Remove the {{technology}} filter"
+  },
   "deck": {
     "label": "Projects",
     "roleDescription": "carousel",
@@ -13,5 +24,20 @@
     "next": "Next project",
     "show": "Show {{title}}",
     "status": "{{current}} of {{total}}: {{title}}"
+  },
+  "empty": "No projects match that filter.",
+  "terminal": {
+    "title": "filter-projects",
+    "label": "Filter projects by technology",
+    "placeholder": "React, Node, PHP…",
+    "run": "Filter",
+    "hint": "Type a technology and press Enter. \"ls\" lists them all and \"clear\" removes the filter.",
+    "list": "Technologies in my projects:",
+    "found_one": "{{count}} project with {{technology}}",
+    "found_other": "{{count}} projects with {{technology}}",
+    "suggest": "Did you mean?",
+    "inStack": "{{technology}} is in my stack, but I have not published a project with it yet.",
+    "learning": "I am learning {{technology}}: no projects yet.",
+    "unknown": "I found no \"{{technology}}\" in my projects or my stack."
   }
 }

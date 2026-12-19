@@ -9,9 +9,15 @@ import { focusRing } from '@/lib/ui/focusRing';
 import { cx } from '@/lib/ui/cx';
 import { DeckCard } from '@/sections/projects/DeckCard';
 import { DeckControls } from '@/sections/projects/DeckControls';
+import { DeckEmpty } from '@/sections/projects/DeckEmpty';
 import type { Project } from '@/types/projects';
 
-export function ProjectDeck({ projects }: Readonly<{ projects: readonly Project[] }>) {
+interface ProjectDeckProps {
+  projects: readonly Project[];
+  onClear: () => void;
+}
+
+export function ProjectDeck({ projects, onClear }: Readonly<ProjectDeckProps>) {
   const { t } = useTranslation('projects');
   const localized = useLocalized();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -46,6 +52,13 @@ export function ProjectDeck({ projects }: Readonly<{ projects: readonly Project[
       tabIndex={-1}
       className={cx('space-y-6 rounded-lg', focusRing)}
     >
+      <DeckEmpty
+        empty={!active}
+        onClear={() => {
+          rootRef.current?.focus({ preventScroll: true });
+          onClear();
+        }}
+      />
       <div className="relative overflow-x-clip py-4">
         <ul
           ref={trackRef}
