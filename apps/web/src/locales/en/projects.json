@@ -39,5 +39,9 @@
     "inStack": "{{technology}} is in my stack, but I have not published a project with it yet.",
     "learning": "I am learning {{technology}}: no projects yet.",
     "unknown": "I found no \"{{technology}}\" in my projects or my stack."
+  },
+  "detail": {
+    "back": "Back to projects",
+    "notFound": "I could not find that project."
   }
 }
