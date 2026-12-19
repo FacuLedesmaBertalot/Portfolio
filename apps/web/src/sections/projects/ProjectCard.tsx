@@ -1,7 +1,6 @@
-import { useTranslation } from 'react-i18next';
-import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { useLocalized } from '@/hooks/i18n/useLocalized';
+import { ProjectDetails } from '@/sections/projects/ProjectDetails';
 import { ProjectLinks } from '@/sections/projects/ProjectLinks';
 import { ProjectThumbnail } from '@/sections/projects/ProjectThumbnail';
 import type { Project } from '@/types/projects';
@@ -11,27 +10,24 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
-  const { t } = useTranslation('projects');
   const localized = useLocalized();
   const title = localized(project.title);
   const titleId = `project-${project.slug}-title`;
 
   return (
-    <article aria-labelledby={titleId} className="h-full">
-      <Card className="flex h-full flex-col gap-4 transition-[border-color,box-shadow] duration-200 ease-out-expo hover:border-transparent hover:shadow-raised has-focus-visible:border-transparent has-focus-visible:shadow-raised">
-        <ProjectThumbnail image={project.image} />
-        <h3 id={titleId} className="text-2xl font-semibold text-ink">
+    <article aria-labelledby={titleId} tabIndex={-1} className="group/card outline-none">
+      <Card className="flex flex-col gap-4 transition-[border-color,box-shadow] duration-200 ease-out-expo group-focus-within/card:border-transparent group-focus-within/card:shadow-raised group-hover/card:border-transparent group-hover/card:shadow-raised">
+        <div className="relative">
+          <ProjectThumbnail image={project.image} />
+          <ProjectLinks title={title} repoUrl={project.repoUrl} demoUrl={project.demoUrl} />
+        </div>
+        <h3 id={titleId} className="min-h-[2lh] text-2xl font-semibold text-ink">
           {title}
         </h3>
-        <p className="line-clamp-3 text-ink-muted">{localized(project.description)}</p>
-        <ul aria-label={t('card.stackLabel')} className="flex flex-wrap gap-2">
-          {project.stack.map((technology) => (
-            <li key={technology} className="flex">
-              <Badge>{technology}</Badge>
-            </li>
-          ))}
-        </ul>
-        <ProjectLinks title={title} repoUrl={project.repoUrl} demoUrl={project.demoUrl} />
+        <p className="line-clamp-3 min-h-[3lh] text-sm text-ink-muted group-focus-within/card:line-clamp-none group-hover/card:line-clamp-none">
+          {localized(project.description)}
+        </p>
+        <ProjectDetails stack={project.stack} />
       </Card>
     </article>
   );

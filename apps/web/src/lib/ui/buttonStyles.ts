@@ -2,7 +2,7 @@ import { cx } from '@/lib/ui/cx';
 import { focusRing } from '@/lib/ui/focusRing';
 
 export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'soft' | 'ghost';
-export type ButtonSize = 'default' | 'icon';
+export type ButtonSize = 'default' | 'sm' | 'icon';
 
 export interface ButtonStyleProps {
   variant?: ButtonVariant;
@@ -19,6 +19,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 
 const sizeClasses: Record<ButtonSize, string> = {
   default: 'min-h-11 px-5 py-2.5',
+  sm: 'min-h-9 px-3 py-1.5 text-sm',
   icon: 'size-11',
 };
 

@@ -10,14 +10,14 @@ export function ProjectThumbnail({ image }: Readonly<ProjectThumbnailProps>) {
   const localized = useLocalized();
 
   return (
-    <div className="grid aspect-video place-items-center overflow-hidden rounded-md bg-sunken">
+    <div className="relative grid aspect-video place-items-center overflow-hidden rounded-md bg-sunken">
       {image ? (
         <img
           src={image.src}
           alt={localized(image.alt)}
           loading="lazy"
           decoding="async"
-          className="size-full object-cover"
+          className="absolute inset-0 size-full object-cover"
         />
       ) : (
         <CodeXml size={40} aria-hidden className="text-ink-muted" />
