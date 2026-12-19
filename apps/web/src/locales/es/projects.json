@@ -5,5 +5,13 @@
     "codeLabel": "Código de {{title}}",
     "demoLabel": "Demo de {{title}}",
     "stackLabel": "Tecnologías"
+  },
+  "deck": {
+    "label": "Proyectos",
+    "roleDescription": "carrusel",
+    "previous": "Proyecto anterior",
+    "next": "Proyecto siguiente",
+    "show": "Ver {{title}}",
+    "status": "{{current}} de {{total}}: {{title}}"
   }
 }
