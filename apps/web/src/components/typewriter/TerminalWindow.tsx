@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { TerminalFrame } from '@/components/typewriter/TerminalFrame';
 import { TypedText } from '@/components/typewriter/TypedText';
 import { useTypewriter } from '@/hooks/typewriter/useTypewriter';
 import { cx } from '@/lib/ui/cx';
@@ -63,16 +64,7 @@ export function TerminalWindow({ title, lines, ready }: Readonly<TerminalWindowP
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="overflow-hidden rounded-lg border border-line bg-surface font-mono text-sm shadow-raised"
-    >
-      <div className="flex items-center gap-2 border-b border-line bg-sunken px-4 py-3">
-        <span className="size-2.5 rounded-full bg-accent" />
-        <span className="size-2.5 rounded-full bg-primary" />
-        <span className="size-2.5 rounded-full bg-line-strong" />
-        <span className="ml-2 text-xs text-ink-muted">{title}</span>
-      </div>
+    <TerminalFrame title={title} aria-hidden="true" className="shadow-raised">
       <div className="space-y-4 p-5">
         {lines.map((line, index) => (
           <Line
@@ -84,6 +76,6 @@ export function TerminalWindow({ title, lines, ready }: Readonly<TerminalWindowP
           />
         ))}
       </div>
-    </div>
+    </TerminalFrame>
   );
 }
