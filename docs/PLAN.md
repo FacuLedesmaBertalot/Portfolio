@@ -169,11 +169,12 @@ portfolio/
 - [x] Botones "Código" y "Demo" (este último solo si existe)
 - [x] Estados hover y focus
 
-#### M3-03 · Grilla y filtros
+#### M3-03 · Carrusel y filtros
 
-- [ ] Grilla responsive (1 / 2 / 3 columnas)
+- [ ] Carrusel en forma de mazo, con flechas, arrastre y teclado
+- [ ] Efecto de reparto de izquierda a derecha al entrar en pantalla (sin movimiento con movimiento reducido)
 - [ ] Filtro por tecnología o categoría
-- [ ] Destacados primero
+- [ ] Destacados en el medio del mazo
 - [ ] Mensaje cuando un filtro no devuelve resultados
 - [ ] Escena de Minas Tirith, muy alejada, como lugar del relevo (`ScenePlace`), sin mover las tarjetas
 

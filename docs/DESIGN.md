@@ -329,16 +329,16 @@ Desktop                                           Mobile
 ┌────────────────────────────────────────────┐    ┌──────────────────────┐
 │  Proyectos            [Todos|Web|API|…]    │    │  Proyectos           │
 │                                            │    │  [Todos ▾]           │
-│  ┌──────────────────┐  ┌───────┐ ┌───────┐ │    │  ┌────────────────┐  │
-│  │ destacado (2x)   │  │ card  │ │ card  │ │    │  │ destacado      │  │
-│  │ imagen + badges  │  └───────┘ └───────┘ │    │  └────────────────┘  │
-│  │ [Código] [Demo]  │  ┌───────┐ ┌───────┐ │    │  ┌────────────────┐  │
-│  └──────────────────┘  │ card  │ │ card  │ │    │  │ card           │  │
-│                        └───────┘ └───────┘ │    │  └────────────────┘  │
+│      ┌─────┌──────────────────┐─────┐      │    │ ┌─┌──────────────┐─┐ │
+│   ┌──│     │    destacado     │     │──┐   │    │ │ │  destacado   │ │ │
+│   │  │     │  imagen + badges │     │  │   │    │ │ │ [Demo][Cód.] │ │ │
+│   └──│     │  [Demo] [Código] │     │──┘   │    │ └─└──────────────┘─┘ │
+│      └─────└──────────────────┘─────┘      │    │      ‹  5 / 9  ›     │
+│                 ‹  5 / 9  ›                │    │                      │
 └────────────────────────────────────────────┘    └──────────────────────┘
 ```
 
-El primer proyecto destacado ocupa más lugar; el resto va en una grilla de 1, 2 o 3 columnas según el ancho. Cada tarjeta lleva al detalle del proyecto (`/projects/:slug`, M11); "Código" y "Demo" van directo a sus destinos. Esta sección tiene de fondo Minas Tirith, muy alejada, como lugar del relevo.
+Un carrusel en forma de mazo: una carta al centro y las demás asomando detrás, a los costados. Los destacados ocupan el medio del mazo y el carrusel arranca en uno de ellos. Se pasa con flechas, arrastrando o con el teclado. La primera vez que entra en pantalla las cartas se reparten una por una, de izquierda a derecha; con movimiento reducido aparecen ya acomodadas. Cada tarjeta lleva al detalle del proyecto (`/projects/:slug`, M11); "Código" y "Demo" van directo a sus destinos. Esta sección tiene de fondo Minas Tirith, muy alejada, como lugar del relevo.
 
 **Tarjeta** (`sections/projects/ProjectCard`): captura en 16:9, título, descripción en tres líneas como máximo, todas las tecnologías y los botones alineados al pie ("Demo" con relleno, "Código" con borde). Sin captura se muestra un ícono sobre `sunken`. Al pasar el mouse o enfocar con teclado el borde se cambia por `shadow-raised`; la tarjeta no se desplaza.
 
