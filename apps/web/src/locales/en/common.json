@@ -17,5 +17,9 @@
   },
   "cv": {
     "download": "Download CV"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "home": "Go to the home page"
   }
 }
