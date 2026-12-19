@@ -27,7 +27,7 @@ export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
         <p className="line-clamp-3 min-h-[3lh] text-sm text-ink-muted group-focus-within/card:line-clamp-none group-hover/card:line-clamp-none">
           {localized(project.description)}
         </p>
-        <ProjectDetails stack={project.stack} />
+        <ProjectDetails slug={project.slug} title={title} stack={project.stack} />
       </Card>
     </article>
   );

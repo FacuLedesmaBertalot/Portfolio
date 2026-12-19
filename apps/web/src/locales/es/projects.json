@@ -41,6 +41,8 @@
     "unknown": "No encontré \"{{technology}}\" en mis proyectos ni en mi stack."
   },
   "detail": {
+    "view": "Ver detalles",
+    "viewLabel": "Ver detalles de {{title}}",
     "back": "Volver a proyectos",
     "notFound": "No encontré ese proyecto."
   }
