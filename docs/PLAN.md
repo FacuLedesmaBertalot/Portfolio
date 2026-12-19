@@ -28,7 +28,7 @@ portfolio/
 │  │  └─ src/
 │  │     ├─ components/    # UI reutilizable, en subcarpetas: ui/, layout/, toggles/, scene/, typewriter/
 │  │     ├─ sections/      # una carpeta por sección: hero/ (con hero/scene/), about/, stack/...
-│  │     ├─ data/          # por tema: site/ (nav, social, cv), hero/, about/, projects.ts, certificates.ts, stack/
+│  │     ├─ data/          # por tema: site/ (nav, social, cv), hero/, about/, projects/, certificates.ts, stack/
 │  │     ├─ locales/       # es/*.json, en/*.json
 │  │     ├─ types/         # Project, Certificate, Skill, SkillGroup
 │  │     ├─ hooks/         # layout/, motion/, typewriter/
@@ -158,8 +158,8 @@ portfolio/
 
 #### M3-01 · Modelo de datos
 
-- [ ] Tipo `Project` (id, slug, title, description, image, stack, repoUrl, demoUrl, featured, category, date)
-- [ ] Archivo `data/projects.ts` tipado
+- [x] Tipo `Project` (id, slug, title, description, image, stack, repoUrl, demoUrl, featured, category, date)
+- [x] Archivo `data/projects/projects.ts` tipado
 - [ ] Cargar 3 o 4 proyectos reales (por ejemplo NovaMarket)
 
 #### M3-02 · Tarjeta de proyecto
