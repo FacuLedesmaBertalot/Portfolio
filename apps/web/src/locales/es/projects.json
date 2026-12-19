@@ -5,5 +5,39 @@
     "codeLabel": "Código de {{title}}",
     "demoLabel": "Demo de {{title}}",
     "stackLabel": "Tecnologías"
+  },
+  "filters": {
+    "categoryLabel": "Filtrar por categoría",
+    "category": {
+      "all": "Todos",
+      "fullstack": "Full-stack",
+      "frontend": "Front-end",
+      "backend": "Back-end"
+    },
+    "clear": "Limpiar filtros",
+    "removeTechnology": "Quitar el filtro {{technology}}"
+  },
+  "deck": {
+    "label": "Proyectos",
+    "roleDescription": "carrusel",
+    "previous": "Proyecto anterior",
+    "next": "Proyecto siguiente",
+    "show": "Ver {{title}}",
+    "status": "{{current}} de {{total}}: {{title}}"
+  },
+  "empty": "Ningún proyecto coincide con ese filtro.",
+  "terminal": {
+    "title": "filtrar-proyectos",
+    "label": "Filtrar proyectos por tecnología",
+    "placeholder": "React, Node, PHP…",
+    "run": "Filtrar",
+    "hint": "Escribí una tecnología y apretá Enter. \"ls\" muestra todas y \"clear\" limpia el filtro.",
+    "list": "Tecnologías en mis proyectos:",
+    "found_one": "{{count}} proyecto con {{technology}}",
+    "found_other": "{{count}} proyectos con {{technology}}",
+    "suggest": "¿Quisiste decir?",
+    "inStack": "{{technology}} está en mi stack, pero todavía no publiqué un proyecto con eso.",
+    "learning": "Estoy aprendiendo {{technology}}: todavía no hay proyectos.",
+    "unknown": "No encontré \"{{technology}}\" en mis proyectos ni en mi stack."
   }
 }

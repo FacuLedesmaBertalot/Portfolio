@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefObject } from 'react';
 
-export function useHasEntered(ref: RefObject<Element | null>): boolean {
+export function useHasEntered(ref: RefObject<Element | null>, threshold = 0.4): boolean {
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
@@ -12,13 +12,13 @@ export function useHasEntered(ref: RefObject<Element | null>): boolean {
         setEntered(true);
         observer.disconnect();
       },
-      { threshold: 0.4 },
+      { threshold },
     );
     observer.observe(element);
     return () => {
       observer.disconnect();
     };
-  }, [ref]);
+  }, [ref, threshold]);
 
   return entered;
 }
