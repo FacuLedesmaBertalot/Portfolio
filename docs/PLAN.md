@@ -171,11 +171,11 @@ portfolio/
 
 #### M3-03 · Carrusel y filtros
 
-- [ ] Carrusel en forma de mazo, con flechas, arrastre y teclado
-- [ ] Efecto de reparto de izquierda a derecha al entrar en pantalla (sin movimiento con movimiento reducido)
-- [ ] Filtro por tecnología o categoría
-- [ ] Destacados en el medio del mazo
-- [ ] Mensaje cuando un filtro no devuelve resultados
+- [x] Carrusel en forma de mazo, con flechas, arrastre y teclado
+- [x] Efecto de reparto de izquierda a derecha al entrar en pantalla (sin movimiento con movimiento reducido)
+- [x] Filtro por tecnología o categoría
+- [x] Destacados en el medio del mazo
+- [x] Mensaje cuando un filtro no devuelve resultados
 - [ ] Escena de Minas Tirith, muy alejada, como lugar del relevo (`ScenePlace`), sin mover las tarjetas
 
 > El detalle de proyecto (antes M3-04) pasó a ser el Módulo 11, con una página por proyecto. Los códigos M3-01 a M3-03 y M3-05 no cambian.

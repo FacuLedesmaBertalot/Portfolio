@@ -250,7 +250,7 @@ El boceto es el de la idea inicial; el Hero real no tiene foto ni avatar (ver "C
 - **Movimiento reducido:** el nombre y el rol aparecen completos; sin cursor, sin rotación y con el paisaje quieto.
 - **"Descargar CV"** es el `DownloadCvButton` en variante `soft` (ver "Descargar CV"), con un tratamiento distinto al de la navbar y el footer; los PDF están en `public/cv/` y se declaran en `data/site/cv.ts`. **"Ver proyectos"** apunta a `#projects`, que existe desde M3.
 - Los textos viven en el namespace `hero`; las etiquetas de los links sociales, compartidas con el footer, en `social`.
-- **Terminal guardada para el buscador del stack** (`components/typewriter/TerminalWindow`): una ventana decorativa (`aria-hidden`) que "ejecuta" las líneas que recibe por props (`title`, `lines` con el texto ya traducido) cuando `ready` pasa a `true`. Reserva su alto desde el principio, así no empuja nada. Estuvo en Sobre mí hasta M2-05; hoy no se usa y queda para M10-05.
+- **Terminal** (`components/typewriter/TerminalFrame` es el marco): el filtro por tecnología de Proyectos es interactivo. `TerminalWindow` es la versión decorativa (`aria-hidden`) que "ejecuta" las líneas que recibe por props cuando `ready` pasa a `true`; estuvo en Sobre mí hasta M2-05 y hoy no se usa.
 
 ### Sobre mí
 
@@ -327,20 +327,24 @@ Cada grupo es una tarjeta con su nombre, un ícono chico y sus tecnologías. Las
 ```
 Desktop                                           Mobile
 ┌────────────────────────────────────────────┐    ┌──────────────────────┐
-│  Proyectos            [Todos|Web|API|…]    │    │  Proyectos           │
-│                                            │    │  [Todos ▾]           │
+│  Proyectos  [●●● Todos|Full|Front|Back $_] │    │  Proyectos [tabs $_] │
+│                                            │    │                      │
 │      ┌─────┌──────────────────┐─────┐      │    │ ┌─┌──────────────┐─┐ │
 │   ┌──│     │    destacado     │     │──┐   │    │ │ │  destacado   │ │ │
 │   │  │     │  imagen + badges │     │  │   │    │ │ │ [Demo][Cód.] │ │ │
 │   └──│     │  [Demo] [Código] │     │──┘   │    │ └─└──────────────┘─┘ │
-│      └─────└──────────────────┘─────┘      │    │      ‹  5 / 9  ›     │
-│                 ‹  5 / 9  ›                │    │                      │
+│      └─────└──────────────────┘─────┘      │    │                      │
+│                                            │    │                      │
 └────────────────────────────────────────────┘    └──────────────────────┘
 ```
 
 Un carrusel en forma de mazo: una carta al centro y las demás asomando detrás, a los costados. Los destacados ocupan el medio del mazo y el carrusel arranca en uno de ellos. Se pasa con flechas, arrastrando o con el teclado. La primera vez que entra en pantalla las cartas se reparten una por una, de izquierda a derecha; con movimiento reducido aparecen ya acomodadas. Cada tarjeta lleva al detalle del proyecto (`/projects/:slug`, M11); "Código" y "Demo" van directo a sus destinos. Esta sección tiene de fondo Minas Tirith, muy alejada, como lugar del relevo.
 
-**Tarjeta** (`sections/projects/ProjectCard`): captura en 16:9, título, descripción en tres líneas como máximo, todas las tecnologías y los botones alineados al pie ("Demo" con relleno, "Código" con borde). Sin captura se muestra un ícono sobre `sunken`. Al pasar el mouse o enfocar con teclado el borde se cambia por `shadow-raised`; la tarjeta no se desplaza.
+**Carrusel** (`sections/projects/ProjectDeck`): se ven la carta del centro y hasta dos por lado. El orden es: la primera mitad del resto, los destacados y la segunda mitad. Las de los costados no reciben foco; un clic las trae al centro. No da la vuelta en los extremos. El reparto sale de un mazo opaco a la izquierda, ocurre una sola vez y se corta si la persona navega. Arriba hay una sola ventana de terminal (`sections/projects/TechTerminal`), del ancho del mazo: las categorías son sus pestañas (`ProjectFilters`) y debajo está la búsqueda por tecnología, combinables. Filtra al apretar Enter; "ls" lista las tecnologías y "clear" limpia. La tecnología activa se ve como un botón con ✕ en la línea de comando, y sin resultados aparece "Limpiar filtros". Acepta formas cortas ("node", "tailwind"), sugiere si la coincidencia es parcial y avisa si la tecnología está en el stack pero sin proyectos.
+
+**Tarjeta** (`sections/projects/ProjectCard`): en reposo muestra solo la captura en 16:9, el título y la descripción en tres líneas como máximo, para que el mazo no pese. Con el mouse encima, el foco del teclado o un toque, "Demo" (con relleno) y "Código" (con borde) aparecen sobre la captura, la descripción se muestra completa y debajo se abren las tecnologías en píldoras (`Badge`). La captura se queda en 16:9 al abrirse, así el título no se mueve. Si la tarjeta abierta supera el alto reservado, la sección crece hacia abajo. El detalle completo es la página del proyecto (M11). Sin captura se muestra un ícono sobre `sunken`. Al abrirse, el borde se cambia por `shadow-raised`; la tarjeta no se desplaza.
+
+**Controles** (`DeckControls`): las flechas van sobre los bordes de la carta del centro y se atenúan en los extremos, donde siguen visibles para no perder el foco. No hay contador ni indicadores visibles; la posición se anuncia solo a lectores de pantalla.
 
 ### Detalle de proyecto
 
