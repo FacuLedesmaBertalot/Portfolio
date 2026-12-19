@@ -160,7 +160,7 @@ portfolio/
 
 - [x] Tipo `Project` (id, slug, title, description, image, stack, repoUrl, demoUrl, featured, category, date)
 - [x] Archivo `data/projects/projects.ts` tipado
-- [ ] Cargar 3 o 4 proyectos reales (por ejemplo NovaMarket)
+- [x] Cargar 3 o 4 proyectos reales (por ejemplo NovaMarket)
 
 #### M3-02 · Tarjeta de proyecto
 
