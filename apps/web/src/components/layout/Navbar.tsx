@@ -4,6 +4,7 @@ import { DownloadCvButton } from '@/components/cv/DownloadCvButton';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { NavLinks } from '@/components/layout/NavLinks';
+import { SectionLink } from '@/components/layout/SectionLink';
 import { LanguageSwitcher } from '@/components/toggles/LanguageSwitcher';
 import { ThemeToggle } from '@/components/toggles/ThemeToggle';
 import { navSections } from '@/data/site/navigation';
@@ -23,12 +24,12 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
-        <a
-          href="#top"
+        <SectionLink
+          section="top"
           className={cx('rounded-md font-display text-xl font-semibold text-ink', focusRing)}
         >
           {t('brand')}
-        </a>
+        </SectionLink>
 
         <nav aria-label={tNav('label')} className="hidden lg:block">
           <NavLinks layout="bar" activeId={activeId} />

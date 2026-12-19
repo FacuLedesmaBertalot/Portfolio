@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { SectionLink } from '@/components/layout/SectionLink';
 import { navSections } from '@/data/site/navigation';
 import { cx } from '@/lib/ui/cx';
 
@@ -32,14 +33,14 @@ export function NavLinks({ layout, activeId, onNavigate }: Readonly<NavLinksProp
     <ul className={cx(listClasses[layout])}>
       {navSections.map((id) => (
         <li key={id}>
-          <a
-            href={`#${id}`}
+          <SectionLink
+            section={id}
             aria-current={activeId === id ? 'true' : undefined}
             onClick={onNavigate}
             className={cx(linkClasses, indicatorClasses)}
           >
             {t(id)}
-          </a>
+          </SectionLink>
         </li>
       ))}
     </ul>
