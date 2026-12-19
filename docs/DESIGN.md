@@ -340,6 +340,8 @@ Desktop                                           Mobile
 
 El primer proyecto destacado ocupa más lugar; el resto va en una grilla de 1, 2 o 3 columnas según el ancho. Cada tarjeta lleva al detalle del proyecto (`/projects/:slug`, M11); "Código" y "Demo" van directo a sus destinos. Esta sección tiene de fondo Minas Tirith, muy alejada, como lugar del relevo.
 
+**Tarjeta** (`sections/projects/ProjectCard`): captura en 16:9, título, descripción en tres líneas como máximo, todas las tecnologías y los botones alineados al pie ("Demo" con relleno, "Código" con borde). Sin captura se muestra un ícono sobre `sunken`. Al pasar el mouse o enfocar con teclado el borde se cambia por `shadow-raised`; la tarjeta no se desplaza.
+
 ### Detalle de proyecto
 
 ```

@@ -164,10 +164,10 @@ portfolio/
 
 #### M3-02 · Tarjeta de proyecto
 
-- [ ] Imagen con lazy loading y proporción fija
-- [ ] Título, descripción corta y badges de tecnologías
-- [ ] Botones "Código" y "Demo" (este último solo si existe)
-- [ ] Estados hover y focus
+- [x] Imagen con lazy loading y proporción fija
+- [x] Título, descripción corta y badges de tecnologías
+- [x] Botones "Código" y "Demo" (este último solo si existe)
+- [x] Estados hover y focus
 
 #### M3-03 · Grilla y filtros
 
