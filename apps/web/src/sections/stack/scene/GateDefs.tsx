@@ -1,4 +1,5 @@
 import { Bloom, Wash } from '@/components/scene/SvgGradients';
+import { NEAR_WASH } from '@/lib/scene/blackGate/crags';
 import { hills, PASS_WASH, plain } from '@/lib/scene/blackGate/pass';
 
 function GateBlooms() {
@@ -52,6 +53,14 @@ function GateWashes() {
           [0, 'text-ochre-100 dark:text-cloud-800'],
           [0.25, 'text-cloud-200 dark:text-cloud-900'],
           [0.6, 'text-ochre-200 dark:text-cloud-950'],
+        ]}
+      />
+      <Wash
+        id="stack-near"
+        span={NEAR_WASH}
+        stops={[
+          [0, 'text-cloud-700 dark:text-cloud-950'],
+          [1, 'text-ochre-200 dark:text-cloud-950'],
         ]}
       />
     </>

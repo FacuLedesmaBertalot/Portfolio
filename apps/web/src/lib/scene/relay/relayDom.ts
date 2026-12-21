@@ -1,7 +1,9 @@
 import {
+  coveredBefore,
   depthPose,
   groupOpacity,
   handoff,
+  HIDDEN,
   presencePose,
   RESTING,
   type Camera,
@@ -24,6 +26,7 @@ interface RelayLayer {
   place: number;
   z: number | null;
   base: boolean;
+  covers: boolean;
   grouped: boolean;
   origin: Point;
   written: string;
@@ -35,6 +38,7 @@ interface RelayPlace {
   slot: HTMLElement;
   section: HTMLElement | null;
   follows: boolean;
+  covers: boolean;
   lead: number;
 }
 
@@ -80,6 +84,7 @@ function measurePlace(place: RelayPlace, index: number, compact: boolean) {
       place: index,
       z: readDepth(node, compact),
       base: node.dataset.relay === 'backdrop',
+      covers: place.covers && node.dataset.relay === 'backdrop',
       grouped: node.closest(GROUP) !== null,
       origin: restPoint(slot, slotBox, { x: box.left, y: box.top }),
       written: '',
@@ -114,6 +119,7 @@ export function measureRelay(stage: HTMLElement, compact: boolean, reversed: boo
       slot,
       section,
       follows: slot.dataset.follow === 'section',
+      covers: slot.dataset.covers === 'true',
       lead: runway instanceof HTMLElement && runway.matches(RUNWAY) ? runway.offsetHeight : 0,
     };
   });
@@ -194,6 +200,10 @@ export function applyRelay(scene: RelayScene, optics: RelayOptics) {
 
   const { anchors, focuses, horizons } = scene;
   const camera = { at, anchors, focuses, horizons };
-  for (const layer of scene.layers) write(layer, poseOf(layer, camera, optics));
+  const covers = scene.places.map((place) => place.covers);
+  const covered = optics.mode === 'depth' ? coveredBefore(at, covers, optics.lens) : -1;
+  for (const layer of scene.layers) {
+    write(layer, layer.place < covered ? HIDDEN : poseOf(layer, camera, optics));
+  }
   writeGroups(scene, camera, optics);
 }
