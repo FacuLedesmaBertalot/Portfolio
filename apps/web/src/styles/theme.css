@@ -135,6 +135,43 @@
   --animate-smoke: smoke var(--smoke-duration, 10s) ease-out var(--smoke-delay, 0s) infinite;
   --animate-ember: ember var(--ember-duration, 6s) ease-out var(--ember-delay, 0s) infinite;
 
+  --animate-pour: pour var(--pour-duration, 5s) linear var(--pour-delay, 0s) infinite;
+  --animate-leaf-fall: leaf-fall var(--leaf-duration, 18s) linear var(--leaf-delay, 0s) infinite;
+  --animate-leaf-spin: leaf-spin calc(var(--leaf-duration, 18s) / 5) ease-in-out infinite alternate;
+
+  @keyframes pour {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(50%);
+    }
+  }
+
+  @keyframes leaf-fall {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    8%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--leaf-drift, -10vw), 100%);
+    }
+  }
+
+  @keyframes leaf-spin {
+    from {
+      transform: translateX(-14px) rotate(0deg);
+    }
+    to {
+      transform: translateX(14px) rotate(var(--leaf-spin, 360deg));
+    }
+  }
+
   /* El Ojo de Sobre mí: la pupila mira de un lado al otro, se detiene y vuelve. */
   --animate-eye-scan: eye-scan 11s ease-in-out infinite alternate;
 
