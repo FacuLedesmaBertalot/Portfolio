@@ -131,16 +131,16 @@ El fondo de la página es un solo viaje por la Tierra Media. Cada sección tiene
 | 1     | Sobre mí      | Barad-dûr (`barad-dur`)          | hecho (M2-02)  |
 | 2     | Stack técnico | La Puerta Negra (`black-gate`)   | hecho (M10-03) |
 | 3     | Proyectos     | Minas Tirith (`minas-tirith`)    | hecho (M3-03)  |
-| 4     | Certificados  | Rivendel                         | pendiente (M4) |
+| 4     | Certificados  | Rivendel (`rivendel`)            | hecho (M4-03)  |
 | 5     | Contacto      | La Comarca                       | pendiente (M6) |
 
 - **El detalle de proyecto** (`/projects/:slug`, M11) no es parte del relevo: reutiliza Minas Tirith como fondo fijo, con un `SceneStage` de un solo lugar. La escena se dibuja una sola vez, en M3-03. El CV no tiene escena propia: es un botón, no una sección.
 - **El viaje** (`data/scene/places.ts`): la lista ordenada de lugares, cada uno con la sección que lo trae y su marco. Sumar un lugar es agregarlo ahí, en el orden de su sección, y dibujarlo en la sección dentro de `<ScenePlace id="...">`. Los lugares que ya están no se tocan.
 - **La dirección** (`CAMERA_MOVE`, un solo valor): `pull-back` (la de hoy) hace que al bajar la cámara retroceda: el lugar que se deja se achica hacia el horizonte del que llega, y el que llega entra grande desde el frente y los bordes y se acomoda en su sitio. Al subir, la cámara vuelve a avanzar por el mismo camino. `fly-in` invierte el viaje entero (el que se deja crece y pasa de largo; el que llega crece desde el fondo), sin tocar las escenas.
 - **El escenario** (`SceneStage`, en `App`): una capa fija detrás de toda la página, debajo de la navbar (`fixed top-16`, `aria-hidden`, sin clics), con un marco por lugar. Cada sección monta su escena en su marco con `ScenePlace` (un portal). El marco `section` es la sección misma (el Hero: el paisaje sube con él hasta que su borde de abajo llega al de la pantalla); el marco `stage` es la pantalla (Sobre mí: la torre queda quieta en su sitio mientras se lee).
-- **La pista** (`SceneRunway`, en `App`, antes de Sobre mí, de Stack y de Proyectos): un tramo de scroll vacío (`75svh`) en el que solo se ve el fondo mientras la cámara viaja, así el relevo dura casi dos pantallas de scroll y no una. Los enlaces de la navbar llevan a la sección, después de la pista: ahí la escena ya llegó.
+- **La pista** (`SceneRunway`, en `App`, antes de Sobre mí, de Stack, de Proyectos y de Certificados): un tramo de scroll vacío (`75svh`) en el que solo se ve el fondo mientras la cámara viaja, así el relevo dura casi dos pantallas de scroll y no una. Los enlaces de la navbar llevan a la sección, después de la pista: ahí la escena ya llegó.
 - **El relevo** (`useSceneRelay`, `lib/scene/relay/`): hacia cada sección el relevo va de 0, con el borde de arriba de su pista en el borde de abajo de la pantalla (en el Hero, apenas se empieza a scrollear), a 1, con el borde de arriba de la sección bajo la navbar. La cámara es la suma de esos tramos (`at` = 0 en el Hero, 1 en Sobre mí, 1,5 a mitad de camino a Stack). Cada capa tiene una distancia en reposo `z` (1 es el plano de la escena; menos, más cerca). El lugar que se deja se aleja `gap` 2,2 en todo el tramo; el que llega recorre `approach` 0,9, menos, así entra durante la segunda mitad del tramo y no de golpe al final. Con la cámara corrida, la distancia es `z + gap · (at − lugar)` (o `approach`) y la escala, `z / distancia`: lo cercano cambia mucho y lo lejano poco, que es lo que hace leer la profundidad. Una capa demasiado grande se desvanece (escala de 1,9 a 1,3), una demasiado lejos se pierde en la niebla (distancia de 3,5 a 7, y 1,3 más lejos por cada lugar recorrido después del primero, `clearing`: así el Monte del Destino se sigue viendo detrás de la Puerta Negra) y lo que queda detrás de la cámara se oculta (`visibility: hidden`).
-- **Un lugar que tapa a los anteriores** (`covers: true` en `places.ts`; hoy, Minas Tirith): su cielo es opaco y aparece durante el viaje, no al final (`cover`, del 12 % al 62 % del tramo). Lo que queda atrás se pierde en la bruma y, una vez tapado, deja de pintarse (`coveredBefore`). Sirve para cambiar de tierra: Mordor no se ve desde Gondor. En `places.ts` los demás lugares siguen dejando ver a los anteriores.
+- **Un lugar que tapa a los anteriores** (`covers: true` en `places.ts`; hoy, Minas Tirith y Rivendel): su cielo es opaco y aparece durante el viaje, no al final (`cover`, del 12 % al 62 % del tramo). Lo que queda atrás se pierde en la bruma y, una vez tapado, deja de pintarse (`coveredBefore`). Sirve para cambiar de tierra: Mordor no se ve desde Gondor. En `places.ts` los demás lugares siguen dejando ver a los anteriores.
 - **Anclajes**: cada lugar marca su punto de apoyo con `relayAnchor` (el pie del volcán; el pie de la torre), el punto que la cámara mira mientras llega con `relayFocus` (en Sobre mí, el Ojo: la torre crece alrededor de él y el Ojo se ve desde el principio, en vez de un muro cortado arriba) y dónde se posa el lugar anterior con `relayHorizon` (en Sobre mí, el horizonte a la izquierda de la torre). El lugar que se deja se achica alrededor de su anclaje y ese anclaje viaja hasta el horizonte del que llega: el Monte del Destino termina chico detrás de Barad-dûr. El viaje lateral arranca suave (primero se aleja, después se corre): si se corriera enseguida, el volcán pasaría por detrás de la frase del Hero mientras todavía se lee. Los lugares anteriores siguen al último, así que el viaje se acumula.
 - **Cómo declara sus capas una escena** (`lib/scene/relay/relayAttrs.ts`): cada capa (un `svg` o un `div` que llena a su padre) lleva `relayProps(kind)`. `relayDepth({ z, compact })` la mueve en profundidad (`compact` es la distancia por debajo de `lg`; en mobile las cadenas del Hero se juntan en menos planos). `'still'` es lo que la cámara no aleja (ceniza, suelo, grano, luz ambiente): aparece y se va con un fundido, sin moverse, para que nunca se vea un borde al achicarse. `'backdrop'` es el fondo liso del lugar (el degradé del cielo): como `'still'`, pero mientras su lugar queda debajo del otro (al alejarse, el que se deja; al avanzar, el que llega) se queda entero, así en el fundido nunca se ve el lienzo. Todo lo visible de una escena tiene que ser una de estas capas: algo sin `data-relay` quedaría fijo y, con `fly-in`, taparía al lugar que llega. Las capas con distancia de un lugar pueden ir en un grupo (`relayGroup`, un `div` que llena el escenario): mientras el lugar llega se funde el grupo entero, no cada capa, así ninguna se ve a través de la que tiene delante (antes, la aguja se veía a través de la fortaleza). El grupo se funde en un tramo corto (`arrive`, de escala 1,8 a 1,55, más corto que el `enter` de cada capa), para que el lugar no se vea translúcido mientras crece; cada capa sigue moviéndose según su distancia.
 
@@ -399,26 +399,49 @@ Desktop                                           Mobile
 │ ┌────────────────────────────────────────┐ │    │ ┌──────────────────┐ │
 │ │ (Todos) (Udemy) (YPF) (TodoCode)       │ │    │ │ (Todos) (Udemy)  │ │
 │ │ ────────────────────────────────────── │ │    │ │ (YPF) (TodoCode) │ │
-│ │ 2026                                   │ │    │ │ ──────────────── │ │
-│ │ ┌─────┐ Título del certificado         │ │    │ │ 2026             │ │
-│ │ │ min.│ Emisor  fecha [Ver credencial] │ │    │ │ ┌───┐ Título     │ │
-│ │ └─────┘ skill  skill                   │ │    │ │ │min│ Emisor     │ │
-│ │ ────────────────────────────────────── │ │    │ │ └───┘ fecha      │ │
-│ │ ┌─────┐ Título del certificado         │ │    │ │ skill  skill     │ │
-│ │ │ min.│ Emisor  fecha [Ver credencial] │ │    │ │ [Ver credencial] │ │
-│ │ └─────┘                                │ │    │ │ ──────────────── │ │
+│ │ ┌───┐ Título del certificado           │ │    │ │ ┌───┐ Título     │ │
+│ │ │min│ Emisor  fecha  skill  skill   [↗]│ │    │ │ │min│ Emisor  [↗]│ │
+│ │ └───┘                                  │ │    │ │ └───┘ fecha      │ │
+│ │ ────────────────────────────────────── │ │    │ │ ──────────────── │ │
+│ │ ┌───┐ Título del certificado           │ │    │ │ ┌───┐ Título     │ │
+│ │ │min│ Emisor  fecha  skill  skill   [↗]│ │    │ │ │min│ Emisor  [↗]│ │
+│ │ └───┘                                  │ │    │ │ └───┘ fecha      │ │
+│ │ ────────────────────────────────────── │ │    │ │ ──────────────── │ │
 │ │ [Ver más]                              │ │    │ │ [Ver más]        │ │
 │ └────────────────────────────────────────┘ │    │ └──────────────────┘ │
 └────────────────────────────────────────────┘    └──────────────────────┘
 ```
 
-Lista cronológica en filas con separadores, no tarjetas: se lee como un historial y escala bien a muchos certificados. Va dentro de un panel opaco (`surface`, `shadow-raised`), como la terminal de Proyectos, para que se lea sobre Rivendel; el panel se alinea a la izquierda, con un ancho máximo de 56 rem, y deja ver la escena a la derecha. Los certificados se agrupan por año, el más reciente primero; cada año es un `h3` y la fecha va en `<time>`.
+Lista cronológica en filas con separadores, no tarjetas: se lee como un historial y escala bien a muchos certificados. Va dentro de un panel opaco (`surface`, `shadow-raised`) para que se lea sobre Rivendel; el panel se alinea a la izquierda, con un ancho máximo de 42 rem (`max-w-2xl`), y deja ver el puente, la casa de huéspedes y la garganta a la derecha mientras se lee. Con 56 rem tapaba el 74 % del ancho en 1440 px. Van del más reciente al más viejo, sin agrupar por año: la fecha está en cada fila, en un `<time>`.
 
-- **Fila** (M4-03): a la izquierda, la miniatura del certificado en 4:3 con `object-cover` (los WebP miden entre 1,29 y 1,41 de proporción, así que se recorta como mucho un 6 %), con un borde apenas marcado para que las imágenes casi blancas de Udemy no parezcan hojas en blanco. A su derecha, el título, el emisor (texto, sin logo; con más peso que la fecha) y la fecha con `Intl.DateTimeFormat` ("noviembre de 2026" / "November 2026"), sin puntos medios entre los datos. Debajo, las skills como `Badge` chico. A la derecha, "Ver credencial" (botón con borde y el ícono `ExternalLink` de lucide, `aria-hidden`, sin flecha en el texto), que se abre en otra pestaña. Un certificado sin `credentialUrl` o sin skills se dibuja igual de completo, solo sin esas partes. Hasta M4-04 la miniatura es una imagen sin botón. En celular la miniatura queda chica a la izquierda (88 px) y el botón pasa debajo de las skills.
+- **Fila** (M4-03): compacta, de unos 72 px, para que la lista entre en una pantalla. A la izquierda, la miniatura en 4:3 (72 px de ancho; 60 en celular) con `object-cover` y un borde apenas marcado, para que las imágenes casi blancas de Udemy no parezcan hojas en blanco. En el medio, el título (`h3`) y, debajo, en una sola línea, el emisor (texto, sin logo; con más peso que la fecha), la fecha con `Intl.DateTimeFormat` ("noviembre de 2026" / "November 2026") y las skills como `Badge` chico. A la derecha, el enlace a la credencial: solo el ícono `ExternalLink`, de 44 px, con `aria-label` y `title`, que se abre en otra pestaña. Sin `credentialUrl` o sin skills, la fila se dibuja sin esas partes. Los títulos no se cortan: si no entran, pasan a otra línea. En celular las skills no se muestran. Hasta M4-04 la miniatura es una imagen sin botón.
 - **Miniatura** (M4-04): pasa a ser el botón que abre el visor, con un `aria-label` de acción. Con mouse, el ícono de ampliar aparece en hover y foco; en táctil queda siempre visible, porque ahí no hay hover. Reutiliza el WebP completo con `loading="lazy"`; si los certificados pasan de 10, conviene generar miniaturas aparte.
-- **Filtro** (M4-03): chips por emisor, `aria-pressed` y `min-h-10`, como las pestañas de `ProjectFilters`. Son "Todos" y un chip por cada emisor de los datos, así que sumar un certificado no obliga a tocar el componente. En celular los chips pasan a una segunda línea (sin scroll horizontal, que escondería el último). Las skills no filtran. Un texto oculto con `aria-live` anuncia cuántos certificados quedan.
+- **Filtro** (M4-03): chips por emisor, `aria-pressed` y `min-h-10`, como las pestañas de `ProjectFilters`. Son "Todos" y un chip por cada emisor de los datos, así que sumar un certificado no obliga a tocar el componente. En celular los chips pasan a una segunda línea (sin scroll horizontal, que escondería el último). Las skills no filtran. Un texto oculto con `aria-live` anuncia cuántos certificados quedan y de qué emisor.
 - **Movimiento:** sin entrada escalonada ni animación de las filas al filtrar; los chips cambian de color en 150 ms y se hunden con `active:scale-[0.97]`.
-- **Ver más** (M4-03): aparece a partir de 6 certificados. La vista ampliada abre en un modal (M4-04).
+- Al filtrar, la sección conserva su alto (`useHeldHeight`): el panel se achica, los chips no se mueven y se ve más Rivendel.
+- La miniatura usa una versión de 480 px (`file.thumb`, en `public/certs/thumbs/`); el archivo grande queda para el visor. Si no carga, se ve un ícono con el mismo texto alternativo.
+- **Ver más** (M4-03): aparece cuando hay más de 6 certificados, suma de a 6 y lleva el foco a la primera fila nueva. La vista ampliada abre en un modal (M4-04).
+
+- **Fondo** (`sections/certificates/scene/Vale*`, con los tonos en `valeTones.ts`; la geometría en `lib/scene/rivendel/`): Rivendel, inspirada en una ilustración que mandó Facundo. La casa élfica y sus agujas sobre la ladera de otoño, el puente de arcos calados sobre las cascadas, la garganta con el puente chico a la derecha y dos acantilados con pinos que enmarcan. Sin personajes.
+  - La arquitectura sale de piezas que se combinan en `houses.ts`: faldones curvos con tejas en rombo, crestería y remates en espiral (`roofs.ts`), arquerías con vidrieras, faroles y balcones (`stonework.ts`), frontones calados o con galería (`halls.ts`), torres octogonales por pisos y la torre lirio (`turrets.ts`, `towers.ts`) y las bóvedas de encaje del puente y del pabellón (`lace.ts`). Una casa nueva es otra combinación, sin tocar los componentes.
+  - Cada edificio es una lista de trazos con tono (`marks.ts`), dibujados en orden de atrás hacia adelante; los colores están en `valeTones.ts`.
+  - De día, una mañana de otoño: piedra crema, techos de madera, follaje ocre y naranja y agua clara. De noche, el anochecer de la referencia, con las ventanas encendidas en ocre y un halo suave (`Hearths`).
+  - Los tonos que la paleta no tiene (naranja de otoño, verde azulado de los pinos, piedra al anochecer) salen de mezclar dos tokens con `color-mix`; no hay colores nuevos.
+  - Se mueven la bruma, las nubes, las cascadas (`Falls`) y nueve hojas que caen (`ValeLeaves`, solo desde `lg`). El agua y las hojas son capas HTML que solo animan `transform` y `opacity`, así no obligan a repintar los `svg` de la escena. Con movimiento reducido el agua queda quieta y las hojas no se dibujan.
+  - Es el lugar `rivendel`, con marco `stage`. Desde `lg`, antes del título hay un tramo de `60svh` (`VALE_VISTA`) en el que se ve entera, como en Proyectos; por debajo de `lg`, una franja arriba (`--vale-h`).
+  - El papel (`ValeVeil`): un claro suave detrás del título. Contraste del título: 5,0:1 o más en el peor píxel, en 1024, 1440 y 1920 px y los dos temas, a lo largo del scroll.
+
+  | Capa (Certificados)              | `z`    |
+  | -------------------------------- | ------ |
+  | Cielo                            | fondo  |
+  | Nubes                            | 3      |
+  | Paredes de roca y sus cascadas   | 2,1    |
+  | Bruma de la pared y la garganta  | 1,5    |
+  | Ladera, casas, puente y cascadas | 1      |
+  | Bruma del pie                    | 0,8    |
+  | Pinos de adelante y acantilados  | 0,55   |
+  | Hojas                            | quieta |
+  - Cada capa que cubre toda la pantalla cuesta memoria de video: con demasiadas, Chrome deja huecos en monitores 5K. Por eso los planos a distancias parecidas comparten capa, los pinos usan `fill-opacity` (con `opacity` Chrome crea una capa más) y el grano (`StageGrain`) no se dibuja desde 1536 px de ancho con densidad doble.
 
 ### Descargar CV
 

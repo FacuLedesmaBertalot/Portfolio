@@ -4,6 +4,7 @@ import type { SkillId } from '@/data/stack/skills';
 export interface CertificateImage {
   kind: 'image';
   src: string;
+  thumb: string;
   alt: Localized<string>;
 }
 

@@ -195,15 +195,15 @@ portfolio/
 
 #### M4-03 · Listado
 
-- [ ] Fila de cada certificado: miniatura (4:3), título, emisor en texto (sin logo) y fecha formateada con `Intl.DateTimeFormat`; hasta M4-04 la miniatura es solo una imagen
-- [ ] Tags de skills relacionadas
-- [ ] Botón "Ver credencial", que no se dibuja si el certificado no tiene `credentialUrl`
-- [ ] Ordenar por fecha (más reciente primero) y agrupar por año
-- [ ] Filtro por emisor con chips (Todos más un chip por emisor, tomados de los datos); las skills se muestran como tags pero no filtran
-- [ ] "Ver más" si hay muchos certificados (a partir de 6)
-- [ ] Escena de Rivendel como lugar del relevo (`ScenePlace`), sin mover la lista
+- [x] Fila de cada certificado: miniatura (4:3), título, emisor en texto (sin logo) y fecha formateada con `Intl.DateTimeFormat`; hasta M4-04 la miniatura es solo una imagen
+- [x] Tags de skills relacionadas (en celular no se muestran en la fila)
+- [x] Enlace "Ver credencial" (un ícono a la derecha de la fila), que no se dibuja si el certificado no tiene `credentialUrl`
+- [x] Ordenar por fecha (más reciente primero); sin agrupar por año, porque la fecha ya está en cada fila
+- [x] Filtro por emisor con chips (Todos más un chip por emisor, tomados de los datos); las skills se muestran como tags pero no filtran
+- [x] "Ver más" si hay muchos certificados (a partir de 6)
+- [x] Escena de Rivendel como lugar del relevo (`ScenePlace`), sin mover la lista
 
-> La fila de certificado (antes M4-02) pasó a M4-03: sola no se podía ver, porque la sección todavía no está montada, y su forma depende del panel, los años y los chips. Los códigos M4-01, M4-03 y M4-04 no cambian.
+> La fila de certificado (antes M4-02) pasó a M4-03: sola no se podía ver, porque la sección todavía no está montada, y su forma depende del panel y los chips. Los códigos M4-01, M4-03 y M4-04 no cambian.
 
 #### M4-04 · Visor
 
