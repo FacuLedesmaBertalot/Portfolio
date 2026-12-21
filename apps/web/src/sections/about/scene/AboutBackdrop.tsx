@@ -1,5 +1,5 @@
+import { StageGrain } from '@/components/scene/relay/StageGrain';
 import { Container } from '@/components/ui/Container';
-import { relayStill } from '@/lib/scene/relay/relayAttrs';
 import { cx } from '@/lib/ui/cx';
 import { TowerDefs } from '@/sections/about/scene/TowerDefs';
 import { TowerStage } from '@/sections/about/scene/TowerStage';
@@ -10,9 +10,7 @@ export function AboutBackdrop() {
     <div className={cx('absolute inset-0', TOWER_STRIP)}>
       <TowerDefs />
       <TowerStage />
-      <div {...relayStill} className="absolute inset-0">
-        <div className="absolute inset-0 bg-grain opacity-[0.07] dark:opacity-[0.09] dark:invert" />
-      </div>
+      <StageGrain />
     </div>
   );
 }

@@ -1,33 +1,12 @@
-import type { ReactNode } from 'react';
+import { StageLayer } from '@/components/scene/relay/StageLayer';
 import { Clouds } from '@/components/scene/SceneAtmosphere';
 import { Container } from '@/components/ui/Container';
 import { TOWER_LAYERS, TOWER_VIEW, towerWisps } from '@/lib/scene/gorgoroth';
-import {
-  relayAnchor,
-  relayFocus,
-  relayGroup,
-  relayHorizon,
-  relayProps,
-  type RelayKind,
-} from '@/lib/scene/relay/relayAttrs';
+import { relayAnchor, relayFocus, relayGroup, relayHorizon } from '@/lib/scene/relay/relayAttrs';
 import { EyeOfFire } from '@/sections/about/scene/EyeOfFire';
 import { TowerBase } from '@/sections/about/scene/TowerBase';
 import { TowerBody } from '@/sections/about/scene/TowerBody';
 import { FarRange, NearGround, Plateau, TowerSky } from '@/sections/about/scene/TowerLand';
-
-function TowerLayer({ relay, children }: Readonly<{ relay: RelayKind; children: ReactNode }>) {
-  return (
-    <svg
-      aria-hidden="true"
-      {...relayProps(relay)}
-      viewBox={`0 0 ${String(TOWER_VIEW.width)} ${String(TOWER_VIEW.height)}`}
-      preserveAspectRatio="xMidYMid meet"
-      className="absolute inset-0 size-full overflow-visible"
-    >
-      {children}
-    </svg>
-  );
-}
 
 const FRAME = 'relative h-(--tower-h) lg:h-full';
 const STAGE =
@@ -45,29 +24,29 @@ export function TowerStage() {
             <div {...relayAnchor} className={ANCHOR} />
             <div {...relayHorizon} className={HORIZON} />
             <div {...relayFocus} className={FOCUS} />
-            <TowerLayer relay={TOWER_LAYERS.sky}>
+            <StageLayer view={TOWER_VIEW} relay={TOWER_LAYERS.sky}>
               <TowerSky />
-            </TowerLayer>
+            </StageLayer>
             <div {...relayGroup} className="absolute inset-0">
-              <TowerLayer relay={TOWER_LAYERS.far}>
+              <StageLayer view={TOWER_VIEW} relay={TOWER_LAYERS.far}>
                 <FarRange />
-              </TowerLayer>
-              <TowerLayer relay={TOWER_LAYERS.tower}>
+              </StageLayer>
+              <StageLayer view={TOWER_VIEW} relay={TOWER_LAYERS.tower}>
                 <TowerBody />
-              </TowerLayer>
-              <TowerLayer relay={TOWER_LAYERS.base}>
+              </StageLayer>
+              <StageLayer view={TOWER_VIEW} relay={TOWER_LAYERS.base}>
                 <Plateau />
                 <TowerBase />
-              </TowerLayer>
-              <TowerLayer relay={TOWER_LAYERS.tower}>
+              </StageLayer>
+              <StageLayer view={TOWER_VIEW} relay={TOWER_LAYERS.tower}>
                 <EyeOfFire />
                 <g className="opacity-75 dark:opacity-100">
                   <Clouds banks={towerWisps} defs="about" />
                 </g>
-              </TowerLayer>
-              <TowerLayer relay={TOWER_LAYERS.near}>
+              </StageLayer>
+              <StageLayer view={TOWER_VIEW} relay={TOWER_LAYERS.near}>
                 <NearGround />
-              </TowerLayer>
+              </StageLayer>
             </div>
           </div>
         </div>
