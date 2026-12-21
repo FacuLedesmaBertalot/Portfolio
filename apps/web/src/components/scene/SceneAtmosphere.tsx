@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { MistBank } from '@/lib/scene/mistBanks';
 import { animated } from '@/lib/scene/sceneClasses';
 import {
   cloudPuffs,
@@ -14,7 +15,7 @@ import { cx } from '@/lib/ui/cx';
 const DRIFT = animated('animate-drift');
 const REVERSE = '[--drift-direction:alternate-reverse]';
 
-type Defs = 'hero' | 'about' | 'stack';
+type Defs = 'hero' | 'about' | 'stack' | 'projects';
 
 function Drift({ duration, reverse, children }: Readonly<Drifting & { children: ReactNode }>) {
   return (
@@ -67,6 +68,25 @@ export function Mist({ bands, defs = 'hero' }: Readonly<MistProps>) {
         <Drift key={band.y} duration={band.duration} reverse={band.reverse}>
           {mistBlobs(band).map(({ cx: x, cy, rx, ry }) => (
             <ellipse key={x} cx={x} cy={cy} rx={rx} ry={ry} fill={`url(#${defs}-mist)`} />
+          ))}
+        </Drift>
+      ))}
+    </g>
+  );
+}
+
+interface MistBanksProps {
+  banks: readonly MistBank[];
+  defs: Defs;
+}
+
+export function MistBanks({ banks, defs }: Readonly<MistBanksProps>) {
+  return (
+    <g>
+      {banks.map(({ x, puffs, duration, reverse }) => (
+        <Drift key={x} duration={duration} reverse={reverse}>
+          {puffs.map(({ cx: along, cy, rx, ry }) => (
+            <ellipse key={along} cx={along} cy={cy} rx={rx} ry={ry} fill={`url(#${defs}-mist)`} />
           ))}
         </Drift>
       ))}

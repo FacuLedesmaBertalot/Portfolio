@@ -10,17 +10,15 @@ export function DeckEmpty({ empty, onClear }: Readonly<DeckEmptyProps>) {
   const { t } = useTranslation('projects');
 
   return (
-    <>
-      <p aria-live="polite" className="text-center text-ink-muted empty:hidden">
+    <div className="mx-auto w-fit space-y-4 rounded-lg border border-line bg-surface p-6 text-center has-[p:empty]:hidden">
+      <p aria-live="polite" className="text-ink-muted">
         {empty ? t('empty') : ''}
       </p>
       {empty && (
-        <div className="text-center">
-          <Button variant="secondary" size="sm" onClick={onClear}>
-            {t('filters.clear')}
-          </Button>
-        </div>
+        <Button variant="secondary" size="sm" onClick={onClear}>
+          {t('filters.clear')}
+        </Button>
       )}
-    </>
+    </div>
   );
 }

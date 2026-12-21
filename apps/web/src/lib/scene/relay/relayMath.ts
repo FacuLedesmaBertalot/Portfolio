@@ -17,6 +17,7 @@ export interface Lens {
   near: number;
   enter: readonly [number, number];
   arrive: readonly [number, number];
+  cover: readonly [number, number];
   fog: readonly [number, number];
   clearing: number;
 }
@@ -27,6 +28,7 @@ const LENS = {
   near: 0.05,
   enter: [1.9, 1.3],
   arrive: [1.8, 1.55],
+  cover: [0.12, 0.62],
   fog: [3.5, 7],
   clearing: 1.3,
 } as const;
@@ -41,7 +43,7 @@ export function lensFor(move: CameraMove): Lens {
 }
 
 export const RESTING: Pose = { scale: 1, x: 0, y: 0, opacity: 1 };
-const HIDDEN: Pose = { scale: 1, x: 0, y: 0, opacity: 0 };
+export const HIDDEN: Pose = { scale: 1, x: 0, y: 0, opacity: 0 };
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -70,11 +72,18 @@ export interface DepthLayer {
 export interface PresenceLayer {
   place: number;
   base: boolean;
+  covers?: boolean;
 }
 
-export function presencePose({ place, base }: PresenceLayer, camera: Camera, lens: Lens): Pose {
+export function coveredBefore(at: number, covers: readonly boolean[], lens: Lens): number {
+  return covers.findLastIndex((covering, place) => covering && at >= place - 1 + lens.cover[1]);
+}
+
+export function presencePose(layer: PresenceLayer, camera: Camera, lens: Lens): Pose {
+  const { place, base, covers = false } = layer;
   const offset = camera.at - place;
   if (Math.abs(offset) >= 1) return HIDDEN;
+  if (covers && offset < 0) return { ...RESTING, opacity: ramp(lens.cover, 1 + offset) };
   const below = base && offset * lens.direction > 0;
   return below ? RESTING : { ...RESTING, opacity: 1 - Math.abs(offset) };
 }
