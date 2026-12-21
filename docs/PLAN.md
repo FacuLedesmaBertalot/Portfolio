@@ -189,9 +189,9 @@ portfolio/
 
 #### M4-01 · Modelo de datos
 
-- [ ] Reunir y digitalizar los certificados (imagen o PDF)
-- [ ] Tipo `Certificate` (id, title, issuer, date, credentialUrl, file, skills)
-- [ ] Archivo `data/certificates.ts`
+- [x] Reunir y digitalizar los certificados (imagen o PDF): cuatro imágenes WebP de 45 a 115 KB en `apps/web/public/certs/`; el de TodoCode es una captura de la página del certificado, porque la plataforma solo lo ofrece en HTML
+- [x] Tipo `Certificate` (id, title, issuer, date, credentialUrl, file, skills): `skills` usa `SkillId`, derivado de `data/stack/skills.ts`, así TypeScript marca una skill inexistente (reemplaza al test de la issue); `file` es imagen o PDF
+- [x] Archivo `data/certificates.ts`: queda en `data/certificates/certificates.ts`, por la regla de subcarpetas por tema
 
 #### M4-02 · Tarjeta de certificado
 

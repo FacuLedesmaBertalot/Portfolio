@@ -1,6 +1,6 @@
 import type { Skill } from '@/types/skills';
 
-export const skills: readonly Skill[] = [
+export const skills = [
   { id: 'javascript', name: 'JavaScript', group: 'languages', icon: 'javascript' },
   { id: 'typescript', name: 'TypeScript', group: 'languages', icon: 'typescript' },
   { id: 'php', name: 'PHP', group: 'languages', icon: 'php' },
@@ -40,4 +40,6 @@ export const skills: readonly Skill[] = [
   { id: 'aws', name: 'AWS', group: 'tools', icon: 'amazonwebservices', learning: true },
   { id: 'claude-code', name: 'Claude Code', group: 'tools', icon: 'claude', learning: true },
   { id: 'vitest', name: 'Vitest', group: 'tools', icon: 'vitest', learning: true },
-];
+] as const satisfies readonly Skill[];
+
+export type SkillId = (typeof skills)[number]['id'];
