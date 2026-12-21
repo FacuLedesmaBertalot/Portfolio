@@ -23,6 +23,26 @@ export const certificates: readonly Certificate[] = [
     skills: [],
   },
   {
+    id: 'nest-desarrollo-backend',
+    title: {
+      es: 'Nest: Desarrollo backend escalable con Node',
+      en: 'Nest: Scalable Backend Development with Node',
+    },
+    issuer: UDEMY,
+    date: '2026-09',
+    credentialUrl: 'https://ude.my/UC-62829cf8-52a8-4ded-89b7-45605a8fb02e',
+    file: {
+      kind: 'image',
+      src: '/certs/nest-desarrollo-backend-udemy.webp',
+      thumb: '/certs/thumbs/nest-desarrollo-backend-udemy.webp',
+      alt: {
+        es: 'Certificado de Udemy por completar Nest: Desarrollo backend escalable con Node, de 24 horas, emitido el 21 de septiembre de 2026',
+        en: 'Udemy certificate of completion for Nest: Scalable Backend Development with Node, 24 hours, issued on September 21, 2026',
+      },
+    },
+    skills: ['nestjs', 'nodejs'],
+  },
+  {
     id: 'javascript-moderno',
     title: {
       es: 'JavaScript Moderno Guía Definitiva Construye +20 Proyectos',
