@@ -395,18 +395,30 @@ Página propia por proyecto, en `/projects/:slug` (M11). La tarjeta abierta enla
 ```
 Desktop                                           Mobile
 ┌────────────────────────────────────────────┐    ┌──────────────────────┐
-│  Certificados              [Emisor ▾]      │    │  Certificados        │
-│                                            │    │                      │
-│  2026  Título del certificado     Emisor   │    │  2026                │
-│        skill · skill        [Ver credencial]│   │  Título              │
-│  ────────────────────────────────────────  │    │  Emisor · skills     │
-│  2025  Título del certificado     Emisor   │    │  [Ver credencial]    │
-│        skill · skill        [Ver credencial]│   │  ──────────────────  │
-│  [Ver más]                                 │    │  [Ver más]           │
+│  Certificados                              │    │  Certificados        │
+│ ┌────────────────────────────────────────┐ │    │ ┌──────────────────┐ │
+│ │ (Todos) (Udemy) (YPF) (TodoCode)       │ │    │ │ (Todos) (Udemy)  │ │
+│ │ ────────────────────────────────────── │ │    │ │ (YPF) (TodoCode) │ │
+│ │ 2026                                   │ │    │ │ ──────────────── │ │
+│ │ ┌─────┐ Título del certificado         │ │    │ │ 2026             │ │
+│ │ │ min.│ Emisor  fecha [Ver credencial] │ │    │ │ ┌───┐ Título     │ │
+│ │ └─────┘ skill  skill                   │ │    │ │ │min│ Emisor     │ │
+│ │ ────────────────────────────────────── │ │    │ │ └───┘ fecha      │ │
+│ │ ┌─────┐ Título del certificado         │ │    │ │ skill  skill     │ │
+│ │ │ min.│ Emisor  fecha [Ver credencial] │ │    │ │ [Ver credencial] │ │
+│ │ └─────┘                                │ │    │ │ ──────────────── │ │
+│ │ [Ver más]                              │ │    │ │ [Ver más]        │ │
+│ └────────────────────────────────────────┘ │    │ └──────────────────┘ │
 └────────────────────────────────────────────┘    └──────────────────────┘
 ```
 
-Lista cronológica en filas con separadores, no tarjetas: se lee como un historial y escala bien a muchos certificados. La vista ampliada del certificado abre en un modal (M4-04).
+Lista cronológica en filas con separadores, no tarjetas: se lee como un historial y escala bien a muchos certificados. Va dentro de un panel opaco (`surface`, `shadow-raised`), como la terminal de Proyectos, para que se lea sobre Rivendel; el panel se alinea a la izquierda, con un ancho máximo de 56 rem, y deja ver la escena a la derecha. Los certificados se agrupan por año, el más reciente primero; cada año es un `h3` y la fecha va en `<time>`.
+
+- **Fila** (M4-02): a la izquierda, la miniatura del certificado en 4:3 con `object-cover` (los WebP miden entre 1,29 y 1,41 de proporción, así que se recorta como mucho un 6 %), con un borde apenas marcado para que las imágenes casi blancas de Udemy no parezcan hojas en blanco. A su derecha, el título, el emisor (texto, sin logo; con más peso que la fecha) y la fecha con `Intl.DateTimeFormat` ("noviembre de 2026" / "November 2026"), sin puntos medios entre los datos. Debajo, las skills como `Badge` chico. A la derecha, "Ver credencial" (botón con borde y el ícono `ExternalLink` de lucide, `aria-hidden`, sin flecha en el texto), que se abre en otra pestaña. Un certificado sin `credentialUrl` o sin skills se dibuja igual de completo, solo sin esas partes. Hasta M4-04 la miniatura es una imagen sin botón. En celular la miniatura queda chica a la izquierda (88 px) y el botón pasa debajo de las skills.
+- **Miniatura** (M4-04): pasa a ser el botón que abre el visor, con un `aria-label` de acción. Con mouse, el ícono de ampliar aparece en hover y foco; en táctil queda siempre visible, porque ahí no hay hover. Reutiliza el WebP completo con `loading="lazy"`; si los certificados pasan de 10, conviene generar miniaturas aparte.
+- **Filtro** (M4-03): chips por emisor, `aria-pressed` y `min-h-10`, como las pestañas de `ProjectFilters`. Son "Todos" y un chip por cada emisor de los datos, así que sumar un certificado no obliga a tocar el componente. En celular los chips pasan a una segunda línea (sin scroll horizontal, que escondería el último). Las skills no filtran. Un texto oculto con `aria-live` anuncia cuántos certificados quedan.
+- **Movimiento:** sin entrada escalonada ni animación de las filas al filtrar; los chips cambian de color en 150 ms y se hunden con `active:scale-[0.97]`.
+- **Ver más** (M4-03): aparece a partir de 6 certificados. La vista ampliada abre en un modal (M4-04).
 
 ### Descargar CV
 
