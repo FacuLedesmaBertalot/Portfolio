@@ -176,7 +176,7 @@ portfolio/
 - [x] Filtro por tecnología o categoría
 - [x] Destacados en el medio del mazo
 - [x] Mensaje cuando un filtro no devuelve resultados
-- [ ] Escena de Minas Tirith, muy alejada, como lugar del relevo (`ScenePlace`), sin mover las tarjetas
+- [x] Escena de Minas Tirith como lugar del relevo (`ScenePlace`), sin mover las tarjetas
 
 > El detalle de proyecto (antes M3-04) pasó a ser el Módulo 11, con una página por proyecto. Los códigos M3-01 a M3-03 y M3-05 no cambian.
 
