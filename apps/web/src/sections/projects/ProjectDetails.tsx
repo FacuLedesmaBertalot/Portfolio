@@ -1,7 +1,17 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { Badge } from '@/components/ui/Badge';
+import { homeMemory } from '@/lib/projects/homeMemory';
+import { cx } from '@/lib/ui/cx';
+import { focusRing } from '@/lib/ui/focusRing';
 
-export function ProjectDetails({ stack }: Readonly<{ stack: readonly string[] }>) {
+interface ProjectDetailsProps {
+  slug: string;
+  title: string;
+  stack: readonly string[];
+}
+
+export function ProjectDetails({ slug, title, stack }: Readonly<ProjectDetailsProps>) {
   const { t } = useTranslation('projects');
 
   return (
@@ -14,6 +24,20 @@ export function ProjectDetails({ stack }: Readonly<{ stack: readonly string[] }>
             </li>
           ))}
         </ul>
+        <Link
+          to={`/projects/${slug}`}
+          state={{ fromHome: true }}
+          aria-label={t('detail.viewLabel', { title })}
+          onClick={() => {
+            homeMemory.scrollY = window.scrollY;
+          }}
+          className={cx(
+            'mt-2 inline-flex min-h-9 items-center rounded-md text-sm font-medium text-flame-500 underline underline-offset-4',
+            focusRing,
+          )}
+        >
+          {t('detail.view')}
+        </Link>
       </div>
     </div>
   );

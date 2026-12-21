@@ -434,11 +434,11 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M11-01 · Ruta y navegación
 
-- [ ] Instalar `react-router` y la ruta `/projects/:slug`, con el home en `/`
-- [ ] Las tarjetas de M3-02 enlazan al detalle; "Código" y "Demo" siguen yendo directo
-- [ ] Un slug inexistente muestra un aviso con el link para volver a Proyectos
-- [ ] "Volver a proyectos" regresa al home en `#projects`, con el scroll en su lugar
-- [ ] La navbar y el footer funcionan en el detalle: los links de sección llevan al home
+- [x] Instalar `react-router` y la ruta `/projects/:slug`, con el home en `/`
+- [x] Las tarjetas de M3-02 enlazan al detalle; "Código" y "Demo" siguen yendo directo
+- [x] Un slug inexistente muestra un aviso con el link para volver a Proyectos
+- [x] "Volver a proyectos" regresa al home en `#projects`, con el scroll en su lugar
+- [x] La navbar y el footer funcionan en el detalle: los links de sección llevan al home
 
 #### M11-02 · Contenido del detalle
 
