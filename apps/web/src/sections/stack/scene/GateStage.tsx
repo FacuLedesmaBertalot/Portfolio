@@ -1,37 +1,16 @@
-import type { ReactNode } from 'react';
-import { Clouds, Mist, Murk } from '@/components/scene/SceneAtmosphere';
+import { StageLayer } from '@/components/scene/relay/StageLayer';
+import { Clouds, MistBanks, Murk } from '@/components/scene/SceneAtmosphere';
 import { RockHeap } from '@/components/scene/stone/RockHeap';
 import { Container } from '@/components/ui/Container';
-import { cliff, scree } from '@/lib/scene/blackGate/crags';
+import { cliff, cliffRun, scree } from '@/lib/scene/blackGate/crags';
 import { hillHaze, passMurk, valleyMist, valleyWisps } from '@/lib/scene/blackGate/pass';
 import { farTooth, greatTooth } from '@/lib/scene/blackGate/tooth';
 import { GATE_LAYERS, GATE_VIEW } from '@/lib/scene/blackGate/view';
-import {
-  relayAnchor,
-  relayFocus,
-  relayGroup,
-  relayHorizon,
-  relayProps,
-  type RelayKind,
-} from '@/lib/scene/relay/relayAttrs';
+import { relayAnchor, relayFocus, relayGroup, relayHorizon } from '@/lib/scene/relay/relayAttrs';
 import { Hills, NearRocks, Plain } from '@/sections/stack/scene/GateLand';
 import { GateTower } from '@/sections/stack/scene/GateTower';
 import { GateWall } from '@/sections/stack/scene/GateWall';
 import { CLIFF_ROCK } from '@/sections/stack/scene/gateTones';
-
-function GateLayer({ relay, children }: Readonly<{ relay: RelayKind; children: ReactNode }>) {
-  return (
-    <svg
-      aria-hidden="true"
-      {...relayProps(relay)}
-      viewBox={`0 0 ${String(GATE_VIEW.width)} ${String(GATE_VIEW.height)}`}
-      preserveAspectRatio="xMidYMid meet"
-      className="absolute inset-0 size-full overflow-visible"
-    >
-      {children}
-    </svg>
-  );
-}
 
 const STAGE =
   'absolute bottom-0 left-1/2 aspect-square h-full -translate-x-1/2 lg:h-[min(100%,60rem)]';
@@ -42,29 +21,30 @@ const FOCUS = 'absolute top-[40%] left-1/2 size-0';
 function GateScenery() {
   return (
     <div {...relayGroup} className="absolute inset-0">
-      <GateLayer relay={GATE_LAYERS.hills}>
+      <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.hills}>
         <Hills />
-      </GateLayer>
-      <GateLayer relay={GATE_LAYERS.haze}>
-        <Mist bands={hillHaze} defs="stack" />
-      </GateLayer>
-      <GateLayer relay={GATE_LAYERS.wall}>
+      </StageLayer>
+      <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.haze}>
+        <MistBanks banks={hillHaze} defs="stack" />
+      </StageLayer>
+      <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.wall}>
         <Plain />
         <GateWall />
         <GateTower tower={farTooth} pen={0.5} />
         <GateTower tower={greatTooth} />
-      </GateLayer>
-      <GateLayer relay={GATE_LAYERS.cliff}>
+      </StageLayer>
+      <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.cliff}>
+        <RockHeap blocks={cliffRun} tones={CLIFF_ROCK} />
         <RockHeap blocks={cliff} tones={CLIFF_ROCK} />
         <RockHeap blocks={scree} tones={CLIFF_ROCK} pen={0.8} />
-      </GateLayer>
-      <GateLayer relay={GATE_LAYERS.mist}>
-        <Mist bands={valleyMist} defs="stack" />
+      </StageLayer>
+      <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.mist}>
+        <MistBanks banks={valleyMist} defs="stack" />
         <Clouds banks={valleyWisps} defs="stack" />
-      </GateLayer>
-      <GateLayer relay={GATE_LAYERS.near}>
+      </StageLayer>
+      <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.near}>
         <NearRocks />
-      </GateLayer>
+      </StageLayer>
     </div>
   );
 }
@@ -78,9 +58,9 @@ export function GateStage() {
             <div {...relayAnchor} className={ANCHOR} />
             <div {...relayHorizon} className={HORIZON} />
             <div {...relayFocus} className={FOCUS} />
-            <GateLayer relay={GATE_LAYERS.sky}>
+            <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.sky}>
               <Murk banks={passMurk} defs="stack" />
-            </GateLayer>
+            </StageLayer>
             <GateScenery />
           </div>
         </div>

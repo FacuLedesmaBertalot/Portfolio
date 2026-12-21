@@ -1,9 +1,11 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { scenePlaces, type PlaceFrame } from '@/data/scene/places';
+import { scenePlaces, type PlaceFrame, type ScenePlaceEntry } from '@/data/scene/places';
 import { usePageVisible } from '@/hooks/motion/usePageVisible';
 import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
 import { useSceneRelay } from '@/hooks/motion/useSceneRelay';
 import { SceneStageContext, type SceneStageValue } from '@/hooks/scene/sceneStageContext';
+
+const places: readonly ScenePlaceEntry[] = scenePlaces;
 
 function frameClass(frame: PlaceFrame): string {
   switch (frame) {
@@ -30,12 +32,13 @@ export function SceneStage({ children }: Readonly<{ children: ReactNode }>) {
         data-running={pageVisible}
         className="group pointer-events-none fixed inset-x-0 top-16 bottom-0 -z-10 overflow-hidden"
       >
-        {scenePlaces.map((place) => (
+        {places.map((place) => (
           <div
             key={place.id}
             data-place={place.id}
             data-section={place.section}
             data-follow={place.frame}
+            data-covers={place.covers}
             className={frameClass(place.frame)}
           />
         ))}

@@ -24,6 +24,7 @@ export default function App() {
           <About />
           <SceneRunway />
           <Stack />
+          <SceneRunway />
           <Projects />
         </main>
       </SceneStage>
