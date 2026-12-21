@@ -1,5 +1,5 @@
 import { RockHeap } from '@/components/scene/stone/RockHeap';
-import { farCrag, nearFloor, nearRocks } from '@/lib/scene/blackGate/crags';
+import { farCrag, nearFloor, nearRocks, nearRun } from '@/lib/scene/blackGate/crags';
 import {
   hillBlooms,
   hillGullies,
@@ -58,7 +58,8 @@ export function Plain() {
 export function NearRocks() {
   return (
     <g>
-      <path d={nearFloor} className="fill-cloud-700 dark:fill-cloud-950" />
+      <path d={nearFloor} fill="url(#stack-near)" />
+      <RockHeap blocks={nearRun} tones={NEAR_ROCK} />
       <RockHeap blocks={nearRocks} tones={NEAR_ROCK} />
     </g>
   );

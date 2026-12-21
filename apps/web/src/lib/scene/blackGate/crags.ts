@@ -16,8 +16,7 @@ export const farCrag = pile({
   seed: 907,
 });
 
-export const cliff = pile({
-  contour: points(`745,560 790,450 850,370 920,310 1000,290 1150,310 1400,280 1700,300 2100,280`),
+const cliffRocks = {
   rows: 4,
   drop: 136,
   step: 104,
@@ -28,6 +27,17 @@ export const cliff = pile({
   tilt: [-0.1, 0.42],
   grow: 0,
   seed: 911,
+} as const;
+
+export const cliff = pile({
+  ...cliffRocks,
+  contour: points(`745,560 790,450 850,370 920,310 1000,290 1150,310 1400,280 1700,300 2100,280`),
+});
+export const cliffRun = pile({
+  ...cliffRocks,
+  contour: points('2060,290 2500,310 2900,276 3400,300 3900,280'),
+  step: 124,
+  seed: 937,
 });
 
 export const scree = pile({
@@ -44,11 +54,7 @@ export const scree = pile({
   seed: 919,
 });
 
-export const nearRocks = pile({
-  contour: points(
-    `-560,850 -380,820 -220,800 -80,760 40,742 110,780 180,850 300,905 420,920 540,900 640,850
-     760,810 900,786 1100,800 1300,780 1600,800 2100,790`,
-  ),
+const frontRocks = {
   rows: 7,
   drop: 78,
   step: 124,
@@ -59,7 +65,31 @@ export const nearRocks = pile({
   tilt: [-0.42, 0.14],
   grow: 0.12,
   seed: 929,
+} as const;
+
+export const nearRocks = pile({
+  ...frontRocks,
+  contour: points(
+    `-560,850 -380,820 -220,800 -80,760 40,742 110,780 180,850 300,905 420,920 540,900 640,850
+     760,810 900,786 1100,800 1300,780 1600,800 2100,790`,
+  ),
 });
+export const nearRun = [
+  ...pile({
+    ...frontRocks,
+    contour: points('-1500,850 -1000,866 -620,846'),
+    step: 150,
+    seed: 967,
+  }),
+  ...pile({
+    ...frontRocks,
+    contour: points('2050,800 2500,780 3000,806 3600,784 5200,800'),
+    step: 150,
+    seed: 941,
+  }),
+];
+
+export const NEAR_WASH = [1300, 2000] as const;
 
 export const nearFloor = ridge(
   roughen(points(`-1900,940 -700,930 0,900 180,950 400,980 640,950 1000,930 2900,920`), {

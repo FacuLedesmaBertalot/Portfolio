@@ -4,7 +4,7 @@ import type { RidgeFrame } from '@/lib/scene/sceneGeometry';
 export const GATE_VIEW = { width: 1000, height: 1000 } as const;
 
 export const WASH_FLOOR = 1100;
-export const LAND_FRAME: RidgeFrame = { floor: 2100, left: -1900, right: 2900 };
+export const LAND_FRAME: RidgeFrame = { floor: 6000, left: -1900, right: 7000 };
 
 export const GATE_LAYERS = {
   sky: 'backdrop',

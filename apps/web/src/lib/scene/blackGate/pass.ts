@@ -1,5 +1,6 @@
 import { LAND_FRAME, WASH_FLOOR } from '@/lib/scene/blackGate/view';
-import type { CloudBank, MistBand } from '@/lib/scene/sceneAtmosphere';
+import { mistBanks } from '@/lib/scene/mistBanks';
+import type { CloudBank } from '@/lib/scene/sceneAtmosphere';
 import { points, ridge, roughen, washSpan } from '@/lib/scene/sceneGeometry';
 import { blooms, gullies, hatch, streaks } from '@/lib/scene/sceneStrokes';
 import type { MurkBank } from '@/lib/scene/skyMurk';
@@ -42,12 +43,24 @@ export const PASS_WASH = {
   plain: washSpan(plainLine, WASH_FLOOR),
 } as const;
 
-export const hillHaze: readonly MistBand[] = [
-  { y: 440, height: 90, duration: '58s', reverse: true, span: [-1800, 2800] },
-];
-export const valleyMist: readonly MistBand[] = [
-  { y: 690, height: 70, duration: '66s', reverse: false, span: [-1800, 2800] },
-];
+export const hillHaze = mistBanks({
+  span: [-1800, 2800],
+  y: [470, 510],
+  width: [300, 560],
+  height: [60, 110],
+  gap: [-40, 180],
+  seconds: [56, 92],
+  seed: 887,
+});
+export const valleyMist = mistBanks({
+  span: [-1800, 2800],
+  y: [690, 760],
+  width: [200, 420],
+  height: [48, 100],
+  gap: [60, 260],
+  seconds: [60, 96],
+  seed: 907,
+});
 export const valleyWisps: readonly CloudBank[] = [
   { x: 60, y: 560, scale: 0.42, duration: '70s', reverse: true },
   { x: 730, y: 350, scale: 0.4, duration: '82s', reverse: false },

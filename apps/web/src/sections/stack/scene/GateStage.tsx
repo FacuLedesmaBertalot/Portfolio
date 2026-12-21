@@ -1,8 +1,8 @@
 import { StageLayer } from '@/components/scene/relay/StageLayer';
-import { Clouds, Mist, Murk } from '@/components/scene/SceneAtmosphere';
+import { Clouds, MistBanks, Murk } from '@/components/scene/SceneAtmosphere';
 import { RockHeap } from '@/components/scene/stone/RockHeap';
 import { Container } from '@/components/ui/Container';
-import { cliff, scree } from '@/lib/scene/blackGate/crags';
+import { cliff, cliffRun, scree } from '@/lib/scene/blackGate/crags';
 import { hillHaze, passMurk, valleyMist, valleyWisps } from '@/lib/scene/blackGate/pass';
 import { farTooth, greatTooth } from '@/lib/scene/blackGate/tooth';
 import { GATE_LAYERS, GATE_VIEW } from '@/lib/scene/blackGate/view';
@@ -25,7 +25,7 @@ function GateScenery() {
         <Hills />
       </StageLayer>
       <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.haze}>
-        <Mist bands={hillHaze} defs="stack" />
+        <MistBanks banks={hillHaze} defs="stack" />
       </StageLayer>
       <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.wall}>
         <Plain />
@@ -34,11 +34,12 @@ function GateScenery() {
         <GateTower tower={greatTooth} />
       </StageLayer>
       <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.cliff}>
+        <RockHeap blocks={cliffRun} tones={CLIFF_ROCK} />
         <RockHeap blocks={cliff} tones={CLIFF_ROCK} />
         <RockHeap blocks={scree} tones={CLIFF_ROCK} pen={0.8} />
       </StageLayer>
       <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.mist}>
-        <Mist bands={valleyMist} defs="stack" />
+        <MistBanks banks={valleyMist} defs="stack" />
         <Clouds banks={valleyWisps} defs="stack" />
       </StageLayer>
       <StageLayer view={GATE_VIEW} relay={GATE_LAYERS.near}>

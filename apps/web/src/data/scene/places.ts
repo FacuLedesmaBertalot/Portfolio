@@ -4,6 +4,7 @@ export interface ScenePlaceEntry {
   id: string;
   section: string;
   frame: PlaceFrame;
+  covers?: boolean;
 }
 
 export const scenePlaces = [
