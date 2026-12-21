@@ -2,6 +2,11 @@ import type { YearMonth } from '@/data/about/background';
 
 const LOCALES = { es: 'es-AR', en: 'en-US' } as const;
 
+export function parseYearMonth(date: `${number}-${number}`): YearMonth {
+  const [year, month] = date.split('-').map(Number);
+  return { year, month };
+}
+
 export function toDateTime({ year, month }: YearMonth): string {
   return month ? `${String(year)}-${String(month).padStart(2, '0')}` : String(year);
 }

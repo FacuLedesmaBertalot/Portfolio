@@ -1,0 +1,18 @@
+{
+  "filters": {
+    "label": "Filter by issuer",
+    "all": "All"
+  },
+  "row": {
+    "skillsLabel": "Skills",
+    "credential": "View credential",
+    "credentialLabel": "View credential for {{title}} (opens in a new tab)"
+  },
+  "status": {
+    "all_one": "Showing {{shown}} of {{count}} certificate",
+    "all_other": "Showing {{shown}} of {{count}} certificates",
+    "issuer_one": "Showing {{shown}} of {{count}} certificate from {{issuer}}",
+    "issuer_other": "Showing {{shown}} of {{count}} certificates from {{issuer}}"
+  },
+  "more": "Show more"
+}

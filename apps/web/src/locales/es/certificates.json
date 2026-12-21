@@ -1,0 +1,18 @@
+{
+  "filters": {
+    "label": "Filtrar por emisor",
+    "all": "Todos"
+  },
+  "row": {
+    "skillsLabel": "Tecnologías",
+    "credential": "Ver credencial",
+    "credentialLabel": "Ver credencial de {{title}} (se abre en otra pestaña)"
+  },
+  "status": {
+    "all_one": "Se muestra {{shown}} de {{count}} certificado",
+    "all_other": "Se muestran {{shown}} de {{count}} certificados",
+    "issuer_one": "Se muestra {{shown}} de {{count}} certificado de {{issuer}}",
+    "issuer_other": "Se muestran {{shown}} de {{count}} certificados de {{issuer}}"
+  },
+  "more": "Ver más"
+}
