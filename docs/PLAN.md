@@ -182,8 +182,8 @@ portfolio/
 
 #### M3-05 · Capturas
 
-- [ ] Screenshots en WebP con tamaño homogéneo
-- [ ] Texto alternativo descriptivo en cada imagen
+- [x] Screenshots en WebP con tamaño homogéneo
+- [x] Texto alternativo descriptivo en cada imagen
 
 ### Módulo 4 — Certificados
 
