@@ -193,18 +193,17 @@ portfolio/
 - [x] Tipo `Certificate` (id, title, issuer, date, credentialUrl, file, skills): `skills` usa `SkillId`, derivado de `data/stack/skills.ts`, así TypeScript marca una skill inexistente (reemplaza al test de la issue); `file` es imagen o PDF
 - [x] Archivo `data/certificates.ts`: queda en `data/certificates/certificates.ts`, por la regla de subcarpetas por tema
 
-#### M4-02 · Fila de certificado
-
-- [ ] Miniatura del certificado (4:3), título, emisor en texto (sin logo) y fecha formateada con `Intl.DateTimeFormat`; hasta M4-04 la miniatura es solo una imagen
-- [ ] Tags de skills relacionadas
-- [ ] Botón "Ver credencial", que no se dibuja si el certificado no tiene `credentialUrl`
-
 #### M4-03 · Listado
 
+- [ ] Fila de cada certificado: miniatura (4:3), título, emisor en texto (sin logo) y fecha formateada con `Intl.DateTimeFormat`; hasta M4-04 la miniatura es solo una imagen
+- [ ] Tags de skills relacionadas
+- [ ] Botón "Ver credencial", que no se dibuja si el certificado no tiene `credentialUrl`
 - [ ] Ordenar por fecha (más reciente primero) y agrupar por año
 - [ ] Filtro por emisor con chips (Todos más un chip por emisor, tomados de los datos); las skills se muestran como tags pero no filtran
 - [ ] "Ver más" si hay muchos certificados (a partir de 6)
 - [ ] Escena de Rivendel como lugar del relevo (`ScenePlace`), sin mover la lista
+
+> La fila de certificado (antes M4-02) pasó a M4-03: sola no se podía ver, porque la sección todavía no está montada, y su forma depende del panel, los años y los chips. Los códigos M4-01, M4-03 y M4-04 no cambian.
 
 #### M4-04 · Visor
 
