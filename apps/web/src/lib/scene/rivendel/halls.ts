@@ -1,4 +1,4 @@
-import { crossX, crossY, pointedArc, ring, sweep } from '@/lib/scene/rivendel/curves';
+import { crossX, crossY, pointedArc, ring, sweep } from '@/lib/scene/shapes/curves';
 import { face, stroke, type Mark } from '@/lib/scene/rivendel/marks';
 import { bargeBoard, finial, roofSlope } from '@/lib/scene/rivendel/roofs';
 import { arcade, balcony } from '@/lib/scene/rivendel/stonework';

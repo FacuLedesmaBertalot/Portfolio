@@ -1,4 +1,4 @@
-import { beads, bezier, rect } from '@/lib/scene/rivendel/curves';
+import { beads, bezier, rect } from '@/lib/scene/shapes/curves';
 import { lacePost, laceVault } from '@/lib/scene/rivendel/lace';
 import { building, face, stroke } from '@/lib/scene/rivendel/marks';
 import { spire } from '@/lib/scene/rivendel/turrets';

@@ -1,4 +1,4 @@
-import { rect } from '@/lib/scene/rivendel/curves';
+import { rect } from '@/lib/scene/shapes/curves';
 import { building, face, stroke } from '@/lib/scene/rivendel/marks';
 import type { Point } from '@/lib/scene/sceneGeometry';
 

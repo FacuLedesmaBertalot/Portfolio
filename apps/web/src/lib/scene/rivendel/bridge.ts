@@ -1,4 +1,4 @@
-import { lancet, mix, rect, type Box } from '@/lib/scene/rivendel/curves';
+import { lancet, mix, rect, type Box } from '@/lib/scene/shapes/curves';
 import { lacePost, laceVault } from '@/lib/scene/rivendel/lace';
 import { building, face, stroke, type Mark } from '@/lib/scene/rivendel/marks';
 import { arcadeWall, balcony, masonry } from '@/lib/scene/rivendel/stonework';

@@ -28,6 +28,8 @@ Escalas en OKLCH pasadas a hex, con la luminosidad pareja entre escalas y menos 
 
 `ochre` es el hermano cálido del ámbar (OKLCH, tono 80, poco croma). Es solo de la ilustración del Hero: nunca un rol ni un color de la UI.
 
+`moss` (`moss-100` `#eaf3d6` a `moss-900` `#1b2411`) es el verde de la Comarca: OKLCH con tono 122 a 128 y la misma luminosidad que `ochre`. Tampoco es un color de la UI.
+
 ### Roles (lo que usan los componentes)
 
 Los componentes usan solo estos nombres (`bg-canvas`, `text-ink`, `bg-primary`...), nunca las escalas directo. El modo oscuro remapea los roles y los componentes no cambian.
@@ -132,15 +134,15 @@ El fondo de la página es un solo viaje por la Tierra Media. Cada sección tiene
 | 2     | Stack técnico | La Puerta Negra (`black-gate`)   | hecho (M10-03) |
 | 3     | Proyectos     | Minas Tirith (`minas-tirith`)    | hecho (M3-03)  |
 | 4     | Certificados  | Rivendel (`rivendel`)            | hecho (M4-03)  |
-| 5     | Contacto      | La Comarca                       | pendiente (M6) |
+| 5     | Contacto      | La Comarca (`shire`)             | hecho (M6-02)  |
 
 - **El detalle de proyecto** (`/projects/:slug`, M11) no es parte del relevo: reutiliza Minas Tirith como fondo fijo, con un `SceneStage` de un solo lugar. La escena se dibuja una sola vez, en M3-03. El CV no tiene escena propia: es un botón, no una sección.
 - **El viaje** (`data/scene/places.ts`): la lista ordenada de lugares, cada uno con la sección que lo trae y su marco. Sumar un lugar es agregarlo ahí, en el orden de su sección, y dibujarlo en la sección dentro de `<ScenePlace id="...">`. Los lugares que ya están no se tocan.
 - **La dirección** (`CAMERA_MOVE`, un solo valor): `pull-back` (la de hoy) hace que al bajar la cámara retroceda: el lugar que se deja se achica hacia el horizonte del que llega, y el que llega entra grande desde el frente y los bordes y se acomoda en su sitio. Al subir, la cámara vuelve a avanzar por el mismo camino. `fly-in` invierte el viaje entero (el que se deja crece y pasa de largo; el que llega crece desde el fondo), sin tocar las escenas.
 - **El escenario** (`SceneStage`, en `App`): una capa fija detrás de toda la página, debajo de la navbar (`fixed top-16`, `aria-hidden`, sin clics), con un marco por lugar. Cada sección monta su escena en su marco con `ScenePlace` (un portal). El marco `section` es la sección misma (el Hero: el paisaje sube con él hasta que su borde de abajo llega al de la pantalla); el marco `stage` es la pantalla (Sobre mí: la torre queda quieta en su sitio mientras se lee).
-- **La pista** (`SceneRunway`, en `App`, antes de Sobre mí, de Stack, de Proyectos y de Certificados): un tramo de scroll vacío (`75svh`) en el que solo se ve el fondo mientras la cámara viaja, así el relevo dura casi dos pantallas de scroll y no una. Los enlaces de la navbar llevan a la sección, después de la pista: ahí la escena ya llegó.
+- **La pista** (`SceneRunway`, en `App`, antes de Sobre mí, de Stack, de Proyectos, de Certificados y de Contacto): un tramo de scroll vacío (`75svh`) en el que solo se ve el fondo mientras la cámara viaja, así el relevo dura casi dos pantallas de scroll y no una. Los enlaces de la navbar llevan a la sección, después de la pista: ahí la escena ya llegó.
 - **El relevo** (`useSceneRelay`, `lib/scene/relay/`): hacia cada sección el relevo va de 0, con el borde de arriba de su pista en el borde de abajo de la pantalla (en el Hero, apenas se empieza a scrollear), a 1, con el borde de arriba de la sección bajo la navbar. La cámara es la suma de esos tramos (`at` = 0 en el Hero, 1 en Sobre mí, 1,5 a mitad de camino a Stack). Cada capa tiene una distancia en reposo `z` (1 es el plano de la escena; menos, más cerca). El lugar que se deja se aleja `gap` 2,2 en todo el tramo; el que llega recorre `approach` 0,9, menos, así entra durante la segunda mitad del tramo y no de golpe al final. Con la cámara corrida, la distancia es `z + gap · (at − lugar)` (o `approach`) y la escala, `z / distancia`: lo cercano cambia mucho y lo lejano poco, que es lo que hace leer la profundidad. Una capa demasiado grande se desvanece (escala de 1,9 a 1,3), una demasiado lejos se pierde en la niebla (distancia de 3,5 a 7, y 1,3 más lejos por cada lugar recorrido después del primero, `clearing`: así el Monte del Destino se sigue viendo detrás de la Puerta Negra) y lo que queda detrás de la cámara se oculta (`visibility: hidden`).
-- **Un lugar que tapa a los anteriores** (`covers: true` en `places.ts`; hoy, Minas Tirith y Rivendel): su cielo es opaco y aparece durante el viaje, no al final (`cover`, del 12 % al 62 % del tramo). Lo que queda atrás se pierde en la bruma y, una vez tapado, deja de pintarse (`coveredBefore`). Sirve para cambiar de tierra: Mordor no se ve desde Gondor. En `places.ts` los demás lugares siguen dejando ver a los anteriores.
+- **Un lugar que tapa a los anteriores** (`covers: true` en `places.ts`; hoy, Minas Tirith, Rivendel y la Comarca): su cielo es opaco y aparece durante el viaje, no al final (`cover`, del 12 % al 62 % del tramo). Lo que queda atrás se pierde en la bruma y, una vez tapado, deja de pintarse (`coveredBefore`). Sirve para cambiar de tierra: Mordor no se ve desde Gondor. En `places.ts` los demás lugares siguen dejando ver a los anteriores.
 - **Anclajes**: cada lugar marca su punto de apoyo con `relayAnchor` (el pie del volcán; el pie de la torre), el punto que la cámara mira mientras llega con `relayFocus` (en Sobre mí, el Ojo: la torre crece alrededor de él y el Ojo se ve desde el principio, en vez de un muro cortado arriba) y dónde se posa el lugar anterior con `relayHorizon` (en Sobre mí, el horizonte a la izquierda de la torre). El lugar que se deja se achica alrededor de su anclaje y ese anclaje viaja hasta el horizonte del que llega: el Monte del Destino termina chico detrás de Barad-dûr. El viaje lateral arranca suave (primero se aleja, después se corre): si se corriera enseguida, el volcán pasaría por detrás de la frase del Hero mientras todavía se lee. Los lugares anteriores siguen al último, así que el viaje se acumula.
 - **Cómo declara sus capas una escena** (`lib/scene/relay/relayAttrs.ts`): cada capa (un `svg` o un `div` que llena a su padre) lleva `relayProps(kind)`. `relayDepth({ z, compact })` la mueve en profundidad (`compact` es la distancia por debajo de `lg`; en mobile las cadenas del Hero se juntan en menos planos). `'still'` es lo que la cámara no aleja (ceniza, suelo, grano, luz ambiente): aparece y se va con un fundido, sin moverse, para que nunca se vea un borde al achicarse. `'backdrop'` es el fondo liso del lugar (el degradé del cielo): como `'still'`, pero mientras su lugar queda debajo del otro (al alejarse, el que se deja; al avanzar, el que llega) se queda entero, así en el fundido nunca se ve el lienzo. Todo lo visible de una escena tiene que ser una de estas capas: algo sin `data-relay` quedaría fijo y, con `fly-in`, taparía al lugar que llega. Las capas con distancia de un lugar pueden ir en un grupo (`relayGroup`, un `div` que llena el escenario): mientras el lugar llega se funde el grupo entero, no cada capa, así ninguna se ve a través de la que tiene delante (antes, la aguja se veía a través de la fortaleza). El grupo se funde en un tramo corto (`arrive`, de escala 1,8 a 1,55, más corto que el `enter` de cada capa), para que el lugar no se vea translúcido mientras crece; cada capa sigue moviéndose según su distancia.
 
@@ -185,7 +187,7 @@ El fondo de la página es un solo viaje por la Tierra Media. Cada sección tiene
   | Pradera del frente     | 0,62  |
   | Rocas del primer plano | 0,5   |
 
-- **Lo que no se ve en reposo:** al alejarse, una capa deja ver lo que en reposo queda fuera de la pantalla. Por eso las cadenas del Hero siguen con su reflejo a los costados y muy por debajo (`mirrored`, `ridge` con `taper`), sus aguadas quedan fijas en el tramo de antes (`Wash` con `span`, así en reposo se ven igual) y la aguada del volcán se desvanece debajo del llano (`hero-foot-mask`). La torre se dibuja entera, hasta su borde de roca, y al llegar no lo necesita; al alejarse hacia la Puerta Negra sí, por eso su cadena, su meseta y sus peñascos siguen mucho más allá de la pantalla, con las aguadas fijas (`TOWER_WASH`) y vetas en el suelo (`wasteStreaks`). Lo mismo la Puerta Negra hacia Minas Tirith: el peñasco y las rocas del frente siguen a los costados (`cliffRun`, `nearRun`), detrás de los que se ven en reposo, y el suelo oscuro del frente se aclara debajo de ellos (`NEAR_WASH`). En mobile la escena es una franja, pero durante el relevo se ve toda la pantalla: el cielo que tapa (`covers`) la llena entera y los suelos llegan hasta abajo. No usar `<use>` para copiarlos: dentro de `<use>` no llega la clase `.dark` y las copias quedan claras de noche.
+- **Lo que no se ve en reposo:** al alejarse, una capa deja ver lo que en reposo queda fuera de la pantalla. Por eso las cadenas del Hero siguen con su reflejo a los costados y muy por debajo (`mirrored`, `ridge` con `taper`), sus aguadas quedan fijas en el tramo de antes (`Wash` con `span`, así en reposo se ven igual) y la aguada del volcán se desvanece debajo del llano (`hero-foot-mask`). La torre se dibuja entera, hasta su borde de roca, y al llegar no lo necesita; al alejarse hacia la Puerta Negra sí, por eso su cadena, su meseta y sus peñascos siguen mucho más allá de la pantalla, con las aguadas fijas (`TOWER_WASH`) y vetas en el suelo (`wasteStreaks`). Lo mismo la Puerta Negra hacia Minas Tirith: el peñasco y las rocas del frente siguen a los costados (`cliffRun`, `nearRun`), detrás de los que se ven en reposo, y el suelo oscuro del frente se aclara debajo de ellos (`NEAR_WASH`). Lo mismo Rivendel hacia la Comarca: la roca de los acantilados sigue a los costados y abajo (`beyond`), y los pilares del puente se pierden en la bruma (`certificates-abyss`). En mobile la escena es una franja, pero durante el relevo se ve toda la pantalla: el cielo que tapa (`covers`) la llena entera y los suelos llegan hasta abajo. No usar `<use>` para copiarlos: dentro de `<use>` no llega la clase `.dark` y las copias quedan claras de noche.
 - **Cómo funciona:** un listener pasivo de `scroll` agenda un `requestAnimationFrame` y, con el scroll suave, la cámara se mueve en el mismo cuadro que la página (`onSmoothScroll`); en cada cuadro se leen las posiciones de las secciones y se escribe por capa `transform` (`translate3d` y `scale`, con origen en la esquina) y `opacity`, solo si cambiaron. Nada de estado de React por cuadro, nada de `top`, `filter` ni `background-position`. Las medidas (tamaños, anclajes) se toman de nuevo cuando cambia el tamaño del escenario o de una sección (`ResizeObserver`) o cuando una sección monta su escena (`MutationObserver`). Las capas llevan `will-change: transform, opacity` mientras están cerca (escala de 0,75 o más); las que ya se alejaron llevan solo `will-change: opacity`. Con la pista de `transform`, el navegador pinta la capa a tamaño nativo aunque se vea al 20 %, y entre tres lugares se agotaba la memoria de la GPU: desaparecían pedazos de la escena y hasta las tarjetas. Por lo mismo, los suelos se prolongan solo hasta donde la cámara los muestra (`FRAME`, `LAND_FRAME`), no más. Esto solo se ve con GPU real: hay que probar cada lugar nuevo scrolleando desde arriba, no en un navegador headless sin GPU. El primer cuadro se escribe antes de pintar (`useLayoutEffect`), así el lugar que todavía no llegó no se ve en reposo ni un cuadro. Medido en Edge sin GPU real (no un teléfono), recorriendo el relevo en 90 cuadros: no agrega layouts (uno por cuadro, igual que quieto, por las animaciones del paisaje) y suma un recálculo de estilo por cuadro, unos 2 ms en escritorio y unos 5 ms con la CPU cuatro veces más lenta.
 - **Scroll suave** (`useSmoothScroll`, `lib/scroll/smoothScroll.ts`, con Lenis): la rueda del mouse no salta de a muescas: cada muesca llega a su destino en algo más de medio segundo, con un amortiguado que no depende de la tasa de cuadros (`lerp` 0,08). Se suaviza toda la página, no solo la cámara: si solo se amortiguara el fondo, el texto saltaría y quedarían desfasados. El scroll sigue siendo el del navegador: el teclado, la barra, el foco, los enlaces con `#` y el táctil (nativo) funcionan igual. Con movimiento reducido no se monta.
 - **Medido con eventos de rueda** (Edge sin GPU real, 1920 × 1020, muescas de 100 px): antes cada muesca movía la cámara de golpe, hasta 0,105 del relevo en un solo cuadro, y el relevo entero pasaba en unas 10 muescas (en Chrome de Windows, con muescas más largas, 3 o 4). Ahora cada muesca la mueve como mucho 0,004 por cuadro, repartido en unos 0,6 s, y el relevo pide unas 20 muescas (unas 9 con muescas de 250 px).
@@ -463,21 +465,42 @@ No tiene sección propia: el componente `DownloadCvButton` (`components/cv/`) vi
 ### Contacto
 
 ```
-Desktop                                           Mobile
-┌────────────────────────────────────────────┐    ┌──────────────────────┐
-│  Contacto                                  │    │  Contacto            │
-│                                            │    │                      │
-│  Texto breve          Nombre  [__________] │    │  Texto breve         │
-│  GitHub · LinkedIn    Email   [__________] │    │  GitHub · LinkedIn   │
-│  Email                Mensaje [__________] │    │  Nombre  [________]  │
-│                               [__________] │    │  Email   [________]  │
-│                       [Enviar mensaje]     │    │  Mensaje [________]  │
-│                                            │    │  [Enviar mensaje]    │
-└────────────────────────────────────────────┘    └──────────────────────┘
-├─ Footer: GitHub · LinkedIn · Email · © año ─┤
+Desktop                                              Mobile
+┌───────────────────────────────────────────────┐    ┌──────────────────────┐
+│  Contacto                                     │    │  (franja: la puerta) │
+│ ┌──────────────────┬──────────────┐           │    │  Contacto            │
+│ │ Hola, Facundo:   │      [sello] │   ______  │    │ ┌──────────────────┐ │
+│ │ Tu mensaje       │              │  /  __  \ │    │ │ Hola,     [sello]│ │
+│ │ ________________ │ Tu nombre    │ |  /  \  |│    │ │ Facundo:         │ │
+│ │ ________________ │ ____________ │ | | () | |│    │ │ Tu mensaje ____  │ │
+│ │ ________________ │ Tu email     │ |  \__/  |│    │ │ Tu nombre  ____  │ │
+│ │ ________________ │ ____________ │           │    │ │ Tu email   ____  │ │
+│ │ [Enviar mensaje] Te respondo... │           │    │ │ [Enviar mensaje] │ │
+│ └─────────────────────────────────┘           │    │ └──────────────────┘ │
+└───────────────────────────────────────────────┘    └──────────────────────┘
 ```
 
-Cada error de validación va debajo de su campo, con texto y no solo color. Los campos usan `line-strong` para el borde.
+El formulario es una postal apaisada (`ContactPostcard`), a la izquierda, de 36 rem de ancho y unos 370 px de alto, para que la casa quede a la vista mientras se escribe. `Postcard` define los cuatro lugares (saludo, mensaje, datos y pie) y lo usan tanto el formulario como el estado enviado.
+
+- **Orden de postal:** a la izquierda, el saludo y el mensaje sobre renglones; a la derecha, la estampilla y los datos de quien escribe. En mobile va todo en una columna. Los campos no llevan caja: solo el renglón de abajo, en `line-strong`; con foco se engrosa en `focus` y con error pasa a `accent`. El último renglón del mensaje y el del email quedan a la misma altura.
+- **Errores:** debajo de cada campo, con ícono y texto. El lugar está reservado, así la postal no cambia de alto. Al enviar con errores, el foco va al primero.
+- **Estampilla** (`PostcardStamp`): la misma puerta de la escena, en chico y centrada, en la esquina superior derecha con el mismo margen arriba y al costado. Es decorativa.
+- **Enviado:** la estampilla recibe el matasellos con la fecha, el saludo pasa a "Mensaje enviado" (toma el foco) y el mensaje queda en los renglones. La entrada dura 300 ms.
+- **Fallo del envío:** aviso con `role="alert"` al lado del botón, en el lugar de la aclaración; lo escrito no se pierde.
+- **Fondo** (`sections/contact/scene/Shire*`, con los tonos en `shireTones.ts`; la geometría en `lib/scene/shire/`): Bag End, inspirada en una ilustración que mandó Facundo. La loma con la puerta verde entreabierta, dos ventanas redondas y las chimeneas; detrás, el valle con campos, cercos, río y huerta. Sin personajes.
+  - De noche se encienden la puerta y las ventanas, con luz sobre las baldosas (`Hearths`).
+  - Se mueven solo las nubes y el humo de la chimenea.
+  - Es el lugar `shire`, con marco `stage`; desde `lg` hay un tramo de `60svh` (`SHIRE_VISTA`) en el que se ve entera, y por debajo, una franja arriba (`--shire-h`).
+  - Contraste del título: 5,7:1 o más en el peor píxel, en 390, 1024, 1440 y 1920 px y los dos temas, en cuatro puntos del scroll.
+
+  | Capa (Contacto)                | `z`   |
+  | ------------------------------ | ----- |
+  | Cielo                          | fondo |
+  | Nubes                          | 3     |
+  | Lomas lejanas, campos y cercos | 2,2   |
+  | Valle, río, huerta y árboles   | 1,5   |
+  | Loma, casa y patio             | 1     |
+  | Flores y cerco del frente      | 0,55  |
 
 ## Cómo usar los tokens
 

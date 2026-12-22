@@ -1,4 +1,4 @@
-import { bezier, lancet, leafTip, pointedArc, type Side } from '@/lib/scene/rivendel/curves';
+import { bezier, lancet, leafTip, pointedArc, type Side } from '@/lib/scene/shapes/curves';
 import { face, stroke, type FaceTone, type Mark } from '@/lib/scene/rivendel/marks';
 import type { Point } from '@/lib/scene/sceneGeometry';
 

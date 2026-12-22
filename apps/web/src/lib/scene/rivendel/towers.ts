@@ -1,4 +1,4 @@
-import { lancet, leafTip, type Box } from '@/lib/scene/rivendel/curves';
+import { lancet, leafTip, type Box } from '@/lib/scene/shapes/curves';
 import { face, stroke, type Mark } from '@/lib/scene/rivendel/marks';
 import { arcade, traceried } from '@/lib/scene/rivendel/stonework';
 import { drum, gableCrown, niches, skirt, spire } from '@/lib/scene/rivendel/turrets';

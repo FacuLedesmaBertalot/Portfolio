@@ -1,4 +1,4 @@
-import { beads, leafTip, mix, swanNeck, type Side } from '@/lib/scene/rivendel/curves';
+import { beads, leafTip, mix, swanNeck, type Side } from '@/lib/scene/shapes/curves';
 import { face, stroke, type Mark } from '@/lib/scene/rivendel/marks';
 import type { Point } from '@/lib/scene/sceneGeometry';
 import { picker } from '@/lib/scene/stone/carve';

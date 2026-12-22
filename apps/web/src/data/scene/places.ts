@@ -13,6 +13,7 @@ export const scenePlaces = [
   { id: 'black-gate', section: 'stack', frame: 'stage' },
   { id: 'minas-tirith', section: 'projects', frame: 'stage', covers: true },
   { id: 'rivendel', section: 'certificates', frame: 'stage', covers: true },
+  { id: 'shire', section: 'contact', frame: 'stage', covers: true },
 ] as const satisfies readonly ScenePlaceEntry[];
 
 export type ScenePlaceId = (typeof scenePlaces)[number]['id'];

@@ -1,6 +1,6 @@
 import type { LeafTone } from '@/lib/scene/rivendel/air';
 import type { FaceTone, StrokeTone } from '@/lib/scene/rivendel/marks';
-import type { CrownTone } from '@/lib/scene/rivendel/crowns';
+import type { CrownTone } from '@/lib/scene/rivendel/groves';
 import { cx } from '@/lib/ui/cx';
 
 export const HOUSE: Record<FaceTone, string> = {

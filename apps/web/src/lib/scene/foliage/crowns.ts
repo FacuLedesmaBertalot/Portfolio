@@ -1,19 +1,18 @@
-import { bezier } from '@/lib/scene/rivendel/curves';
+import { bezier } from '@/lib/scene/shapes/curves';
 import { blob, closed, num, polyline, round, type Point } from '@/lib/scene/sceneGeometry';
 import { picker, type Pick } from '@/lib/scene/stone/carve';
 
-export type CrownTone = 'gold' | 'rust' | 'straw';
-
-export interface CrownSite {
+export interface CrownSite<Tone extends string> {
   x: number;
   foot: number;
   size: number;
-  tone: CrownTone;
+  tone: Tone;
 }
 
-export interface Crown {
+export interface Crown<Tone extends string> {
   key: string;
-  tone: CrownTone;
+  tone: Tone;
+  size: number;
   body: string;
   shade: string;
   light: string;
@@ -65,7 +64,10 @@ function dabs({ center: [x, y], radius }: Clump, pick: Pick, side: 1 | -1): stri
   }).join('');
 }
 
-export function crown({ x, foot, size, tone }: CrownSite, index: number): Crown {
+export function crown<Tone extends string>(
+  { x, foot, size, tone }: CrownSite<Tone>,
+  index: number,
+): Crown<Tone> {
   const seed = 2300 + index * 11;
   const pick = picker(seed);
   const lean = pick(-0.12, 0.12);
@@ -81,6 +83,7 @@ export function crown({ x, foot, size, tone }: CrownSite, index: number): Crown 
   return {
     key: `${num(x)}-${num(foot)}`,
     tone,
+    size,
     body: clumps
       .map(({ center, radius }, at) =>
         blob(center, [radius, radius * 0.86], { seed: seed + at, wobble: 0.42 }),

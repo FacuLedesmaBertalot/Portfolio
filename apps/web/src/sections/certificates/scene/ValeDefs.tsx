@@ -81,6 +81,14 @@ function ValeWashes() {
         ]}
       />
       <Wash
+        id="certificates-abyss"
+        span={[1005, 1130]}
+        stops={[
+          [0, MIST, 0],
+          [1, MIST],
+        ]}
+      />
+      <Wash
         id="certificates-near"
         span={[0, 1040]}
         stops={[

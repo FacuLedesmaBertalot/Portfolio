@@ -1,5 +1,5 @@
 import { greatWall } from '@/lib/scene/rivendel/cliffs';
-import { crown, type CrownSite } from '@/lib/scene/rivendel/crowns';
+import { crown, type CrownSite } from '@/lib/scene/foliage/crowns';
 import { pines, stand, type PineSite } from '@/lib/scene/rivendel/trees';
 import { points, type Point } from '@/lib/scene/sceneGeometry';
 
@@ -63,7 +63,9 @@ export const farPines = pines(
 );
 
 const TONES = ['gold', 'rust', 'straw'] as const;
-const scatter = (text: string, sizes: readonly number[]): CrownSite[] =>
+export type CrownTone = (typeof TONES)[number];
+
+const scatter = (text: string, sizes: readonly number[]): CrownSite<CrownTone>[] =>
   points(text).map(([x, foot], index) => ({
     x,
     foot,
