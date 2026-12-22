@@ -55,6 +55,18 @@
   --color-ochre-800: #4b3a1d;
   --color-ochre-900: #2d220f;
 
+  /* Color: musgo (solo la ilustración de Contacto: el pasto de la Comarca). En OKLCH con tono 122 a
+     128 y poco croma; nunca un rol de la UI. */
+  --color-moss-100: #eaf3d6;
+  --color-moss-200: #d6e6b3;
+  --color-moss-300: #bdd28c;
+  --color-moss-400: #a1b768;
+  --color-moss-500: #849a4b;
+  --color-moss-600: #617c3d;
+  --color-moss-700: #495d2c;
+  --color-moss-800: #313f1e;
+  --color-moss-900: #1b2411;
+
   /* Tipografía */
   --font-*: initial;
   --font-display:

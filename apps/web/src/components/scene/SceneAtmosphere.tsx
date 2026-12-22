@@ -15,7 +15,7 @@ import { cx } from '@/lib/ui/cx';
 const DRIFT = animated('animate-drift');
 const REVERSE = '[--drift-direction:alternate-reverse]';
 
-type Defs = 'hero' | 'about' | 'stack' | 'projects' | 'certificates';
+type Defs = 'hero' | 'about' | 'stack' | 'projects' | 'certificates' | 'contact';
 
 function Drift({ duration, reverse, children }: Readonly<Drifting & { children: ReactNode }>) {
   return (
