@@ -47,17 +47,25 @@ export type ContactInput = z.infer<typeof contactSchema>;
 
 export type ContactMessage = Omit<ContactInput, 'website'>;
 
-export type ContactErrorCode =
-  | 'errors.validation'
-  | 'errors.rateLimit'
-  | 'errors.dailyLimit'
-  | 'errors.contentType'
-  | 'errors.payloadTooLarge'
-  | 'errors.invalidBody'
-  | 'errors.notFound'
-  | 'errors.server';
+export const CONTACT_ERROR_CODES = [
+  'errors.validation',
+  'errors.rateLimit',
+  'errors.dailyLimit',
+  'errors.contentType',
+  'errors.payloadTooLarge',
+  'errors.invalidBody',
+  'errors.notFound',
+  'errors.server',
+] as const;
 
-export interface ContactErrorResponse {
-  error: ContactErrorCode;
-  fields?: Partial<Record<keyof ContactMessage, string>>;
-}
+export type ContactErrorCode = (typeof CONTACT_ERROR_CODES)[number];
+
+export const contactErrorResponseSchema = z.object({
+  error: z.enum(CONTACT_ERROR_CODES),
+  fields: z
+    .object({ name: z.string(), email: z.string(), message: z.string() })
+    .partial()
+    .optional(),
+});
+
+export type ContactErrorResponse = z.infer<typeof contactErrorResponseSchema>;
