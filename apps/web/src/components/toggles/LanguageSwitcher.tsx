@@ -15,7 +15,7 @@ export function LanguageSwitcher({ className }: Readonly<{ className?: string }>
     <Button
       variant="ghost"
       size="icon"
-      className={cx('cursor-pointer text-sm font-semibold', className)}
+      className={cx('text-sm font-semibold', className)}
       aria-label={t('language.toggle')}
       onClick={() => {
         changeLanguage(next);

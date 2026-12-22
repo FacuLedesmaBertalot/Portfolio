@@ -24,7 +24,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 const baseClasses = cx(
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium ' +
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-medium ' +
     'transition-[background-color,scale] duration-150 ease-out-expo active:scale-[0.97] ' +
     'disabled:pointer-events-none disabled:opacity-50',
   focusRing,
