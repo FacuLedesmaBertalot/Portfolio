@@ -1,4 +1,4 @@
-import { pointedArc, ring } from '@/lib/scene/rivendel/curves';
+import { pointedArc, ring } from '@/lib/scene/shapes/curves';
 import { stroke, type Mark } from '@/lib/scene/rivendel/marks';
 import type { Point } from '@/lib/scene/sceneGeometry';
 

@@ -7,7 +7,7 @@ import {
   scallops,
   type Arc,
   type Box,
-} from '@/lib/scene/rivendel/curves';
+} from '@/lib/scene/shapes/curves';
 import { face, stroke, type FaceTone, type Mark } from '@/lib/scene/rivendel/marks';
 import type { Point } from '@/lib/scene/sceneGeometry';
 import { picker } from '@/lib/scene/stone/carve';

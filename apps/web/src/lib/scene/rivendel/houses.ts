@@ -1,4 +1,4 @@
-import { rect, scallops, sweep, type Box } from '@/lib/scene/rivendel/curves';
+import { rect, scallops, sweep, type Box } from '@/lib/scene/shapes/curves';
 import { hall } from '@/lib/scene/rivendel/halls';
 import {
   building,

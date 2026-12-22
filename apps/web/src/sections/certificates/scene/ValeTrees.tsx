@@ -1,5 +1,5 @@
-import type { Crown } from '@/lib/scene/rivendel/crowns';
-import { backCrowns, frontCrowns } from '@/lib/scene/rivendel/groves';
+import type { Crown } from '@/lib/scene/foliage/crowns';
+import { backCrowns, frontCrowns, type CrownTone } from '@/lib/scene/rivendel/groves';
 import type { Pines } from '@/lib/scene/rivendel/trees';
 import { CROWN, CROWN_INK, PINE } from '@/sections/certificates/scene/valeTones';
 
@@ -17,7 +17,7 @@ export function PineGrove({ pines, tone }: Readonly<PineGroveProps>) {
   );
 }
 
-function Crowns({ crowns }: Readonly<{ crowns: readonly Crown[] }>) {
+function Crowns({ crowns }: Readonly<{ crowns: readonly Crown<CrownTone>[] }>) {
   return (
     <g strokeLinecap="round" strokeLinejoin="round">
       {crowns.map(({ key, tone, body, shade, light, trunk }) => (
