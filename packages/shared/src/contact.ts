@@ -6,15 +6,15 @@ export const CONTACT_LIMITS = {
   message: { min: 10, max: 2000 },
 } as const;
 
-const SINGLE_LINE = /^[^\p{Cc}\u2028\u2029\u202A-\u202E\u2066-\u2069]*$/u;
-const MULTI_LINE = /^(?:[\t\n\r]|[^\p{Cc}\u202A-\u202E\u2066-\u2069])*$/u;
+const FORBIDDEN_IN_LINE = /[\p{Cc}\u2028\u2029\u202A-\u202E\u2066-\u2069]/u;
+const FORBIDDEN_IN_TEXT = /[^\P{Cc}\t\n\r]|[\u202A-\u202E\u2066-\u2069]/u;
 
 const name = z
   .string({ error: 'errors.name.required' })
   .trim()
   .min(CONTACT_LIMITS.name.min, { error: 'errors.name.tooShort' })
   .max(CONTACT_LIMITS.name.max, { error: 'errors.name.tooLong' })
-  .regex(SINGLE_LINE, { error: 'errors.name.invalid' });
+  .refine((value) => !FORBIDDEN_IN_LINE.test(value), { error: 'errors.name.invalid' });
 
 const email = z
   .string({ error: 'errors.email.required' })
@@ -27,7 +27,7 @@ const message = z
   .trim()
   .min(CONTACT_LIMITS.message.min, { error: 'errors.message.tooShort' })
   .max(CONTACT_LIMITS.message.max, { error: 'errors.message.tooLong' })
-  .regex(MULTI_LINE, { error: 'errors.message.invalid' });
+  .refine((value) => !FORBIDDEN_IN_TEXT.test(value), { error: 'errors.message.invalid' });
 
 export const contactSchema = z.object({
   name,
