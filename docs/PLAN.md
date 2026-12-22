@@ -258,14 +258,14 @@ portfolio/
 
 #### M6-04 · Servicio de email
 
-- [ ] `mail.service.ts` con Nodemailer por SMTP de Gmail (puerto 465, TLS, contraseña de aplicación)
-- [ ] Plantilla simple del mensaje, con `reply-to` del remitente
-- [ ] Credenciales solo en variables de entorno, validadas con Zod y sumadas a `.env.example`
-- [ ] Contra inyección: `from` y `to` fijos desde el entorno; `replyTo` como objeto `{ name, address }`, nunca un texto armado; solo `text`, sin `html`; nunca pasar `req.body` entero; `disableFileAccess` y `disableUrlAccess`
-- [ ] No registrar credenciales ni el contenido de los mensajes; `npm audit` al sumar Nodemailer
+- [x] `mail.service.ts` con Nodemailer por SMTP de Gmail (puerto 465, TLS, contraseña de aplicación)
+- [x] Plantilla simple del mensaje, con `reply-to` del remitente
+- [x] Credenciales solo en variables de entorno, validadas con Zod y sumadas a `.env.example`
+- [x] Contra inyección: `from` y `to` fijos desde el entorno; `replyTo` como objeto `{ name, address }`, nunca un texto armado; solo `text`, sin `html`; nunca pasar `req.body` entero; `disableFileAccess` y `disableUrlAccess`
+- [x] No registrar credenciales ni el contenido de los mensajes; `npm audit` al sumar Nodemailer
 - [ ] Cuenta de Gmail dedicada solo al envío: la contraseña de aplicación da acceso a todo el correo de la cuenta
-- [ ] Tiempos límite en la conexión SMTP, para que los pedidos no se acumulen si Gmail no responde
-- [ ] Asunto con el prefijo `[Portfolio]`, para reconocer los mensajes del formulario y tratar sus enlaces con cuidado
+- [x] Tiempos límite en la conexión SMTP, para que los pedidos no se acumulen si Gmail no responde
+- [x] Asunto con el prefijo `[Portfolio]`, para reconocer los mensajes del formulario y tratar sus enlaces con cuidado
 
 #### M6-05 · Tests de la API
 
