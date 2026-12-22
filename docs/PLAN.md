@@ -275,8 +275,8 @@ portfolio/
 
 #### M6-06 · Vías alternativas
 
-- [ ] Links a email y LinkedIn
-- [ ] Botón "Copiar email" con aviso de copiado
+- [x] Links a email y LinkedIn
+- [x] Botón "Copiar email" con aviso de copiado
 
 ### Módulo 7 — Calidad, SEO y accesibilidad
 
