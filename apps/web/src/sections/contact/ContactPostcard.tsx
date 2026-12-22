@@ -1,5 +1,6 @@
 import { useContactForm } from '@/hooks/contact/useContactForm';
 import { ContactForm } from '@/sections/contact/ContactForm';
+import { ContactLinks } from '@/sections/contact/ContactLinks';
 import { ContactSent } from '@/sections/contact/ContactSent';
 import { PostcardStamp } from '@/sections/contact/PostcardStamp';
 
@@ -15,6 +16,7 @@ export function ContactPostcard() {
       </div>
       <ContactForm form={form} hidden={sent} />
       {sent && <ContactSent email={status.email} message={status.message} onAgain={writeAgain} />}
+      <ContactLinks />
     </div>
   );
 }

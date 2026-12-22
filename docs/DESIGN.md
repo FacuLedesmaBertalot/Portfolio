@@ -480,13 +480,14 @@ Desktop                                              Mobile
 └───────────────────────────────────────────────┘    └──────────────────────┘
 ```
 
-El formulario es una postal apaisada (`ContactPostcard`), a la izquierda, de 36 rem de ancho y unos 370 px de alto, para que la casa quede a la vista mientras se escribe. `Postcard` define los cuatro lugares (saludo, mensaje, datos y pie) y lo usan tanto el formulario como el estado enviado.
+El formulario es una postal apaisada (`ContactPostcard`), a la izquierda, de 36 rem de ancho y unos 430 px de alto, para que la casa quede a la vista mientras se escribe. `Postcard` define los cuatro lugares (saludo, mensaje, datos y pie) y lo usan tanto el formulario como el estado enviado.
 
 - **Orden de postal:** a la izquierda, el saludo y el mensaje sobre renglones; a la derecha, la estampilla y los datos de quien escribe. En mobile va todo en una columna. Los campos no llevan caja: solo el renglón de abajo, en `line-strong`; con foco se engrosa en `focus` y con error pasa a `accent`. El último renglón del mensaje y el del email quedan a la misma altura.
 - **Errores:** debajo de cada campo, con ícono y texto. El lugar está reservado, así la postal no cambia de alto. Al enviar con errores, el foco va al primero.
 - **Estampilla** (`PostcardStamp`): la misma puerta de la escena, en chico y centrada, en la esquina superior derecha con el mismo margen arriba y al costado. Es decorativa.
 - **Enviado:** la estampilla recibe el matasellos con la fecha, el saludo pasa a "Mensaje enviado" (toma el foco) y el mensaje queda en los renglones. La entrada dura 300 ms.
 - **Fallo del envío:** aviso con `role="alert"` al lado del botón, en el lugar de la aclaración; lo escrito no se pierde.
+- **Otras vías** (`ContactLinks`): franja al pie, separada por una línea, con la dirección escrita, "Copiar email" y LinkedIn. Queda a la vista en todos los estados. Al copiar, el botón dice "Copiado" 2 segundos; si el navegador no deja, avisa y selecciona la dirección.
 - **Fondo** (`sections/contact/scene/Shire*`, con los tonos en `shireTones.ts`; la geometría en `lib/scene/shire/`): Bag End, inspirada en una ilustración que mandó Facundo. La loma con la puerta verde entreabierta, dos ventanas redondas y las chimeneas; detrás, el valle con campos, cercos, río y huerta. Sin personajes.
   - De noche se encienden la puerta y las ventanas, con luz sobre las baldosas (`Hearths`).
   - Se mueven solo las nubes y el humo de la chimenea.
