@@ -18,6 +18,9 @@
   "cv": {
     "download": "Download CV"
   },
+  "modal": {
+    "close": "Close"
+  },
   "notFound": {
     "title": "This page does not exist.",
     "home": "Go to the home page"

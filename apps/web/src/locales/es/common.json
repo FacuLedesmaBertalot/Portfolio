@@ -18,6 +18,9 @@
   "cv": {
     "download": "Descargar CV"
   },
+  "modal": {
+    "close": "Cerrar"
+  },
   "notFound": {
     "title": "Esta página no existe.",
     "home": "Ir al inicio"
