@@ -12,6 +12,7 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
 
     /* Linting */
     "strict": true,
