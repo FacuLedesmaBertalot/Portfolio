@@ -29,11 +29,24 @@ Desde la raíz del monorepo (`npm run dev` levanta web y api juntas; `npm run li
 
 ## Variables de entorno
 
-| Variable      | Obligatoria | Descripción                                                   |
-| ------------- | ----------- | ------------------------------------------------------------- |
-| `NODE_ENV`    | No          | `development` (por defecto), `production` o `test`.           |
-| `PORT`        | No          | Puerto de escucha. Por defecto `3000`.                        |
-| `CORS_ORIGIN` | Sí          | Origen del front permitido por CORS, sin ruta ni barra final. |
+| Variable      | Obligatoria   | Descripción                                                   |
+| ------------- | ------------- | ------------------------------------------------------------- |
+| `NODE_ENV`    | No            | `development` (por defecto), `production` o `test`.           |
+| `PORT`        | No            | Puerto de escucha. Por defecto `3000`.                        |
+| `CORS_ORIGIN` | Sí            | Origen del front permitido por CORS, sin ruta ni barra final. |
+| `SMTP_HOST`   | No            | Servidor SMTP. Por defecto `smtp.gmail.com`.                  |
+| `SMTP_PORT`   | No            | Por defecto `465` (TLS). En producción otro puerto exige TLS. |
+| `SMTP_USER`   | En producción | Cuenta que envía.                                             |
+| `SMTP_PASS`   | En producción | Contraseña de aplicación de Google; los espacios se ignoran.  |
+| `CONTACT_TO`  | En producción | Dónde llegan los mensajes.                                    |
+
+`SMTP_USER`, `SMTP_PASS` y `CONTACT_TO` van juntas: si falta alguna, la API no arranca.
+
+### Correo con Gmail
+
+1. Usá una cuenta dedicada solo al envío y activá la verificación en dos pasos.
+2. Creá una contraseña de aplicación en la seguridad de la cuenta de Google.
+3. Completá las tres variables en `apps/api/.env` y reiniciá la API.
 
 Cada variable nueva se agrega al esquema, a `.env.example` y a esta tabla.
 
@@ -45,7 +58,7 @@ Cada variable nueva se agrega al esquema, a `.env.example` y a esta tabla.
 ## Endpoints
 
 - `GET /api/health`: responde `{ "status": "ok" }`.
-- `POST /api/contact`: recibe JSON (hasta 10 kB) con `name`, `email`, `message` y el honeypot `website`; las reglas están en `contactSchema`, de `packages/shared`. Responde `{ "ok": true }`. Hasta M6-04 no envía ningún correo.
+- `POST /api/contact`: recibe JSON (hasta 10 kB) con `name`, `email`, `message` y el honeypot `website`; las reglas están en `contactSchema`, de `packages/shared`. Responde `{ "ok": true }`. Envía el correo por SMTP a `CONTACT_TO`, con el remitente del formulario en `Reply-To`; sin las variables de correo, en desarrollo solo deja un aviso en el log.
 
 Los errores responden `{ "error": "<código>" }` y, si falla la validación, `fields` con una clave de i18n por campo:
 
