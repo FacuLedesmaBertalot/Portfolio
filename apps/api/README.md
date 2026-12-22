@@ -22,7 +22,10 @@ Desde la raíz del monorepo (`npm run dev` levanta web y api juntas; `npm run li
 - `src/index.ts`: lee el entorno y hace `listen`. Es lo único que toca `process.env`.
 - `src/app.ts`: `createApp(config)` arma la app de Express sin escuchar, para testearla con Supertest.
 - `src/config/env.ts`: esquema Zod de las variables de entorno. Si falta o es inválida alguna, la API no arranca.
-- `src/routes/`: un router por recurso (`health.routes.ts`).
+- `src/routes/`: un router por recurso (`health.routes.ts`, `contact.routes.ts`).
+- `src/controllers/`: lo que responde cada ruta.
+- `src/middlewares/`: límite de envíos, solo JSON, honeypot, validación y errores.
+- `src/services/`: envío de correo. `createApp` recibe la función de envío, así los tests usan una falsa.
 
 ## Variables de entorno
 
@@ -42,3 +45,17 @@ Cada variable nueva se agrega al esquema, a `.env.example` y a esta tabla.
 ## Endpoints
 
 - `GET /api/health`: responde `{ "status": "ok" }`.
+- `POST /api/contact`: recibe JSON (hasta 10 kB) con `name`, `email`, `message` y el honeypot `website`; las reglas están en `contactSchema`, de `packages/shared`. Responde `{ "ok": true }`. Hasta M6-04 no envía ningún correo.
+
+Los errores responden `{ "error": "<código>" }` y, si falla la validación, `fields` con una clave de i18n por campo:
+
+| Estado | Código                   | Cuándo                                       |
+| ------ | ------------------------ | -------------------------------------------- |
+| 400    | `errors.validation`      | Algún campo no cumple el esquema.            |
+| 400    | `errors.invalidBody`     | El JSON está mal formado.                    |
+| 404    | `errors.notFound`        | La ruta no existe.                           |
+| 413    | `errors.payloadTooLarge` | El cuerpo pasa los 10 kB.                    |
+| 415    | `errors.contentType`     | El cuerpo no es `application/json`.          |
+| 429    | `errors.rateLimit`       | Más de 5 pedidos en 15 minutos desde una IP. |
+| 429    | `errors.dailyLimit`      | Ya se hicieron 50 envíos en el día.          |
+| 500    | `errors.server`          | Falló el envío u otro error interno.         |

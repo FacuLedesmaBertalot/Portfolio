@@ -248,13 +248,13 @@ portfolio/
 
 #### M6-03 · Endpoint en la API
 
-- [ ] `POST /api/contact` con middleware de validación
-- [ ] Rate limit con express-rate-limit: 5 envíos cada 15 minutos por IP en `POST /api/contact`
-- [ ] Contra spam: tope global de 50 envíos por día, para no agotar la cuota de Gmail; rechazar con aviso los mensajes con más de 3 enlaces; no mandar copia ni confirmación al remitente, así el formulario no sirve para enviar correo a terceros
-- [ ] Helmet y manejador de errores centralizado
-- [ ] Honeypot: si `website` llega con texto, responder éxito sin enviar
-- [ ] Cuerpo solo JSON y con límite de tamaño (`express.json({ limit: '10kb' })`)
-- [ ] Errores genéricos hacia afuera, sin trazas ni detalles del SMTP
+- [x] `POST /api/contact` con middleware de validación
+- [x] Rate limit con express-rate-limit: 5 envíos cada 15 minutos por IP en `POST /api/contact`
+- [x] Contra spam: tope global de 50 envíos por día, para no agotar la cuota de Gmail; rechazar con aviso los mensajes con más de 3 enlaces; no mandar copia ni confirmación al remitente, así el formulario no sirve para enviar correo a terceros
+- [x] Helmet y manejador de errores centralizado
+- [x] Honeypot: si `website` llega con texto, responder éxito sin enviar
+- [x] Cuerpo solo JSON y con límite de tamaño (`express.json({ limit: '10kb' })`)
+- [x] Errores genéricos hacia afuera, sin trazas ni detalles del SMTP
 
 #### M6-04 · Servicio de email
 

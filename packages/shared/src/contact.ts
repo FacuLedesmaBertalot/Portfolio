@@ -3,11 +3,15 @@ import { z } from 'zod';
 export const CONTACT_LIMITS = {
   name: { min: 2, max: 80 },
   email: { max: 254 },
-  message: { min: 10, max: 2000 },
+  message: { min: 10, max: 2000, links: 3 },
 } as const;
 
 const FORBIDDEN_IN_LINE = /[\p{Cc}\u2028\u2029\u202A-\u202E\u2066-\u2069]/u;
 const FORBIDDEN_IN_TEXT = /[^\P{Cc}\t\n\r]|[\u202A-\u202E\u2066-\u2069]/u;
+
+const LINK = /(?:https?:\/\/(?:www\.)?|www\.)/gi;
+
+const countLinks = (value: string) => value.match(LINK)?.length ?? 0;
 
 const name = z
   .string({ error: 'errors.name.required' })
@@ -27,7 +31,10 @@ const message = z
   .trim()
   .min(CONTACT_LIMITS.message.min, { error: 'errors.message.tooShort' })
   .max(CONTACT_LIMITS.message.max, { error: 'errors.message.tooLong' })
-  .refine((value) => !FORBIDDEN_IN_TEXT.test(value), { error: 'errors.message.invalid' });
+  .refine((value) => !FORBIDDEN_IN_TEXT.test(value), { error: 'errors.message.invalid' })
+  .refine((value) => countLinks(value) <= CONTACT_LIMITS.message.links, {
+    error: 'errors.message.tooManyLinks',
+  });
 
 export const contactSchema = z.object({
   name,
@@ -37,3 +44,20 @@ export const contactSchema = z.object({
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
+
+export type ContactMessage = Omit<ContactInput, 'website'>;
+
+export type ContactErrorCode =
+  | 'errors.validation'
+  | 'errors.rateLimit'
+  | 'errors.dailyLimit'
+  | 'errors.contentType'
+  | 'errors.payloadTooLarge'
+  | 'errors.invalidBody'
+  | 'errors.notFound'
+  | 'errors.server';
+
+export interface ContactErrorResponse {
+  error: ContactErrorCode;
+  fields?: Partial<Record<keyof ContactMessage, string>>;
+}

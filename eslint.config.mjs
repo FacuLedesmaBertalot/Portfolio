@@ -102,6 +102,12 @@ export default defineConfig([
     rules: { 'no-console': ['warn', { allow: ['info', 'warn', 'error'] }] },
   },
 
+  // Express reconoce un manejador de errores por sus cuatro parámetros
+  {
+    files: ['apps/api/src/middlewares/error-handler.ts'],
+    rules: { 'max-params': ['error', 4] },
+  },
+
   // Archivos de configuración: Node, y sin las reglas de tamaño
   {
     files: ['**/*.config.{ts,js,mjs,cjs}'],
