@@ -125,6 +125,24 @@
     }
   }
 
+  /* Ventana modal: la caja sube y crece un poco mientras aparece, y el fondo se oscurece. */
+  --animate-modal-in: modal-in 220ms var(--ease-out-expo) both;
+  --animate-fade-in: fade-in 180ms ease-out both;
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+      translate: 0 0.5rem;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* Paisaje del Hero (solo transform y opacity). Cada elemento fija sus propias variables:
      `--smoke-*`, `--ember-*`. Con movimiento reducido, `animate-none` deja la escena quieta. */
   --animate-drift: drift var(--drift-duration, 34s) ease-in-out infinite

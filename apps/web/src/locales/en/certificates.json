@@ -5,8 +5,12 @@
   },
   "row": {
     "skillsLabel": "Skills",
+    "view": "Enlarge the certificate for {{title}}",
     "credential": "View credential",
     "credentialLabel": "View credential for {{title}} (opens in a new tab)"
+  },
+  "viewer": {
+    "openPdf": "Open the PDF in a new tab"
   },
   "status": {
     "all_one": "Showing {{shown}} of {{count}} certificate",

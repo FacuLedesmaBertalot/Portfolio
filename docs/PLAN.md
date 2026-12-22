@@ -207,9 +207,9 @@ portfolio/
 
 #### M4-04 · Visor
 
-- [ ] La miniatura de cada fila pasa a ser el botón que abre el visor
-- [ ] Modal que muestra la imagen o el PDF ampliado
-- [ ] Cerrar con Esc y con clic afuera; foco atrapado dentro del modal
+- [x] La miniatura de cada fila pasa a ser el botón que abre el visor
+- [x] Modal que muestra la imagen o el PDF ampliado
+- [x] Cerrar con Esc y con clic afuera; foco atrapado dentro del modal
 
 ### Módulo 5 — Descargar CV
 
