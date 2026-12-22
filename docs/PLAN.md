@@ -240,11 +240,11 @@ portfolio/
 
 #### M6-02 · Formulario en el front
 
-- [ ] react-hook-form + `zodResolver`
-- [ ] Errores inline debajo de cada campo
-- [ ] Estados: enviando, éxito y error
-- [ ] Deshabilitar el botón mientras envía
-- [ ] Escena de la Comarca como lugar del relevo (`ScenePlace`), sin mover el formulario
+- [x] react-hook-form + `zodResolver`
+- [x] Errores inline debajo de cada campo
+- [x] Estados: enviando, éxito y error
+- [x] Deshabilitar el botón mientras envía
+- [x] Escena de la Comarca como lugar del relevo (`ScenePlace`), sin mover el formulario
 
 #### M6-03 · Endpoint en la API
 
