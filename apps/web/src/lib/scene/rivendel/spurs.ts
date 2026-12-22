@@ -15,6 +15,7 @@ const sites: readonly SpurSite[] = [
 ];
 
 const FLOOR = 1040;
+const DEEP = 1420;
 
 function spur({ x, foot, half }: SpurSite, index: number) {
   const seed = 2203 + index * 7;
@@ -41,8 +42,8 @@ function spur({ x, foot, half }: SpurSite, index: number) {
     roughen(line, { depth: 3, amplitude: 15, seed: seed + offset });
   const east = rough(right, 1);
   return {
-    body: closed([...rough(left, 0), ...east]),
-    shade: closed([...rough(core, 2), ...east]),
+    body: closed([[x - half - 24, DEEP], ...rough(left, 0), ...east, [x + half + 26, DEEP]]),
+    shade: closed([[x + half * 0.2, DEEP], ...rough(core, 2), ...east, [x + half + 26, DEEP]]),
     moss: blooms(
       { x: x - half * 0.9, y: foot + 6, width: half * 1.3, height: drop * 0.36 },
       { count: 9, seed, size: [4, 11] },

@@ -77,6 +77,7 @@ function Foreground() {
     <>
       <StageLayer view={VALE_VIEW} relay={VALE_LAYERS.mist}>
         <MistBanks banks={poolMist} defs="certificates" />
+        <rect x="-2400" y="1005" width="6400" height="1100" fill="url(#certificates-abyss)" />
       </StageLayer>
       <StageLayer view={VALE_VIEW} relay={VALE_LAYERS.near}>
         <PineGrove pines={forePines} tone="near" />

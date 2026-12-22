@@ -143,17 +143,34 @@ const rightLine = land(
   2129,
 );
 const { floor, left, right } = VALE_FRAME;
+
+const beyond = (areas: readonly Area[], seed: number, wide: FacetOptions['wide']) =>
+  areas
+    .map((area, index) =>
+      facets(area, { count: 46, seed: seed + index * 100, wide, tall: [130, 400] }),
+    )
+    .join('');
+const beyondLeft: readonly Area[] = [
+  { x: -1700, y: -60, width: 1200, height: 1800 },
+  { x: -560, y: 820, width: 1060, height: 900 },
+];
+const beyondRight: readonly Area[] = [
+  { x: 2280, y: -20, width: 1200, height: 1800 },
+  { x: 1560, y: 840, width: 820, height: 900 },
+];
 export const nearLeft = {
   body: closed([[left, floor], ...leftLine, [520, floor]]),
   edge: polyline(leftLine),
-  shade: facets(
-    { x: -520, y: -20, width: 900, height: 860 },
-    { count: 76, seed: 2131, wide: [30, 96], tall: [100, 330] },
-  ),
-  light: facets(
-    { x: -520, y: 40, width: 860, height: 820 },
-    { count: 40, seed: 2137, wide: [12, 40], tall: [60, 200] },
-  ),
+  shade:
+    facets(
+      { x: -520, y: -20, width: 900, height: 860 },
+      { count: 76, seed: 2131, wide: [30, 96], tall: [100, 330] },
+    ) + beyond(beyondLeft, 2179, [40, 120]),
+  light:
+    facets(
+      { x: -520, y: 40, width: 860, height: 820 },
+      { count: 40, seed: 2137, wide: [12, 40], tall: [60, 200] },
+    ) + beyond(beyondLeft, 2203, [14, 46]),
   moss: blooms(
     { x: -520, y: 60, width: 780, height: 700 },
     { count: 34, seed: 2141, size: [10, 32] },
@@ -162,14 +179,16 @@ export const nearLeft = {
 export const nearRight = {
   body: closed([[1500, floor], ...rightLine, [right, floor]]),
   edge: polyline(rightLine),
-  shade: facets(
-    { x: 1580, y: 120, width: 760, height: 780 },
-    { count: 58, seed: 2143, wide: [28, 90], tall: [100, 320] },
-  ),
-  light: facets(
-    { x: 1600, y: 160, width: 720, height: 740 },
-    { count: 30, seed: 2153, wide: [12, 38], tall: [60, 190] },
-  ),
+  shade:
+    facets(
+      { x: 1580, y: 120, width: 760, height: 780 },
+      { count: 58, seed: 2143, wide: [28, 90], tall: [100, 320] },
+    ) + beyond(beyondRight, 2207, [40, 120]),
+  light:
+    facets(
+      { x: 1600, y: 160, width: 720, height: 740 },
+      { count: 30, seed: 2153, wide: [12, 38], tall: [60, 190] },
+    ) + beyond(beyondRight, 2213, [14, 46]),
   moss: blooms(
     { x: 1660, y: 200, width: 640, height: 640 },
     { count: 26, seed: 2161, size: [10, 30] },
