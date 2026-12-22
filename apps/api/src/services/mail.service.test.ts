@@ -30,7 +30,7 @@ afterEach(() => {
 });
 
 describe('createMailSender con credenciales', () => {
-  it('arma el correo con from y to fijos, replyTo como objeto y solo texto', async () => {
+  it('arma el correo con from y to fijos, replyTo como objeto, texto y html', async () => {
     await createMailSender(parseEnv(mailEnv))(message);
 
     expect(transportSendMail).toHaveBeenCalledExactlyOnceWith({
@@ -39,18 +39,19 @@ describe('createMailSender con credenciales', () => {
       replyTo: { name: 'Ada Lovelace', address: 'ada@example.com' },
       subject: '[Portfolio] Mensaje de Ada Lovelace',
       text: `Nombre: Ada Lovelace\nEmail: ada@example.com\n\n${message.message}`,
+      html: expect.stringContaining('Ada Lovelace') as string,
       disableFileAccess: true,
       disableUrlAccess: true,
     });
   });
 
-  it('no manda html, bcc, cc ni adjuntos', async () => {
+  it('no manda bcc, cc ni adjuntos', async () => {
     await createMailSender(parseEnv(mailEnv))(message);
 
     const [options] = transportSendMail.mock.calls[0] ?? [];
-    expect(Object.keys(options as object)).not.toEqual(
-      expect.arrayContaining(['html', 'bcc', 'cc', 'attachments']),
-    );
+    for (const key of ['bcc', 'cc', 'attachments']) {
+      expect(options).not.toHaveProperty(key);
+    }
   });
 
   it('abre la conexión con TLS, sin espacios en la contraseña y con tiempos límite', () => {

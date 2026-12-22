@@ -503,6 +503,14 @@ El formulario es una postal apaisada (`ContactPostcard`), a la izquierda, de 36 
   | Loma, casa y patio             | 1     |
   | Flores y cerco del frente      | 0,55  |
 
+### Correo de contacto
+
+El correo que llega a `CONTACT_TO` (`apps/api/src/templates/contact-mail.ts`) sigue la idea de la postal: una tarjeta con borde de correo aéreo en Sky Blue y Amber Red sobre Cloudy White, encabezado en Sky Blue, quién escribe, el mensaje y cómo responder.
+
+- Siempre claro, con los colores en hex copiados del tema: los clientes de correo no leen variables CSS.
+- Maquetado con tablas y estilos en línea, sin imágenes, fuentes ni hojas de estilo externas.
+- Todo lo que viene del formulario se escapa, y la plantilla no arma ningún link. Va junto a la versión de texto plano.
+
 ## Cómo usar los tokens
 
 - Color: solo roles (`bg-canvas`, `text-ink`, `text-link`, `bg-primary`...). Si falta un rol, se agrega en `theme.css`; no se usa un hex suelto ni una escala directo en un componente.

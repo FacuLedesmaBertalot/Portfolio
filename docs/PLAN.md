@@ -278,6 +278,14 @@ portfolio/
 - [x] Links a email y LinkedIn
 - [x] Botón "Copiar email" con aviso de copiado
 
+#### M6-07 · Estilo del correo de contacto
+
+- [x] Plantilla HTML con los colores principales, con estilos en línea y sin imágenes ni fuentes externas
+- [x] Texto del correo: título, nombre, email, mensaje e indicación de que se puede responder directamente
+- [x] Datos del formulario escapados, sin convertir en links lo que escriba la persona
+- [x] Versión de texto plano junto al HTML
+- [x] Tests de la plantilla y del escapado
+
 ### Módulo 7 — Calidad, SEO y accesibilidad
 
 #### M7-01 · SEO
