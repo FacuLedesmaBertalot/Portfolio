@@ -10,7 +10,7 @@
 | Estilos    | Tailwind CSS                              | Diseño consistente con tokens (colores, tipografía, espaciado) |
 | Back-end   | Node.js + Express + TypeScript            | API mínima: formulario de contacto                             |
 | Validación | Zod                                       | Mismo esquema para validar el formulario en front y back       |
-| Email      | Nodemailer (SMTP) o Resend                | Envío del mensaje de contacto                                  |
+| Email      | Nodemailer por SMTP (Gmail)               | Envío del mensaje de contacto                                  |
 | i18n       | i18next + react-i18next                   | Español / inglés                                               |
 | Calidad    | ESLint, Prettier, Vitest, Testing Library | Lint, formato y tests                                          |
 | DevOps     | Docker, GitHub Actions                    | Contenedor de la API y pipeline CI/CD                          |
@@ -234,9 +234,9 @@ portfolio/
 
 #### M6-01 · Esquema compartido
 
-- [ ] `contactSchema` con Zod en `packages/shared` (name, email, message)
-- [ ] Campo honeypot para frenar bots
-- [ ] Exportar el tipo inferido para front y back
+- [x] `contactSchema` con Zod en `packages/shared` (name, email, message): rechaza saltos de línea y caracteres de control en nombre y email; los mensajes de error son claves de i18n
+- [x] Campo honeypot para frenar bots: `website` acepta cualquier texto, así un bot no recibe un error; la API responde éxito sin enviar nada (M6-03)
+- [x] Exportar el tipo inferido para front y back (`ContactInput`)
 
 #### M6-02 · Formulario en el front
 
@@ -249,19 +249,29 @@ portfolio/
 #### M6-03 · Endpoint en la API
 
 - [ ] `POST /api/contact` con middleware de validación
-- [ ] Rate limit con express-rate-limit
+- [ ] Rate limit con express-rate-limit: 5 envíos cada 15 minutos por IP en `POST /api/contact`
+- [ ] Contra spam: tope global de 50 envíos por día, para no agotar la cuota de Gmail; rechazar con aviso los mensajes con más de 3 enlaces; no mandar copia ni confirmación al remitente, así el formulario no sirve para enviar correo a terceros
 - [ ] Helmet y manejador de errores centralizado
+- [ ] Honeypot: si `website` llega con texto, responder éxito sin enviar
+- [ ] Cuerpo solo JSON y con límite de tamaño (`express.json({ limit: '10kb' })`)
+- [ ] Errores genéricos hacia afuera, sin trazas ni detalles del SMTP
 
 #### M6-04 · Servicio de email
 
-- [ ] `mail.service.ts` con Nodemailer (SMTP) o Resend
+- [ ] `mail.service.ts` con Nodemailer por SMTP de Gmail (puerto 465, TLS, contraseña de aplicación)
 - [ ] Plantilla simple del mensaje, con `reply-to` del remitente
-- [ ] Credenciales solo en variables de entorno
+- [ ] Credenciales solo en variables de entorno, validadas con Zod y sumadas a `.env.example`
+- [ ] Contra inyección: `from` y `to` fijos desde el entorno; `replyTo` como objeto `{ name, address }`, nunca un texto armado; solo `text`, sin `html`; nunca pasar `req.body` entero; `disableFileAccess` y `disableUrlAccess`
+- [ ] No registrar credenciales ni el contenido de los mensajes; `npm audit` al sumar Nodemailer
+- [ ] Cuenta de Gmail dedicada solo al envío: la contraseña de aplicación da acceso a todo el correo de la cuenta
+- [ ] Tiempos límite en la conexión SMTP, para que los pedidos no se acumulen si Gmail no responde
+- [ ] Asunto con el prefijo `[Portfolio]`, para reconocer los mensajes del formulario y tratar sus enlaces con cuidado
 
 #### M6-05 · Tests de la API
 
 - [ ] Vitest + Supertest: caso válido, datos inválidos y rate limit
 - [ ] Mock del servicio de email
+- [ ] Casos de inyección: saltos de línea en nombre y email, listas de direcciones, claves extra (`bcc`, `attachments`), honeypot y cuerpo demasiado grande
 
 #### M6-06 · Vías alternativas
 
@@ -304,6 +314,7 @@ portfolio/
 #### M8-01 · Docker
 
 - [ ] Dockerfile multi-stage para la API y `.dockerignore`
+- [ ] La imagen corre con un usuario sin privilegios y `.env` queda afuera (`.dockerignore`)
 - [ ] `docker-compose.yml` para desarrollo (API + Mailpit para probar emails)
 
 #### M8-02 · Integración continua
@@ -320,18 +331,26 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 - [ ] Reescritura a `index.html` para que `/projects/:slug` abra también al entrar directo o al compartir el link
 - [ ] Variable `VITE_API_URL` por entorno
 - [ ] Preview automática por PR
+- [ ] Cabeceras de seguridad en el hosting (Helmet solo cubre la API): CSP, HSTS, `X-Content-Type-Options: nosniff` y `Referrer-Policy`
+- [ ] La CSP permite la URL de la API (`connect-src`), las imágenes `data:` del grano y los `iframe` del propio sitio (visor de PDF); probar que no rompa estilos ni animaciones
 
 #### M8-04 · Deploy de la API
 
 - [ ] Render, Railway o Fly.io usando la imagen Docker (o un VPS)
 - [ ] Secrets configurados en la plataforma
+- [ ] `NODE_ENV=production`, para que Express no muestre trazas de error
 - [ ] Healthcheck sobre `/api/health`
+- [ ] Contra spam: configurar `trust proxy` con la cantidad exacta de proxies de la plataforma, para que el rate limit vea la IP real y no se pueda falsear con `X-Forwarded-For`
+- [ ] Contra spam: correr una sola instancia, porque los contadores del rate limit viven en memoria; probar el límite ya desplegado
+- [ ] Si igual llega spam, sumar Cloudflare Turnstile al formulario
 
 #### M8-05 · Dominio
 
 - [ ] `devledesmabertalot.com` apuntando al front
 - [ ] `api.devledesmabertalot.com` apuntando a la API
 - [ ] HTTPS activo y CORS actualizado con el dominio final
+- [ ] Si el dominio no envía correo, SPF `-all` y DMARC `reject`, para que no se pueda suplantar
+- [ ] Verificación en dos pasos y renovación automática en el registrador
 
 #### M8-06 · Monitoreo y documentación
 
