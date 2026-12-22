@@ -5,8 +5,12 @@
   },
   "row": {
     "skillsLabel": "Tecnologías",
+    "view": "Ampliar el certificado de {{title}}",
     "credential": "Ver credencial",
     "credentialLabel": "Ver credencial de {{title}} (se abre en otra pestaña)"
+  },
+  "viewer": {
+    "openPdf": "Abrir el PDF en otra pestaña"
   },
   "status": {
     "all_one": "Se muestra {{shown}} de {{count}} certificado",

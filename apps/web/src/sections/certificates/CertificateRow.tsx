@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/Badge';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -7,6 +8,7 @@ import { useLocalized } from '@/hooks/i18n/useLocalized';
 import { formatYearMonth, parseYearMonth } from '@/lib/format/yearMonth';
 import { skillName } from '@/lib/stack/skillName';
 import { CertificateThumbnail } from '@/sections/certificates/CertificateThumbnail';
+import { CertificateViewer } from '@/sections/certificates/CertificateViewer';
 import type { Certificate } from '@/types/certificates';
 
 interface CertificateRowProps {
@@ -17,11 +19,18 @@ export function CertificateRow({ certificate }: Readonly<CertificateRowProps>) {
   const { t } = useTranslation('certificates');
   const language = useLanguage();
   const title = useLocalized()(certificate.title);
+  const [viewing, setViewing] = useState(false);
   const { issuer, date, file, skills, credentialUrl } = certificate;
 
   return (
     <article className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4">
-      <CertificateThumbnail file={file} />
+      <CertificateThumbnail
+        file={file}
+        label={t('row.view', { title })}
+        onOpen={() => {
+          setViewing(true);
+        }}
+      />
       <div className="min-w-0 flex-[1_1_8rem]">
         <h3 className="text-sm leading-snug font-semibold text-pretty wrap-anywhere text-ink sm:text-base">
           {title}
@@ -55,6 +64,14 @@ export function CertificateRow({ certificate }: Readonly<CertificateRowProps>) {
         >
           <ExternalLink size={18} aria-hidden />
         </ButtonLink>
+      )}
+      {viewing && (
+        <CertificateViewer
+          certificate={certificate}
+          onClose={() => {
+            setViewing(false);
+          }}
+        />
       )}
     </article>
   );
