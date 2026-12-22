@@ -39,5 +39,13 @@
     "rateLimit": "Enviaste varios mensajes seguidos. Esperá unos minutos y volvé a probar.",
     "dailyLimit": "Hoy se alcanzó el máximo de mensajes. Probá mañana o escribime por email.",
     "server": "No se pudo enviar el mensaje. Probá de nuevo más tarde o escribime por email."
+  },
+  "links": {
+    "label": "Otras formas de contacto",
+    "linkedin": "LinkedIn (se abre en otra pestaña)",
+    "copy": "Copiar email",
+    "copied": "Copiado",
+    "copiedStatus": "Email copiado.",
+    "copyFailed": "No se pudo copiar. La dirección quedó seleccionada para que la copies vos."
   }
 }

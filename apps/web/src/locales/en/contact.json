@@ -39,5 +39,13 @@
     "rateLimit": "You sent several messages in a row. Wait a few minutes and try again.",
     "dailyLimit": "Today's message limit was reached. Try again tomorrow or email me.",
     "server": "The message couldn't be sent. Try again later or email me."
+  },
+  "links": {
+    "label": "Other ways to get in touch",
+    "linkedin": "LinkedIn (opens in a new tab)",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "copiedStatus": "Email copied.",
+    "copyFailed": "Couldn't copy it. The address is selected so you can copy it yourself."
   }
 }
