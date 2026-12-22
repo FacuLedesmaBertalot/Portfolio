@@ -63,6 +63,21 @@ describe('POST /api/contact con datos inválidos', () => {
     expect(context.sendMail).not.toHaveBeenCalled();
   });
 
+  it('distingue un campo vacío de uno corto', async () => {
+    const response = await request(context.app)
+      .post(CONTACT_PATH)
+      .send({ name: '', email: '  ', message: '' });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toMatchObject({
+      fields: {
+        name: 'errors.name.required',
+        email: 'errors.email.required',
+        message: 'errors.message.required',
+      },
+    });
+  });
+
   it('rechaza un mensaje con más de 3 enlaces', async () => {
     const links = 'https://a.com https://b.com https://c.com https://d.com';
     const response = await request(context.app)

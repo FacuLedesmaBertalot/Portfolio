@@ -16,6 +16,7 @@ const countLinks = (value: string) => value.match(LINK)?.length ?? 0;
 const name = z
   .string({ error: 'errors.name.required' })
   .trim()
+  .min(1, { error: 'errors.name.required' })
   .min(CONTACT_LIMITS.name.min, { error: 'errors.name.tooShort' })
   .max(CONTACT_LIMITS.name.max, { error: 'errors.name.tooLong' })
   .refine((value) => !FORBIDDEN_IN_LINE.test(value), { error: 'errors.name.invalid' });
@@ -23,12 +24,14 @@ const name = z
 const email = z
   .string({ error: 'errors.email.required' })
   .trim()
+  .min(1, { error: 'errors.email.required' })
   .max(CONTACT_LIMITS.email.max, { error: 'errors.email.invalid' })
   .pipe(z.email({ error: 'errors.email.invalid' }));
 
 const message = z
   .string({ error: 'errors.message.required' })
   .trim()
+  .min(1, { error: 'errors.message.required' })
   .min(CONTACT_LIMITS.message.min, { error: 'errors.message.tooShort' })
   .max(CONTACT_LIMITS.message.max, { error: 'errors.message.tooLong' })
   .refine((value) => !FORBIDDEN_IN_TEXT.test(value), { error: 'errors.message.invalid' })
