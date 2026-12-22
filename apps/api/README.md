@@ -16,6 +16,7 @@ Desde la raíz del monorepo (`npm run dev` levanta web y api juntas; `npm run li
 - `npm run start -w apps/api`: corre el build (`node dist/index.js`).
 - `npm run lint -w apps/api`: ESLint (configuración compartida en `eslint.config.mjs`, en la raíz).
 - `npm run typecheck -w apps/api`: solo TypeScript.
+- `npm run test -w apps/api`: Vitest + Supertest, una sola corrida (`test:watch` queda escuchando cambios). Los tests viven junto al código (`*.test.ts`) y `src/test/` tiene la app de prueba con el envío de correo falso.
 
 ## Estructura
 
