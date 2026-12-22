@@ -269,9 +269,9 @@ portfolio/
 
 #### M6-05 · Tests de la API
 
-- [ ] Vitest + Supertest: caso válido, datos inválidos y rate limit
-- [ ] Mock del servicio de email
-- [ ] Casos de inyección: saltos de línea en nombre y email, listas de direcciones, claves extra (`bcc`, `attachments`), honeypot y cuerpo demasiado grande
+- [x] Vitest + Supertest: caso válido, datos inválidos y rate limit
+- [x] Mock del servicio de email
+- [x] Casos de inyección: saltos de línea en nombre y email, listas de direcciones, claves extra (`bcc`, `attachments`), honeypot y cuerpo demasiado grande
 
 #### M6-06 · Vías alternativas
 
