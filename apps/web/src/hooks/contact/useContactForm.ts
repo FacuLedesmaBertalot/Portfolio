@@ -1,21 +1,23 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { contactSchema, type ContactInput, type ContactMessage } from '@portfolio/shared';
 import { useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useForm, type UseFormSetError } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { failureReason, translateFieldError, type FailureReason } from '@/lib/contact/formMessages';
 import { sendContact, type SendContactResult } from '@/lib/contact/sendContact';
 
 export type ContactStatus =
-  { kind: 'idle' } | { kind: 'sent' } | { kind: 'failed'; reason: FailureReason };
+  | { kind: 'idle' }
+  | { kind: 'sent'; email: string; message: string }
+  | { kind: 'failed'; reason: FailureReason };
 
 const IDLE: ContactStatus = { kind: 'idle' };
-const SENT: ContactStatus = { kind: 'sent' };
 
 const fieldNames = [
+  'message',
   'name',
   'email',
-  'message',
 ] as const satisfies readonly (keyof ContactMessage)[];
 
 function showServerFields(
@@ -40,6 +42,7 @@ export function useContactForm() {
     handleSubmit,
     reset,
     setError,
+    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
@@ -52,7 +55,7 @@ export function useContactForm() {
     const result = await sendContact(values);
     if (result.ok) {
       reset();
-      setStatus(SENT);
+      setStatus({ kind: 'sent', email: values.email, message: values.message });
       return;
     }
     if (!showServerFields(setError, result.fields)) {
@@ -60,8 +63,17 @@ export function useContactForm() {
     }
   });
 
+  const writeAgain = () => {
+    flushSync(() => {
+      setStatus(IDLE);
+    });
+    setFocus('message');
+  };
+
   const fieldError = (field: keyof ContactMessage) =>
     translateFieldError(t, field, errors[field]?.message);
 
-  return { register, submit, fieldError, status, isSending: isSubmitting };
+  return { register, submit, fieldError, status, writeAgain, isSending: isSubmitting };
 }
+
+export type ContactFormState = ReturnType<typeof useContactForm>;

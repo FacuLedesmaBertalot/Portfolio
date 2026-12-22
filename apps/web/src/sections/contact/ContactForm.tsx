@@ -1,71 +1,69 @@
-import { Loader2, Send } from 'lucide-react';
+import { CircleAlert, LoaderCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
-import { FormField } from '@/components/ui/FormField';
-import { useContactForm } from '@/hooks/contact/useContactForm';
-import { fieldClasses } from '@/lib/ui/fieldStyles';
-import { ContactStatus } from '@/sections/contact/ContactStatus';
+import type { ContactFormState } from '@/hooks/contact/useContactForm';
+import { cx } from '@/lib/ui/cx';
+import { AddressFields, MessageField } from '@/sections/contact/ContactFields';
+import { Postcard } from '@/sections/contact/Postcard';
 
-export function ContactForm() {
+function SubmitRow({
+  status,
+  isSending,
+}: Readonly<Pick<ContactFormState, 'status' | 'isSending'>>) {
   const { t } = useTranslation('contact');
-  const { register, submit, fieldError, status, isSending } = useContactForm();
+
+  return (
+    <>
+      <Button type="submit" disabled={isSending} className="min-w-42 shrink-0">
+        {isSending && (
+          <LoaderCircle
+            aria-hidden="true"
+            className="size-4 animate-spin [animation-duration:700ms]"
+          />
+        )}
+        {isSending ? t('form.sending') : t('form.submit')}
+      </Button>
+      {status.kind === 'failed' ? (
+        <p role="alert" className="flex items-start gap-2 text-sm text-accent">
+          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          {t(`failure.${status.reason}`)}
+        </p>
+      ) : (
+        <p className="text-sm text-ink-muted">{t('form.hint')}</p>
+      )}
+    </>
+  );
+}
+
+interface ContactFormProps {
+  form: ContactFormState;
+  hidden: boolean;
+}
+
+export function ContactForm({ form, hidden }: Readonly<ContactFormProps>) {
+  const { t } = useTranslation('contact');
+  const { register, submit, fieldError, status, isSending } = form;
 
   return (
     <form
       aria-label={t('form.label')}
       noValidate
+      inert={hidden}
       onSubmit={(event) => {
         void submit(event);
       }}
-      className="flex flex-col gap-5 rounded-lg bg-surface p-6 shadow-raised md:p-8"
+      className={cx('min-w-0 [grid-area:1/1]', hidden && 'invisible max-sm:hidden')}
     >
-      <FormField id="contact-name" label={t('form.name')} error={fieldError('name')}>
-        {(aria) => (
-          <input
-            {...aria}
-            {...register('name')}
-            type="text"
-            autoComplete="name"
-            required
-            className={fieldClasses}
-          />
-        )}
-      </FormField>
-      <FormField id="contact-email" label={t('form.email')} error={fieldError('email')}>
-        {(aria) => (
-          <input
-            {...aria}
-            {...register('email')}
-            type="email"
-            autoComplete="email"
-            required
-            className={fieldClasses}
-          />
-        )}
-      </FormField>
-      <FormField id="contact-message" label={t('form.message')} error={fieldError('message')}>
-        {(aria) => (
-          <textarea
-            {...aria}
-            {...register('message')}
-            rows={6}
-            required
-            className={`${fieldClasses} resize-y`}
-          />
-        )}
-      </FormField>
-      <div aria-hidden="true" className="absolute -left-2500 h-0 w-0 overflow-hidden">
-        <input {...register('website')} type="text" tabIndex={-1} autoComplete="off" />
-      </div>
-      <Button type="submit" disabled={isSending} className="self-start">
-        {isSending ? (
-          <Loader2 aria-hidden="true" className="size-4 animate-spin" />
-        ) : (
-          <Send aria-hidden="true" className="size-4" />
-        )}
-        {isSending ? t('form.sending') : t('form.submit')}
-      </Button>
-      <ContactStatus status={status} />
+      <Postcard
+        heading={
+          <p className="font-display text-2xl font-semibold text-balance text-ink">
+            {t('greeting')}
+          </p>
+        }
+        message={<MessageField register={register} fieldError={fieldError} />}
+        address={<AddressFields register={register} fieldError={fieldError} />}
+        footer={<SubmitRow status={status} isSending={isSending} />}
+      />
     </form>
   );
 }

@@ -1,40 +1,43 @@
 {
-  "intro": "¿Tenés un proyecto en mente, una oportunidad o querés charlar? Escribime y te respondo por correo.",
+  "greeting": "Hola, Facundo:",
   "form": {
     "label": "Formulario de contacto",
-    "name": "Nombre",
-    "email": "Email",
-    "message": "Mensaje",
+    "message": "Tu mensaje",
+    "name": "Tu nombre",
+    "email": "Tu email",
     "submit": "Enviar mensaje",
-    "sending": "Enviando…"
+    "sending": "Enviando…",
+    "hint": "Te respondo por correo."
   },
   "errors": {
     "generic": "Revisá este campo.",
     "name": {
       "required": "Escribí tu nombre.",
-      "tooShort": "El nombre debe tener al menos {{min}} caracteres.",
-      "tooLong": "El nombre no puede tener más de {{max}} caracteres.",
-      "invalid": "El nombre tiene caracteres que no se pueden usar."
+      "tooShort": "Usá al menos {{min}} caracteres.",
+      "tooLong": "Usá hasta {{max}} caracteres.",
+      "invalid": "Caracteres no permitidos."
     },
     "email": {
       "required": "Escribí tu email.",
-      "invalid": "Revisá el email: no parece válido."
+      "invalid": "El email no parece válido."
     },
     "message": {
       "required": "Escribí tu mensaje.",
-      "tooShort": "El mensaje debe tener al menos {{min}} caracteres.",
-      "tooLong": "El mensaje no puede tener más de {{max}} caracteres.",
-      "invalid": "El mensaje tiene caracteres que no se pueden usar.",
-      "tooManyLinks": "El mensaje puede tener hasta {{links}} enlaces."
+      "tooShort": "Usá al menos {{min}} caracteres.",
+      "tooLong": "Usá hasta {{max}} caracteres.",
+      "invalid": "Caracteres no permitidos.",
+      "tooManyLinks": "Podés incluir hasta {{links}} enlaces."
     }
   },
-  "status": {
-    "sent": "¡Mensaje enviado! Gracias por escribirme: te respondo al email que dejaste.",
-    "failure": {
-      "network": "No pudimos conectar con el servidor. Revisá tu conexión y probá de nuevo.",
-      "rateLimit": "Enviaste varios mensajes seguidos. Esperá unos minutos y volvé a probar.",
-      "dailyLimit": "Hoy se alcanzó el máximo de mensajes. Probá mañana o escribime por email.",
-      "server": "No se pudo enviar el mensaje. Probá de nuevo más tarde o escribime por email."
-    }
+  "sent": {
+    "title": "Mensaje enviado",
+    "reply": "Te respondo a {{email}}.",
+    "again": "Escribir otro mensaje"
+  },
+  "failure": {
+    "network": "No pudimos conectar con el servidor. Revisá tu conexión y probá de nuevo.",
+    "rateLimit": "Enviaste varios mensajes seguidos. Esperá unos minutos y volvé a probar.",
+    "dailyLimit": "Hoy se alcanzó el máximo de mensajes. Probá mañana o escribime por email.",
+    "server": "No se pudo enviar el mensaje. Probá de nuevo más tarde o escribime por email."
   }
 }

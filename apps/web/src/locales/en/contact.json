@@ -1,40 +1,43 @@
 {
-  "intro": "Have a project in mind, an opportunity, or just want to chat? Write to me and I'll reply by email.",
+  "greeting": "Hi Facundo,",
   "form": {
     "label": "Contact form",
-    "name": "Name",
-    "email": "Email",
-    "message": "Message",
+    "message": "Your message",
+    "name": "Your name",
+    "email": "Your email",
     "submit": "Send message",
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "hint": "I'll reply by email."
   },
   "errors": {
     "generic": "Check this field.",
     "name": {
       "required": "Enter your name.",
-      "tooShort": "The name must be at least {{min}} characters long.",
-      "tooLong": "The name can't be longer than {{max}} characters.",
-      "invalid": "The name has characters that can't be used."
+      "tooShort": "Use at least {{min}} characters.",
+      "tooLong": "Use up to {{max}} characters.",
+      "invalid": "Characters not allowed."
     },
     "email": {
       "required": "Enter your email.",
-      "invalid": "Check the email: it doesn't look valid."
+      "invalid": "Enter a valid email."
     },
     "message": {
       "required": "Enter your message.",
-      "tooShort": "The message must be at least {{min}} characters long.",
-      "tooLong": "The message can't be longer than {{max}} characters.",
-      "invalid": "The message has characters that can't be used.",
-      "tooManyLinks": "The message can have up to {{links}} links."
+      "tooShort": "Use at least {{min}} characters.",
+      "tooLong": "Use up to {{max}} characters.",
+      "invalid": "Characters not allowed.",
+      "tooManyLinks": "You can include up to {{links}} links."
     }
   },
-  "status": {
-    "sent": "Message sent! Thanks for writing: I'll reply to the email you left.",
-    "failure": {
-      "network": "Couldn't reach the server. Check your connection and try again.",
-      "rateLimit": "You sent several messages in a row. Wait a few minutes and try again.",
-      "dailyLimit": "Today's message limit was reached. Try again tomorrow or email me.",
-      "server": "The message couldn't be sent. Try again later or email me."
-    }
+  "sent": {
+    "title": "Message sent",
+    "reply": "I'll reply to {{email}}.",
+    "again": "Write another message"
+  },
+  "failure": {
+    "network": "Couldn't reach the server. Check your connection and try again.",
+    "rateLimit": "You sent several messages in a row. Wait a few minutes and try again.",
+    "dailyLimit": "Today's message limit was reached. Try again tomorrow or email me.",
+    "server": "The message couldn't be sent. Try again later or email me."
   }
 }

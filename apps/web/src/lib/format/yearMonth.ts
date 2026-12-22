@@ -1,6 +1,6 @@
 import type { YearMonth } from '@/data/about/background';
 
-const LOCALES = { es: 'es-AR', en: 'en-US' } as const;
+export const LOCALES = { es: 'es-AR', en: 'en-US' } as const;
 
 export function parseYearMonth(date: `${number}-${number}`): YearMonth {
   const [year, month] = date.split('-').map(Number);
