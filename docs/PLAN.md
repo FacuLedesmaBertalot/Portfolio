@@ -489,9 +489,9 @@ Orden de lo que falta: M11-02, M11-04 y M11-03. M11-04 no depende de nada y deja
 
 #### M11-04 · Fondo del detalle
 
-- [ ] Usar la escena de Minas Tirith de M3-03 como fondo fijo del detalle, detrás de la página
-- [ ] Un `SceneStage` con un solo lugar, sin relevo
-- [ ] Parallax del cursor y movimiento reducido respetados; el contenido nunca se mueve
+- [x] Usar la escena de Minas Tirith de M3-03 como fondo fijo del detalle, detrás de la página: en escritorio la escena se ve nítida a pantalla completa, con el texto en un panel sólido a la izquierda y la captura flotando a la derecha; en celular, una franja alta arriba que se funde con el fondo (`ProjectVeil`, `CITY_STRIP_TALL`)
+- [x] Un `SceneStage` con un solo lugar, sin relevo: `SceneStage` recibe los lugares por prop y el detalle usa `detailPlaces`
+- [x] ~~Parallax del cursor y movimiento reducido respetados; el contenido nunca se mueve~~ Descartado: la escena queda quieta, igual que Proyectos en el home; el contenido nunca se mueve
 
 #### M11-05 · Título e imagen para compartir (opcional)
 

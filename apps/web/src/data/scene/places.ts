@@ -16,6 +16,10 @@ export const scenePlaces = [
   { id: 'shire', section: 'contact', frame: 'stage', covers: true },
 ] as const satisfies readonly ScenePlaceEntry[];
 
+export const detailPlaces = [
+  { id: 'minas-tirith', section: 'project', frame: 'stage' },
+] as const satisfies readonly ScenePlaceEntry[];
+
 export type ScenePlaceId = (typeof scenePlaces)[number]['id'];
 export type CameraMove = 'pull-back' | 'fly-in';
 export const CAMERA_MOVE: CameraMove = 'pull-back';

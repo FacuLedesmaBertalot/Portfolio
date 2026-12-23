@@ -6,9 +6,9 @@ import { CityDefs } from '@/sections/projects/scene/CityDefs';
 import { CityStage } from '@/sections/projects/scene/CityStage';
 import { CITY_STRIP } from '@/sections/projects/scene/cityStrip';
 
-export function CityBackdrop() {
+export function CityBackdrop({ strip = CITY_STRIP }: Readonly<{ strip?: string }>) {
   return (
-    <div className={cx('absolute inset-0', CITY_STRIP)}>
+    <div className={cx('absolute inset-0', strip)}>
       <CityDefs />
       <div
         {...relayBackdrop}

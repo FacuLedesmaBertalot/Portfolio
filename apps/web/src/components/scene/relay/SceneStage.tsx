@@ -5,8 +5,6 @@ import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion'
 import { useSceneRelay } from '@/hooks/motion/useSceneRelay';
 import { SceneStageContext, type SceneStageValue } from '@/hooks/scene/sceneStageContext';
 
-const places: readonly ScenePlaceEntry[] = scenePlaces;
-
 function frameClass(frame: PlaceFrame): string {
   switch (frame) {
     case 'section':
@@ -16,7 +14,12 @@ function frameClass(frame: PlaceFrame): string {
   }
 }
 
-export function SceneStage({ children }: Readonly<{ children: ReactNode }>) {
+interface SceneStageProps {
+  children: ReactNode;
+  places?: readonly ScenePlaceEntry[];
+}
+
+export function SceneStage({ children, places = scenePlaces }: Readonly<SceneStageProps>) {
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
   const reduced = usePrefersReducedMotion();
   const pageVisible = usePageVisible();
