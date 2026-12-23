@@ -263,7 +263,7 @@ portfolio/
 - [x] Credenciales solo en variables de entorno, validadas con Zod y sumadas a `.env.example`
 - [x] Contra inyección: `from` y `to` fijos desde el entorno; `replyTo` como objeto `{ name, address }`, nunca un texto armado; solo `text`, sin `html`; nunca pasar `req.body` entero; `disableFileAccess` y `disableUrlAccess`
 - [x] No registrar credenciales ni el contenido de los mensajes; `npm audit` al sumar Nodemailer
-- [ ] Cuenta de Gmail dedicada solo al envío: la contraseña de aplicación da acceso a todo el correo de la cuenta
+- [ ] Cuenta de Gmail dedicada solo al envío: la contraseña de aplicación da acceso a todo el correo de la cuenta. Paso manual que va antes de M8-04: sin ella no se puede probar el envío real de punta a punta
 - [x] Tiempos límite en la conexión SMTP, para que los pedidos no se acumulen si Gmail no responde
 - [x] Asunto con el prefijo `[Portfolio]`, para reconocer los mensajes del formulario y tratar sus enlaces con cuidado
 
@@ -292,6 +292,7 @@ portfolio/
 
 - [ ] Title y meta description
 - [ ] Open Graph con imagen para compartir en LinkedIn
+- [ ] Prerender del build (no opcional): hoy `index.html` solo tiene `<title>Portfolio</title>` y los crawlers de LinkedIn y Google no ejecutan JavaScript, así que el Open Graph tiene que estar en el HTML estático. Se arma junto con M9-06
 - [ ] Favicon, `sitemap.xml` y `robots.txt`
 
 #### M7-02 · Accesibilidad
@@ -308,6 +309,7 @@ portfolio/
 
 #### M7-04 · Tests del front
 
+- [ ] Infraestructura: instalar Vitest, Testing Library y jsdom en `apps/web` y sumar su script `test` (hoy solo la API tiene tests). Se hace antes que el resto, junto con el primer test (M10-04), y desde ahí cada feature nueva suma los suyos
 - [ ] Vitest + Testing Library en `ContactForm` y en los filtros
 - [ ] Test de render de cada sección
 
@@ -373,7 +375,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 #### M9-01 · Configuración base de i18n
 
 - [x] Instalar `i18next`, `react-i18next` e `i18next-browser-languagedetector`
-- [ ] Crear `src/locales/es/*.json` y `src/locales/en/*.json`, un namespace por sección (common, hero, about, stack, projects, certificates, contact)
+- [x] Crear `src/locales/es/*.json` y `src/locales/en/*.json`, un namespace por sección (common, nav, hero, about, stack, projects, certificates, contact)
 - [x] Tipar las claves (declaración de módulo de i18next) para que TypeScript marque las claves inexistentes
 - [x] Actualizar `<html lang>` cuando cambia el idioma
 
@@ -393,20 +395,21 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 #### M9-04 · Contenido traducible
 
 - [x] Tipo `Localized<T> = { es: T; en: T }` en `packages/shared`
-- [ ] Usarlo en `Project`, `Certificate` y `Skill` (títulos y descripciones)
+- [x] Usarlo en `Project`, `Certificate` y `Skill` (títulos y descripciones): `Skill` conserva `name` como texto simple, porque son nombres propios; lo traducible es la etiqueta y la nota de cada grupo (`SkillSection`)
 - [x] Helper `useLocalized()` que devuelve el texto según el idioma activo
 - [ ] Traducir descripciones de proyectos y bio
 
 #### M9-05 · Fechas, CV, formulario y emails
 
-- [ ] `Intl.DateTimeFormat` con el idioma activo (`es-AR` / `en-US`)
-- [ ] El botón de CV descarga la versión del idioma elegido
-- [ ] Mensajes de error de Zod traducidos en el formulario
+- [x] `Intl.DateTimeFormat` con el idioma activo (`es-AR` / `en-US`), en `lib/format/` (desde M4-03)
+- [x] El botón de CV descarga la versión del idioma elegido (hecho en M5-02)
+- [x] Mensajes de error de Zod traducidos en el formulario (claves de i18n desde M6-01, traducidas con `translateFieldError`)
 - [ ] La API recibe el idioma y responde en ese idioma
 
 #### M9-06 · SEO multilenguaje
 
-- [ ] Rutas `/es` y `/en` (con redirección según idioma detectado)
+- [ ] Rutas `/es` y `/en` (con redirección según idioma detectado). Se hace antes de M7: cambia los links de sección, `useHomeScroll`, `homeMemory` y el detalle, y también lo que miden y testean M7-01, M7-04 y Lighthouse. Hasta entonces, los links del detalle se arman con un solo helper para que la migración sea barata
+- [ ] Prerender de `/es`, `/en` y las rutas de proyecto en el build: los crawlers no ejecutan JavaScript y, sin esto, `hreflang`, `og:locale` y el Open Graph no se verían (mismo mecanismo que M7-01)
 - [ ] Etiquetas `hreflang` y `og:locale` por idioma
 - [ ] Title y meta description traducidos
 - [ ] `sitemap.xml` con ambas versiones
@@ -445,6 +448,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M10-04 · Tests y accesibilidad del stack
 
+- [ ] Infraestructura de tests del front (primer ítem de M7-04), porque este es el primer test de `apps/web`
 - [ ] Test: se renderizan los 6 grupos y ninguno queda vacío
 - [ ] Test: una skill con `learning: true` aparece solo en Aprendiendo
 - [ ] Revisar contraste en modo claro y oscuro, y lectura con lector de pantalla
@@ -467,6 +471,8 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 - [x] "Volver a proyectos" regresa al home en `#projects`, con el scroll en su lugar
 - [x] La navbar y el footer funcionan en el detalle: los links de sección llevan al home
 
+Orden de lo que falta: M11-02, M11-04 y M11-03. M11-04 no depende de nada y deja la página terminada; M11-03 necesita una decisión sobre los datos.
+
 #### M11-02 · Contenido del detalle
 
 - [ ] Ampliar `Project` con campos opcionales `Localized`: `overview` (de qué trata), `implementation`, `deployment`, `challenges` y `learnings`
@@ -476,6 +482,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M11-03 · Galería de capturas
 
+- [ ] Decidir los datos: hoy cada proyecto tiene una sola captura (`image`). Si la galería lleva varias, `Project` pasa a una lista de capturas y hay que sacarlas; si no, arranca con una sola
 - [ ] Miniaturas de las capturas de M3-05, con su `alt` en cada imagen
 - [ ] Ampliar una captura con navegación por teclado y cierre con Esc
 - [ ] Imágenes con lazy loading y proporción fija
@@ -489,22 +496,22 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 #### M11-05 · Título e imagen para compartir (opcional)
 
 - [ ] Título, descripción y Open Graph propios por proyecto
-- [ ] Prerender de `/projects/:slug` en el build, porque los crawlers no ejecutan JavaScript
+- [ ] Prerender de `/projects/:slug` en el build, porque los crawlers no ejecutan JavaScript (la infraestructura de prerender ya se arma en M7-01 y M9-06; acá solo se suman estas rutas)
 - [ ] Sumar las rutas al `sitemap.xml` (M7-01 y M9-06)
 
 ## 9. Roadmap
 
-| Semana | Módulos               | Resultado                                                             |
-| ------ | --------------------- | --------------------------------------------------------------------- |
-| 1      | M0 + M8-02            | Monorepo, front y API corriendo en local, CI básico en verde          |
-| 2      | M1 + M9-01 + M9-02    | Diseño definido, componentes base, navbar, modo oscuro, i18n base     |
-| 3      | M2 + M10 + M5         | Hero, Sobre mí, stack técnico y CV descargable (solo en local)        |
-| 4      | M3 + M11              | Proyectos con filtros en el home y una página de detalle por cada uno |
-| 5      | M4                    | Sección de certificados con visor                                     |
-| 6      | M6                    | Formulario de contacto funcionando de punta a punta                   |
-| 7      | M7                    | SEO, accesibilidad, performance y tests                               |
-| 8      | M9-03 a M9-07         | Sitio completo en los dos idiomas                                     |
-| 9      | M8-01 y M8-03 a M8-06 | Todo publicado de una vez: front, API en Docker y dominio final       |
+| Semana | Módulos                | Resultado                                                                                                           |
+| ------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| 1      | M0 + M8-02             | Monorepo, front y API corriendo en local, CI básico en verde                                                        |
+| 2      | M1 + M9-01 + M9-02     | Diseño definido, componentes base, navbar, modo oscuro, i18n base                                                   |
+| 3      | M2 + M10 + M5          | Hero, Sobre mí, stack técnico y CV descargable (solo en local)                                                      |
+| 4      | M3 + M11               | Proyectos con filtros en el home y una página de detalle por cada uno (M11-02 a M11-04 pendientes)                  |
+| 5      | M4                     | Sección de certificados con visor                                                                                   |
+| 6      | M6                     | Formulario de contacto funcionando de punta a punta                                                                 |
+| 7      | M9-03 a M9-07 + M10-04 | Sitio completo en los dos idiomas, rutas `/es` y `/en`, y tests del stack con la infraestructura de tests del front |
+| 8      | M7                     | SEO (con prerender), accesibilidad, performance y tests                                                             |
+| 9      | M8-01 y M8-03 a M8-06  | Todo publicado de una vez: front, API en Docker y dominio final                                                     |
 
 **Prioridades:**
 
