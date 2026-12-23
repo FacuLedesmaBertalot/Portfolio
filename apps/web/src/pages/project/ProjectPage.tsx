@@ -17,15 +17,13 @@ export function ProjectPage() {
 
   return (
     <main id="main" className="flex-1 py-10 md:py-16">
-      <Container>
-        <div className="max-w-2xl space-y-6">
-          <BackToProjects />
-          {project ? (
-            <ProjectOverview project={project} />
-          ) : (
-            <h1 className="text-3xl font-semibold text-ink">{t('detail.notFound')}</h1>
-          )}
-        </div>
+      <Container className="space-y-8">
+        <BackToProjects />
+        {project ? (
+          <ProjectOverview project={project} />
+        ) : (
+          <h1 className="text-3xl font-semibold text-ink">{t('detail.notFound')}</h1>
+        )}
       </Container>
     </main>
   );

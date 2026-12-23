@@ -44,6 +44,13 @@
     "view": "View details",
     "viewLabel": "View details of {{title}}",
     "back": "Back to projects",
-    "notFound": "I could not find that project."
+    "notFound": "I could not find that project.",
+    "topics": {
+      "overview": "What it is about",
+      "implementation": "How it was built",
+      "deployment": "How it was deployed",
+      "challenges": "Challenges",
+      "learnings": "What I learned"
+    }
   }
 }

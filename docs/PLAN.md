@@ -160,7 +160,7 @@ portfolio/
 
 - [x] Tipo `Project` (id, slug, title, description, image, stack, repoUrl, demoUrl, featured, category, date)
 - [x] Archivo `data/projects/projects.ts` tipado
-- [x] Cargar 3 o 4 proyectos reales (por ejemplo NovaMarket)
+- [x] Cargar proyectos reales: son 9 (por ejemplo NovaMarket), con 3 destacados
 
 #### M3-02 · Tarjeta de proyecto
 
@@ -173,8 +173,8 @@ portfolio/
 
 - [x] Carrusel en forma de mazo, con flechas, arrastre y teclado
 - [x] Efecto de reparto de izquierda a derecha al entrar en pantalla (sin movimiento con movimiento reducido)
-- [x] Filtro por tecnología o categoría
-- [x] Destacados en el medio del mazo
+- [x] Filtro por tecnología o categoría: pestañas de categoría y una terminal (`TechTerminal`) donde se escribe la tecnología; avisa si está en el stack, si se está aprendiendo o si no aparece, y `ls` y `clear` listan y limpian
+- [x] Destacados en el medio del mazo: el orden es el del array de `data/projects/projects.ts`, de más viejo a más nuevo, y el campo `date` no se usa para ordenar
 - [x] Mensaje cuando un filtro no devuelve resultados
 - [x] Escena de Minas Tirith como lugar del relevo (`ScenePlace`), sin mover las tarjetas
 
@@ -455,7 +455,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M10-05 · Buscador de tecnologías en la terminal (opcional)
 
-- [ ] Buscar en la terminal las tecnologías que manejo (por ejemplo, NestJS); si no está, avisarlo
+- [ ] Buscar en la terminal las tecnologías que manejo (por ejemplo, NestJS); si no está, avisarlo. Nota: la terminal de Proyectos (M3-03) ya responde así; queda por decidir si Stack suma la suya
 - [ ] Sumarla a la sección sin reemplazar los grupos
 - [ ] Accesibilidad y textos en español e inglés
 
@@ -475,10 +475,10 @@ Orden de lo que falta: M11-02, M11-04 y M11-03. M11-04 no depende de nada y deja
 
 #### M11-02 · Contenido del detalle
 
-- [ ] Ampliar `Project` con campos opcionales `Localized`: `overview` (de qué trata), `implementation`, `deployment`, `challenges` y `learnings`
-- [ ] Cargar el detalle de los proyectos reales de M3-01
-- [ ] Página con un bloque por tema, sus links a código y demo, y los badges de tecnologías
-- [ ] Los bloques sin dato no se dibujan
+- [x] Ampliar `Project` con campos opcionales `Localized`: `overview` (de qué trata), `implementation`, `deployment`, `challenges` y `learnings` (tipo `ProjectTopic`; el orden de los bloques está en `data/projects/topics.ts`)
+- [x] Cargar el detalle de los proyectos reales de M3-01: son borradores de `overview`, `implementation` y, donde se pudo comprobar, `deployment`, uno por archivo en `data/projects/details/`; `challenges` y `learnings` quedan para escribirlos en primera persona
+- [x] Página con un bloque por tema, sus links a código y demo, y los badges de tecnologías
+- [x] Los bloques sin dato no se dibujan
 
 #### M11-03 · Galería de capturas
 

@@ -7,7 +7,12 @@ export interface ProjectImage {
   alt: Localized<string>;
 }
 
-export interface Project {
+export type ProjectTopic =
+  'overview' | 'implementation' | 'deployment' | 'challenges' | 'learnings';
+
+export type ProjectDetail = Partial<Record<ProjectTopic, Localized<string>>>;
+
+export interface Project extends ProjectDetail {
   id: string;
   slug: string;
   title: Localized<string>;

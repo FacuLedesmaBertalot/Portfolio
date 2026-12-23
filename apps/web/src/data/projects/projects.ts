@@ -1,3 +1,12 @@
+import { devTreeDetail } from '@/data/projects/details/devTree';
+import { devWebCampDetail } from '@/data/projects/details/devWebCamp';
+import { loanCalculatorDetail } from '@/data/projects/details/loanCalculator';
+import { novaMarketDetail } from '@/data/projects/details/novaMarket';
+import { regalRealtyDetail } from '@/data/projects/details/regalRealty';
+import { smgDetail } from '@/data/projects/details/smg';
+import { upTaskDetail } from '@/data/projects/details/upTask';
+import { veterinaryPatientsDetail } from '@/data/projects/details/veterinaryPatients';
+import { vitaeSaludDetail } from '@/data/projects/details/vitaeSalud';
 import type { Project } from '@/types/projects';
 
 const JAVASCRIPT = 'JavaScript';
@@ -29,6 +38,7 @@ export const projects: readonly Project[] = [
     featured: false,
     category: 'frontend',
     date: '2025-08',
+    ...regalRealtyDetail,
   },
   {
     id: 'devwebcamp',
@@ -54,6 +64,7 @@ export const projects: readonly Project[] = [
     featured: false,
     category: 'fullstack',
     date: '2026-02',
+    ...devWebCampDetail,
   },
   {
     id: 'cotizador-prestamos',
@@ -76,6 +87,7 @@ export const projects: readonly Project[] = [
     featured: false,
     category: 'frontend',
     date: '2026-03',
+    ...loanCalculatorDetail,
   },
   {
     id: 'uptask',
@@ -95,6 +107,7 @@ export const projects: readonly Project[] = [
     featured: false,
     category: 'fullstack',
     date: '2026-03',
+    ...upTaskDetail,
   },
   {
     id: 'pacientes-veterinaria',
@@ -120,6 +133,7 @@ export const projects: readonly Project[] = [
     featured: false,
     category: 'fullstack',
     date: '2026-04',
+    ...veterinaryPatientsDetail,
   },
   {
     id: 'vitae-salud',
@@ -142,6 +156,7 @@ export const projects: readonly Project[] = [
     featured: true,
     category: 'fullstack',
     date: '2026-05',
+    ...vitaeSaludDetail,
   },
   {
     id: 'devtree',
@@ -175,6 +190,7 @@ export const projects: readonly Project[] = [
     featured: false,
     category: 'fullstack',
     date: '2026-07',
+    ...devTreeDetail,
   },
   {
     id: 'smg',
@@ -210,6 +226,7 @@ export const projects: readonly Project[] = [
     featured: true,
     category: 'backend',
     date: '2026-12',
+    ...smgDetail,
   },
   {
     id: 'novamarket',
@@ -232,5 +249,6 @@ export const projects: readonly Project[] = [
     featured: true,
     category: 'frontend',
     date: '2026-12',
+    ...novaMarketDetail,
   },
 ];
