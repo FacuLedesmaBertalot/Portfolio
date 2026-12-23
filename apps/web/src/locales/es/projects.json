@@ -44,6 +44,13 @@
     "view": "Ver detalles",
     "viewLabel": "Ver detalles de {{title}}",
     "back": "Volver a proyectos",
-    "notFound": "No encontré ese proyecto."
+    "notFound": "No encontré ese proyecto.",
+    "topics": {
+      "overview": "De qué trata",
+      "implementation": "Cómo se implementó",
+      "deployment": "Cómo se desplegó",
+      "challenges": "Desafíos",
+      "learnings": "Aprendizajes"
+    }
   }
 }
