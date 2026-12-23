@@ -1,14 +1,19 @@
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
+import { ScenePlace } from '@/components/scene/relay/ScenePlace';
+import { SceneStage } from '@/components/scene/relay/SceneStage';
 import { Container } from '@/components/ui/Container';
 import { projects } from '@/data/projects/projects';
-import { BackToProjects } from '@/pages/project/BackToProjects';
+import { detailPlaces } from '@/data/scene/places';
+import { cx } from '@/lib/ui/cx';
+import { ProjectNotFound } from '@/pages/project/ProjectNotFound';
 import { ProjectOverview } from '@/pages/project/ProjectOverview';
+import { ProjectVeil } from '@/pages/project/ProjectVeil';
+import { CityBackdrop } from '@/sections/projects/scene/CityBackdrop';
+import { CITY_STRIP_TALL } from '@/sections/projects/scene/cityStrip';
 
 export function ProjectPage() {
   const { slug } = useParams();
-  const { t } = useTranslation('projects');
   const project = projects.find((item) => item.slug === slug);
 
   useEffect(() => {
@@ -16,15 +21,22 @@ export function ProjectPage() {
   }, [slug]);
 
   return (
-    <main id="main" className="flex-1 py-10 md:py-16">
-      <Container className="space-y-8">
-        <BackToProjects />
-        {project ? (
-          <ProjectOverview project={project} />
-        ) : (
-          <h1 className="text-3xl font-semibold text-ink">{t('detail.notFound')}</h1>
+    <SceneStage places={detailPlaces}>
+      <main
+        id="main"
+        className={cx(
+          'relative isolate flex-1 overflow-clip pt-(--city-h) pb-16 lg:pt-12 lg:pb-24',
+          CITY_STRIP_TALL,
         )}
-      </Container>
-    </main>
+      >
+        <ScenePlace id="minas-tirith">
+          <CityBackdrop strip={CITY_STRIP_TALL} />
+        </ScenePlace>
+        <ProjectVeil />
+        <Container>
+          {project ? <ProjectOverview project={project} /> : <ProjectNotFound />}
+        </Container>
+      </main>
+    </SceneStage>
   );
 }
