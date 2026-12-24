@@ -397,7 +397,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 - [x] Tipo `Localized<T> = { es: T; en: T }` en `packages/shared`
 - [x] Usarlo en `Project`, `Certificate` y `Skill` (títulos y descripciones): `Skill` conserva `name` como texto simple, porque son nombres propios; lo traducible es la etiqueta y la nota de cada grupo (`SkillSection`)
 - [x] Helper `useLocalized()` que devuelve el texto según el idioma activo
-- [ ] Traducir descripciones de proyectos y bio
+- [x] Traducir descripciones de proyectos y bio
 
 #### M9-05 · Fechas, CV, formulario y emails
 
