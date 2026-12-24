@@ -417,8 +417,8 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M9-07 · Control de traducciones
 
-- [ ] Script que compara las claves de `es` y `en` y falla si falta alguna
-- [ ] Sumarlo como paso del CI
+- [x] Script que compara las claves de `es` y `en` y falla si falta alguna (`npm run i18n:check`, en `scripts/check-i18n.mjs`); un texto vacío cuenta como faltante
+- [x] Sumarlo como paso del CI
 
 ## 7. Módulo 10 — Stack técnico
 
