@@ -455,11 +455,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 > La infraestructura de tests es el primer ítem de M7-04 y se arma acá, porque este es el primer test de `apps/web`.
 
-#### M10-05 · Buscador de tecnologías en la terminal (opcional)
-
-- [ ] Buscar en la terminal las tecnologías que manejo (por ejemplo, NestJS); si no está, avisarlo. Nota: la terminal de Proyectos (M3-03) ya responde así; queda por decidir si Stack suma la suya
-- [ ] Sumarla a la sección sin reemplazar los grupos
-- [ ] Accesibilidad y textos en español e inglés
+> El buscador de tecnologías en la terminal (antes M10-05) ya está cubierto por la terminal de Proyectos (M3-03).
 
 ## 8. Módulo 11 — Detalle de proyecto
 
