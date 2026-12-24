@@ -32,7 +32,7 @@ portfolio/
 │  │     ├─ locales/       # es/*.json, en/*.json
 │  │     ├─ types/         # Project, Certificate, Skill, SkillGroup
 │  │     ├─ hooks/         # layout/, motion/, typewriter/
-│  │     └─ lib/           # ui/, scene/, typewriter/, i18n.ts, theme.ts; api client, utils
+│  │     └─ lib/           # ui/, scene/, typewriter/, routing/, seo/, i18n.ts, theme.ts; api client, utils
 │  └─ api/                 # Node + Express + TS
 │     └─ src/
 │        ├─ routes/        # contact.routes.ts, health.routes.ts
@@ -290,10 +290,10 @@ portfolio/
 
 #### M7-01 · SEO
 
-- [ ] Title y meta description
-- [ ] Open Graph con imagen para compartir en LinkedIn
-- [ ] Prerender del build (no opcional): hoy `index.html` solo tiene `<title>Portfolio</title>` y los crawlers de LinkedIn y Google no ejecutan JavaScript, así que el Open Graph tiene que estar en el HTML estático. Se arma junto con M9-06
-- [ ] Favicon, `sitemap.xml` y `robots.txt`
+- [x] Title y meta description (desde M9-06)
+- [ ] Open Graph con imagen para compartir en LinkedIn: las etiquetas de texto ya están (M9-06); falta la imagen
+- [x] Prerender del `<head>` de cada ruta, para que el Open Graph esté en el HTML estático (desde M9-06)
+- [ ] Favicon (`sitemap.xml` y `robots.txt` ya salen del build, desde M9-06)
 
 #### M7-02 · Accesibilidad
 
@@ -338,7 +338,7 @@ portfolio/
 Se hace recién cuando el sitio está completo; la preview automática por PR espera con él.
 
 - [ ] Vercel, Netlify o Cloudflare Pages
-- [ ] Reescritura a `index.html` para que `/projects/:slug` abra también al entrar directo o al compartir el link
+- [ ] URLs limpias (`/es` sirve `es.html` y `/es/projects/smg` sirve su archivo) y, para lo que no tenga archivo, reescritura a `index.html`, que resuelve las direcciones sin idioma
 - [ ] Variable `VITE_API_URL` por entorno
 - [ ] Preview automática por PR
 - [ ] Cabeceras de seguridad en el hosting (Helmet solo cubre la API): CSP, HSTS, `X-Content-Type-Options: nosniff` y `Referrer-Policy`
@@ -409,11 +409,11 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M9-06 · SEO multilenguaje
 
-- [ ] Rutas `/es` y `/en` (con redirección según idioma detectado). Se hace antes de M7: cambia los links de sección, `useHomeScroll`, `homeMemory` y el detalle, y también lo que miden y testean M7-01, M7-04 y Lighthouse. Hasta entonces, los links del detalle se arman con un solo helper para que la migración sea barata
-- [ ] Prerender de `/es`, `/en` y las rutas de proyecto en el build: los crawlers no ejecutan JavaScript y, sin esto, `hreflang`, `og:locale` y el Open Graph no se verían (mismo mecanismo que M7-01)
-- [ ] Etiquetas `hreflang` y `og:locale` por idioma
-- [ ] Title y meta description traducidos
-- [ ] `sitemap.xml` con ambas versiones
+- [x] Rutas `/es` y `/en`: `/` y las direcciones sin idioma redirigen según el idioma detectado; el idioma lo define la URL, y el selector pasa a la otra versión sin mover el scroll ni sumar historial. Los links internos se arman en `lib/routing/`
+- [x] Prerender del `<head>` de `/es`, `/en` y las rutas de proyecto (`plugins/prerender.ts`): un HTML por ruta, porque los crawlers no ejecutan JavaScript y sin esto no verían `hreflang`, `og:locale` ni el Open Graph. El cuerpo lo sigue dibujando React
+- [x] Etiquetas `hreflang` (`es`, `en` y `x-default`, que apunta a la versión en español) y `og:locale`, con URL canónica; el dominio está en `data/site/seo.ts`
+- [x] Title y meta description traducidos; en las páginas de proyecto salen del título y la descripción corta del proyecto
+- [x] `sitemap.xml` con ambas versiones y `robots.txt`: se generan en el build desde los datos, así un proyecto nuevo entra solo
 
 #### M9-07 · Control de traducciones
 
@@ -459,7 +459,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 ## 8. Módulo 11 — Detalle de proyecto
 
-**Enfoque:** cada proyecto tiene su propia página, `/projects/:slug`, para quien quiera saber más: de qué trata, cómo se implementó y cómo se desplegó. Las tarjetas siguen en el home (M3), con Minas Tirith de fondo; el detalle reutiliza esa misma escena de Minas Tirith como fondo fijo. Reemplaza al antiguo M3-04 y depende de M3-01, M3-02 y M3-03. Con M9-06 las rutas pasan a vivir bajo `/es` y `/en`. Los datos son `Localized` y los textos nacen como claves de i18n.
+**Enfoque:** cada proyecto tiene su propia página, `/es/projects/:slug` y `/en/projects/:slug`, para quien quiera saber más: de qué trata, cómo se implementó y cómo se desplegó. Las tarjetas siguen en el home (M3), con Minas Tirith de fondo; el detalle reutiliza esa misma escena de Minas Tirith como fondo fijo. Reemplaza al antiguo M3-04 y depende de M3-01, M3-02 y M3-03. Los datos son `Localized` y los textos nacen como claves de i18n.
 
 #### M11-01 · Ruta y navegación
 
