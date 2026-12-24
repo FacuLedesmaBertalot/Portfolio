@@ -403,9 +403,9 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 - [x] `Intl.DateTimeFormat` con el idioma activo (`es-AR` / `en-US`), en `lib/format/` (desde M4-03)
 - [x] Mensajes de error de Zod traducidos en el formulario (claves de i18n desde M6-01, traducidas con `translateFieldError`)
-- [ ] La API recibe el idioma y responde en ese idioma
+- [x] El formulario manda el idioma (`lang`, opcional) y el correo indica en cuál usó el sitio quien escribe
 
-> El CV en el idioma elegido ya está resuelto en M5-02.
+> El CV en el idioma elegido ya está resuelto en M5-02. La API no traduce sus respuestas: devuelve claves de i18n que el front ya muestra en el idioma activo, y el correo queda en español porque solo le llega a Facundo.
 
 #### M9-06 · SEO multilenguaje
 
