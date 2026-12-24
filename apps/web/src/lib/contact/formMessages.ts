@@ -1,4 +1,4 @@
-import { CONTACT_LIMITS, type ContactMessage } from '@portfolio/shared';
+import { CONTACT_LIMITS, type ContactField } from '@portfolio/shared';
 import type { TFunction } from 'i18next';
 import type { ContactFailure } from '@/lib/contact/sendContact';
 
@@ -26,7 +26,7 @@ function isFieldErrorKey(message: string): message is FieldErrorKey {
 
 export function translateFieldError(
   t: TFunction<'contact'>,
-  field: keyof ContactMessage,
+  field: ContactField,
   message: string | undefined,
 ): string | undefined {
   if (message === undefined) return undefined;

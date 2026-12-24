@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { contactSchema, type ContactInput, type ContactMessage } from '@portfolio/shared';
+import { contactSchema, type ContactField, type ContactInput } from '@portfolio/shared';
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useForm, type UseFormSetError } from 'react-hook-form';
@@ -14,11 +14,7 @@ export type ContactStatus =
 
 const IDLE: ContactStatus = { kind: 'idle' };
 
-const fieldNames = [
-  'message',
-  'name',
-  'email',
-] as const satisfies readonly (keyof ContactMessage)[];
+const fieldNames = ['message', 'name', 'email'] as const satisfies readonly ContactField[];
 
 function showServerFields(
   setError: UseFormSetError<ContactInput>,
@@ -70,8 +66,7 @@ export function useContactForm() {
     setFocus('message');
   };
 
-  const fieldError = (field: keyof ContactMessage) =>
-    translateFieldError(t, field, errors[field]?.message);
+  const fieldError = (field: ContactField) => translateFieldError(t, field, errors[field]?.message);
 
   return { register, submit, fieldError, status, writeAgain, isSending: isSubmitting };
 }

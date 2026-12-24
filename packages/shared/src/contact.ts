@@ -50,6 +50,8 @@ export type ContactInput = z.infer<typeof contactSchema>;
 
 export type ContactMessage = Omit<ContactInput, 'website'>;
 
+export type ContactField = keyof typeof CONTACT_LIMITS;
+
 export const CONTACT_ERROR_CODES = [
   'errors.validation',
   'errors.rateLimit',
