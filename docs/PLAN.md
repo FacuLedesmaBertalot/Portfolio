@@ -309,7 +309,7 @@ portfolio/
 
 #### M7-04 · Tests del front
 
-- [ ] Infraestructura: instalar Vitest, Testing Library y jsdom en `apps/web` y sumar su script `test` (hoy solo la API tiene tests). Se hace antes que el resto, junto con el primer test (M10-04), y desde ahí cada feature nueva suma los suyos
+- [x] Infraestructura: Vitest, Testing Library y jsdom en `apps/web`, con su script `test` (armada en M10-04); desde acá cada feature nueva suma sus tests
 - [ ] Vitest + Testing Library en `ContactForm` y en los filtros
 - [ ] Test de render de cada sección
 
@@ -449,11 +449,11 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M10-04 · Tests y accesibilidad del stack
 
-- [ ] Test: se renderizan los 6 grupos y ninguno queda vacío
-- [ ] Test: una skill con `learning: true` aparece solo en Aprendiendo
-- [ ] Revisar contraste en modo claro y oscuro, y lectura con lector de pantalla
+- [x] Test: se renderizan los 6 grupos y ninguno queda vacío
+- [x] Test: una skill con `learning: true` aparece solo en Aprendiendo
+- [x] Revisar contraste en modo claro y oscuro, y lectura con lector de pantalla
 
-> La infraestructura de tests es el primer ítem de M7-04 y se arma acá, porque este es el primer test de `apps/web`.
+> La infraestructura de tests es el primer ítem de M7-04 y se armó acá, porque este es el primer test de `apps/web`.
 
 > El buscador de tecnologías en la terminal (antes M10-05) ya está cubierto por la terminal de Proyectos (M3-03).
 
