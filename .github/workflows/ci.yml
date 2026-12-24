@@ -38,6 +38,9 @@ jobs:
       - name: Lint
         run: npm run lint --if-present
 
+      - name: Traducciones
+        run: npm run i18n:check
+
       - name: Typecheck
         run: npm run typecheck --if-present
 
