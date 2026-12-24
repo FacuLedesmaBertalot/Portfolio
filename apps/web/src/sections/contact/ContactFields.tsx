@@ -1,4 +1,4 @@
-import type { ContactMessage } from '@portfolio/shared';
+import type { ContactField } from '@portfolio/shared';
 import { useTranslation } from 'react-i18next';
 import { FormField } from '@/components/ui/FormField';
 import type { ContactFormState } from '@/hooks/contact/useContactForm';
@@ -10,7 +10,7 @@ type ContactFieldsProps = Pick<ContactFormState, 'register' | 'fieldError'>;
 const address = [
   { name: 'name', type: 'text' },
   { name: 'email', type: 'email' },
-] as const satisfies readonly { name: keyof ContactMessage; type: string }[];
+] as const satisfies readonly { name: ContactField; type: string }[];
 
 export function MessageField({ register, fieldError }: Readonly<ContactFieldsProps>) {
   const { t } = useTranslation('contact');

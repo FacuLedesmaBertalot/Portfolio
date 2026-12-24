@@ -45,6 +45,16 @@ describe('createMailSender con credenciales', () => {
     });
   });
 
+  it('suma el idioma del sitio al texto plano', async () => {
+    await createMailSender(parseEnv(mailEnv))({ ...message, lang: 'en' });
+
+    expect(transportSendMail).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        text: `Nombre: Ada Lovelace\nEmail: ada@example.com\nUsó el sitio en inglés.\n\n${message.message}`,
+      }),
+    );
+  });
+
   it('no manda bcc, cc ni adjuntos', async () => {
     await createMailSender(parseEnv(mailEnv))(message);
 

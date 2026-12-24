@@ -17,6 +17,12 @@ describe('contactMailHtml', () => {
     expect(html).toContain('la respuesta le llega a Ada Lovelace.');
   });
 
+  it('indica en qué idioma usó el sitio quien escribe', () => {
+    expect(contactMailHtml({ ...message, lang: 'es' })).toContain('Usó el sitio en español.');
+    expect(contactMailHtml({ ...message, lang: 'en' })).toContain('Usó el sitio en inglés.');
+    expect(contactMailHtml(message)).not.toContain('Usó el sitio');
+  });
+
   it('usa los colores principales', () => {
     const html = contactMailHtml(message);
 

@@ -44,11 +44,14 @@ export const contactSchema = z.object({
   email,
   message,
   website: z.string().optional(),
+  lang: z.enum(['es', 'en']).optional(),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
 
 export type ContactMessage = Omit<ContactInput, 'website'>;
+
+export type ContactField = keyof typeof CONTACT_LIMITS;
 
 export const CONTACT_ERROR_CODES = [
   'errors.validation',
