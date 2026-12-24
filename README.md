@@ -10,12 +10,12 @@ Agregar un proyecto, un certificado o una tecnología es editar un archivo de da
 
 | Parte    | Tecnología                                       |
 | -------- | ------------------------------------------------ |
-| Front    | React, Vite, TypeScript, Tailwind CSS            |
+| Front    | React, Vite, TypeScript, Tailwind CSS, i18next   |
 | API      | Node.js, Express 5, TypeScript, Zod              |
 | Calidad  | ESLint, Prettier, Husky, lint-staged, commitlint |
 | Monorepo | npm workspaces                                   |
 
-Próximamente: `react-i18next` para el bilingüe, Vitest y Testing Library para los tests, y un paquete compartido de esquemas.
+Los tests usan Vitest, con Testing Library en el front y Supertest en la API. Los esquemas que comparten front y API están en `packages/shared`.
 
 ## Requisitos
 
@@ -50,7 +50,7 @@ Se corren desde la raíz. Salvo `dev`, `format`, `format:check` e `i18n:check`, 
 | `npm run build`        | Compila el front y la API                                   |
 | `npm run lint`         | ESLint (incluye reglas de tamaño, complejidad y duplicados) |
 | `npm run typecheck`    | Chequeo de tipos con TypeScript                             |
-| `npm run test`         | Tests (todavía no hay: llegan con Vitest)                   |
+| `npm run test`         | Tests de la API y del front con Vitest                      |
 | `npm run format`       | Aplica Prettier a todo el repo                              |
 | `npm run format:check` | Verifica el formato sin modificar nada                      |
 | `npm run i18n:check`   | Falla si falta un texto en español o en inglés              |
