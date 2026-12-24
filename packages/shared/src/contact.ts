@@ -44,6 +44,7 @@ export const contactSchema = z.object({
   email,
   message,
   website: z.string().optional(),
+  lang: z.enum(['es', 'en']).optional(),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

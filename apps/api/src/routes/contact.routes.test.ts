@@ -30,6 +30,26 @@ describe('POST /api/contact con datos válidos', () => {
   });
 });
 
+describe('POST /api/contact y el idioma del sitio', () => {
+  it.each(['es', 'en'])('pasa el idioma %s al servicio de correo', async (lang) => {
+    const response = await request(context.app)
+      .post(CONTACT_PATH)
+      .send({ ...validMessage, lang });
+
+    expect(response.status).toBe(200);
+    expect(context.sendMail).toHaveBeenCalledExactlyOnceWith({ ...validMessage, lang });
+  });
+
+  it('rechaza un idioma que el sitio no tiene', async () => {
+    const response = await request(context.app)
+      .post(CONTACT_PATH)
+      .send({ ...validMessage, lang: 'fr' });
+
+    expect(response.status).toBe(400);
+    expect(context.sendMail).not.toHaveBeenCalled();
+  });
+});
+
 describe('POST /api/contact con datos inválidos', () => {
   it('devuelve 400 con el error de cada campo y no envía nada', async () => {
     const response = await request(context.app)

@@ -18,6 +18,11 @@ const entities: Record<string, string> = {
   "'": '&#39;',
 };
 
+const languageNames: Record<NonNullable<ContactMessage['lang']>, string> = {
+  es: 'español',
+  en: 'inglés',
+};
+
 const FONT = 'font-family:Arial,Helvetica,sans-serif';
 const TABLE = 'role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"';
 const WRAP = 'word-break:break-word;overflow-wrap:anywhere';
@@ -68,10 +73,13 @@ function body({ message }: ContactMessage) {
   );
 }
 
-function replyHint({ name }: ContactMessage) {
+export const languageNote = ({ lang }: ContactMessage) =>
+  lang ? `Usó el sitio en ${languageNames[lang]}.` : '';
+
+function replyHint(message: ContactMessage) {
   return row(
     `padding:18px 32px 22px;border-top:1px solid ${color.line};font-size:14px;line-height:21px;color:${color.accent};${WRAP}`,
-    `Para contestar, respondé este correo: la respuesta le llega a ${escapeHtml(name)}.`,
+    `Para contestar, respondé este correo: la respuesta le llega a ${escapeHtml(message.name)}. ${languageNote(message)}`,
   );
 }
 

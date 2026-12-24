@@ -1,12 +1,17 @@
 import type { ContactMessage } from '@portfolio/shared';
 import { createTransport, type SendMailOptions } from 'nodemailer';
 import type { Env } from '../config/env.js';
-import { contactMailHtml } from '../templates/contact-mail.js';
+import { contactMailHtml, languageNote } from '../templates/contact-mail.js';
 
 export type SendContactMail = (message: ContactMessage) => Promise<void>;
 
 const SECURE_PORT = 465;
 const SECOND = 1000;
+
+function contactMailText(message: ContactMessage): string {
+  const sender = [`Nombre: ${message.name}`, `Email: ${message.email}`, languageNote(message)];
+  return `${sender.filter(Boolean).join('\n')}\n\n${message.message}`;
+}
 
 function buildContactMail(message: ContactMessage, from: string, to: string): SendMailOptions {
   return {
@@ -14,7 +19,7 @@ function buildContactMail(message: ContactMessage, from: string, to: string): Se
     to,
     replyTo: { name: message.name, address: message.email },
     subject: `[Portfolio] Mensaje de ${message.name}`,
-    text: `Nombre: ${message.name}\nEmail: ${message.email}\n\n${message.message}`,
+    text: contactMailText(message),
     html: contactMailHtml(message),
     disableFileAccess: true,
     disableUrlAccess: true,
