@@ -342,7 +342,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 - [ ] Variable `VITE_API_URL` por entorno
 - [ ] Preview automática por PR
 - [ ] Cabeceras de seguridad en el hosting (Helmet solo cubre la API): CSP, HSTS, `X-Content-Type-Options: nosniff` y `Referrer-Policy`
-- [ ] La CSP permite la URL de la API (`connect-src`), las imágenes `data:` del grano y los `iframe` del propio sitio (visor de PDF); probar que no rompa estilos ni animaciones
+- [ ] La CSP permite la URL de la API (`connect-src`), las imágenes `data:` del grano, los `iframe` del propio sitio (visor de PDF) y, si hay video (M11-06), el dominio del reproductor en `frame-src`; probar que no rompa estilos ni animaciones
 
 #### M8-04 · Deploy de la API
 
@@ -471,7 +471,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 - [x] "Volver a proyectos" regresa al home en `#projects`, con el scroll en su lugar
 - [x] La navbar y el footer funcionan en el detalle: los links de sección llevan al home
 
-Orden de lo que falta: M11-02, M11-04 y M11-03. M11-04 no depende de nada y deja la página terminada; M11-03 necesita una decisión sobre los datos.
+Lo que falta de M11: M11-05 y M11-06, los dos opcionales.
 
 #### M11-02 · Contenido del detalle
 
@@ -482,10 +482,11 @@ Orden de lo que falta: M11-02, M11-04 y M11-03. M11-04 no depende de nada y deja
 
 #### M11-03 · Galería de capturas
 
-- [ ] Decidir los datos: hoy cada proyecto tiene una sola captura (`image`). Si la galería lleva varias, `Project` pasa a una lista de capturas y hay que sacarlas; si no, arranca con una sola
-- [ ] Miniaturas de las capturas de M3-05, con su `alt` en cada imagen
-- [ ] Ampliar una captura con navegación por teclado y cierre con Esc
-- [ ] Imágenes con lazy loading y proporción fija
+Alcance reducido: hoy cada proyecto tiene una sola captura (`image`), así que arranca con una captura ampliable. La galería de varias queda como opcional, para cuando haya más imágenes.
+
+- [x] Ampliar la captura del detalle con el visor modal de Certificados (`Modal`, `useModalDialog`): cierre con Esc y con clic afuera, y foco atrapado
+- [x] La captura conserva su `alt`, el lazy loading y la proporción fija
+- [ ] Galería de varias capturas (opcional): solo si se suman más por proyecto; entonces `Project` pasa a una lista de capturas, con miniaturas y navegación por teclado
 
 #### M11-04 · Fondo del detalle
 
@@ -499,6 +500,17 @@ Orden de lo que falta: M11-02, M11-04 y M11-03. M11-04 no depende de nada y deja
 - [ ] Prerender de `/projects/:slug` en el build, porque los crawlers no ejecutan JavaScript (la infraestructura de prerender ya se arma en M7-01 y M9-06; acá solo se suman estas rutas)
 - [ ] Sumar las rutas al `sitemap.xml` (M7-01 y M9-06)
 
+#### M11-06 · Video del flujo (opcional)
+
+**Enfoque:** un video corto por proyecto destacado (SMG, NovaMarket y Vitae Salud) que muestre el flujo funcionando, de 60 a 90 segundos: el problema (10 s), el flujo principal (unos 50 s) y una decisión técnica (15 s). Complementa a la captura, no la reemplaza: la tarjeta y la cabecera del detalle siguen usando la imagen. No se construye antes de tener grabado al menos un video, para diseñar el bloque con el material real. Depende de M11-02 y M11-03.
+
+- [ ] Grabar el video de al menos un destacado, con subtítulos en español e inglés
+- [ ] Subirlo a YouTube como no listado y guardar sus datos en `data/projects/`: campo `video` opcional en `Project`, con la URL, el título `Localized` y la duración
+- [ ] Bloque del detalle con una portada y el botón de reproducir, que carga el reproductor (`youtube-nocookie`) solo al hacer clic; los proyectos sin video no dibujan el bloque
+- [ ] Accesibilidad y textos: título del `iframe`, botón con `aria-label` y textos en español e inglés
+- [ ] La CSP del hosting permite el dominio del reproductor en `frame-src` (ver M8-03)
+- [ ] Enlace opcional a un recorrido técnico largo, aparte y sin incrustarlo
+
 ## 9. Roadmap
 
 | Semana | Módulos                | Resultado                                                                                                           |
@@ -506,7 +518,7 @@ Orden de lo que falta: M11-02, M11-04 y M11-03. M11-04 no depende de nada y deja
 | 1      | M0 + M8-02             | Monorepo, front y API corriendo en local, CI básico en verde                                                        |
 | 2      | M1 + M9-01 + M9-02     | Diseño definido, componentes base, navbar, modo oscuro, i18n base                                                   |
 | 3      | M2 + M10 + M5          | Hero, Sobre mí, stack técnico y CV descargable (solo en local)                                                      |
-| 4      | M3 + M11               | Proyectos con filtros en el home y una página de detalle por cada uno (M11-02 a M11-04 pendientes)                  |
+| 4      | M3 + M11               | Proyectos con filtros en el home y una página de detalle por cada uno (M11-06 pendiente)                            |
 | 5      | M4                     | Sección de certificados con visor                                                                                   |
 | 6      | M6                     | Formulario de contacto funcionando de punta a punta                                                                 |
 | 7      | M9-03 a M9-07 + M10-04 | Sitio completo en los dos idiomas, rutas `/es` y `/en`, y tests del stack con la infraestructura de tests del front |
@@ -516,7 +528,7 @@ Orden de lo que falta: M11-02, M11-04 y M11-03. M11-04 no depende de nada y deja
 **Prioridades:**
 
 - MVP: Hero, Sobre mí, Stack técnico, Proyectos con su detalle, CV y contacto por email. Certificados, backend y extras se suman después.
-- Opcionales (solo si sobra tiempo): M11-05.
+- Opcionales (solo si sobra tiempo): M11-05 y M11-06.
 - No se publica nada hasta terminar los módulos 0 a 7 y el 9: el deploy (M8-03 a M8-06) va al final. Mientras tanto, el sitio se mide y se prueba en local (`npm run build` y `vite preview`, también desde el teléfono por la red local).
 
 ## 10. Ideas para más adelante (fuera del alcance actual)
