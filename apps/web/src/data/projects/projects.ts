@@ -141,7 +141,7 @@ export const projects: readonly Project[] = [
     title: { es: 'Vitae Salud', en: 'Vitae Salud' },
     description: {
       es: 'Sistema integral MERN full-stack para la gestión de consultorios médicos, con autenticación segura y base de datos en la nube.',
-      en: 'End-to-end MERN full-stack system for managing medical practices, with secure authentication and a cloud database.',
+      en: 'Complete MERN full-stack system for managing medical practices, with secure authentication and a cloud database.',
     },
     image: {
       src: '/screenshots/vitae-salud.webp',
