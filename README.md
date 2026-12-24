@@ -42,7 +42,7 @@ El `.env` va dentro de `apps/api/` y no se commitea. Cada variable está explica
 
 ## Comandos
 
-Se corren desde la raíz. Salvo `dev`, `format` y `format:check`, se ejecutan en todos los workspaces que tengan ese script.
+Se corren desde la raíz. Salvo `dev`, `format`, `format:check` e `i18n:check`, se ejecutan en todos los workspaces que tengan ese script.
 
 | Comando                | Qué hace                                                    |
 | ---------------------- | ----------------------------------------------------------- |
@@ -53,6 +53,7 @@ Se corren desde la raíz. Salvo `dev`, `format` y `format:check`, se ejecutan en
 | `npm run test`         | Tests (todavía no hay: llegan con Vitest)                   |
 | `npm run format`       | Aplica Prettier a todo el repo                              |
 | `npm run format:check` | Verifica el formato sin modificar nada                      |
+| `npm run i18n:check`   | Falla si falta un texto en español o en inglés              |
 
 Para un solo workspace: `npm run <script> -w apps/web` o `-w apps/api`.
 
