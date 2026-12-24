@@ -4,6 +4,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
 import { useSmoothScroll } from '@/hooks/motion/useSmoothScroll';
+import { pathWithoutLanguage } from '@/lib/routing/languagePaths';
 
 export default function App() {
   const { pathname } = useLocation();
@@ -12,7 +13,7 @@ export default function App() {
   return (
     <div id="top" className="isolate flex min-h-svh flex-col">
       <SkipLink />
-      <Navbar key={pathname} />
+      <Navbar key={pathWithoutLanguage(pathname)} />
       <Outlet />
       <Footer />
     </div>

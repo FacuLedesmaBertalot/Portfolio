@@ -1,13 +1,21 @@
 import { useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
-import type { Language } from '@/hooks/i18n/useLanguage';
+import { useLocation, useNavigate } from 'react-router';
+import { inLanguage } from '@/lib/routing/languagePaths';
+import { readRouteState, type RouteState } from '@/lib/routing/routeState';
+import type { Language } from '@/locales';
 
 export function useChangeLanguage() {
-  const { i18n } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { pathname, search, hash } = location;
+  const state: unknown = location.state;
+
   return useCallback(
     (language: Language) => {
-      void i18n.changeLanguage(language);
+      const kept: RouteState = { ...readRouteState(state), keepScroll: true };
+      const to = { pathname: inLanguage(pathname, language), search, hash };
+      void navigate(to, { replace: true, state: kept });
     },
-    [i18n],
+    [navigate, pathname, search, hash, state],
   );
 }
