@@ -1,15 +1,18 @@
 import { createBrowserRouter } from 'react-router';
-import App from '@/App';
 import { HomePage } from '@/pages/home/HomePage';
 import { NotFoundPage } from '@/pages/notFound/NotFoundPage';
 import { ProjectPage } from '@/pages/project/ProjectPage';
+import { LanguageRedirect } from '@/routes/LanguageRedirect';
+import { LanguageRoute } from '@/routes/LanguageRoute';
 
 export const router = createBrowserRouter([
+  { path: '/', element: <LanguageRedirect /> },
   {
-    element: <App />,
+    path: '/:lang',
+    element: <LanguageRoute />,
     children: [
-      { path: '/', element: <HomePage /> },
-      { path: '/projects/:slug', element: <ProjectPage /> },
+      { index: true, element: <HomePage /> },
+      { path: 'projects/:slug', element: <ProjectPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

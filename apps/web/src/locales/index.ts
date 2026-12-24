@@ -41,3 +41,4 @@ export const resources = {
 export const defaultNS = 'common';
 export const defaultLanguage = 'es';
 export const supportedLanguages = ['es', 'en'] as const;
+export type Language = (typeof supportedLanguages)[number];

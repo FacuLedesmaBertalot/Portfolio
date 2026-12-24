@@ -1,0 +1,5 @@
+import type { Language } from '@/locales';
+
+export const SITE_URL = 'https://devledesmabertalot.com';
+
+export const ogLocales: Record<Language, string> = { es: 'es_AR', en: 'en_US' };

@@ -1,12 +1,16 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigationType } from 'react-router';
 import { homeMemory } from '@/lib/projects/homeMemory';
+import { readRouteState } from '@/lib/routing/routeState';
 
 export function useHomeScroll() {
-  const { hash, key } = useLocation();
+  const location = useLocation();
+  const { hash, key } = location;
   const type: string = useNavigationType();
+  const keep = type === 'REPLACE' && readRouteState(location.state).keepScroll === true;
 
   useEffect(() => {
+    if (keep) return;
     const saved = type === 'POP' ? homeMemory.scrollY : null;
     homeMemory.scrollY = null;
     const frame = requestAnimationFrame(() => {
@@ -18,5 +22,5 @@ export function useHomeScroll() {
     return () => {
       cancelAnimationFrame(frame);
     };
-  }, [key, hash, type]);
+  }, [key, hash, type, keep]);
 }
