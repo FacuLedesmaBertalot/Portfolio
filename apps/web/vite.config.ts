@@ -1,7 +1,7 @@
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import { prerender } from './plugins/prerender.ts';
 
 const alias = { '@': fileURLToPath(new URL('./src', import.meta.url)) };
@@ -10,4 +10,5 @@ const alias = { '@': fileURLToPath(new URL('./src', import.meta.url)) };
 export default defineConfig({
   plugins: [react(), tailwindcss(), prerender(alias)],
   resolve: { alias },
+  test: { environment: 'jsdom', setupFiles: './src/test/setup.ts' },
 });
