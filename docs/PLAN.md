@@ -388,9 +388,9 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M9-03 · Traducir los textos de la UI
 
-- [ ] Reemplazar todo texto fijo de los componentes por `t('clave')`
-- [ ] Interpolación y plurales
-- [ ] Revisar que los textos en inglés no rompan el layout
+- [x] Reemplazar todo texto fijo de los componentes por `t('clave')`
+- [x] Interpolación y plurales
+- [x] Revisar que los textos en inglés no rompan el layout
 
 #### M9-04 · Contenido traducible
 
@@ -402,9 +402,10 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 #### M9-05 · Fechas, CV, formulario y emails
 
 - [x] `Intl.DateTimeFormat` con el idioma activo (`es-AR` / `en-US`), en `lib/format/` (desde M4-03)
-- [x] El botón de CV descarga la versión del idioma elegido (hecho en M5-02)
 - [x] Mensajes de error de Zod traducidos en el formulario (claves de i18n desde M6-01, traducidas con `translateFieldError`)
 - [ ] La API recibe el idioma y responde en ese idioma
+
+> El CV en el idioma elegido ya está resuelto en M5-02.
 
 #### M9-06 · SEO multilenguaje
 
@@ -448,16 +449,13 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M10-04 · Tests y accesibilidad del stack
 
-- [ ] Infraestructura de tests del front (primer ítem de M7-04), porque este es el primer test de `apps/web`
 - [ ] Test: se renderizan los 6 grupos y ninguno queda vacío
 - [ ] Test: una skill con `learning: true` aparece solo en Aprendiendo
 - [ ] Revisar contraste en modo claro y oscuro, y lectura con lector de pantalla
 
-#### M10-05 · Buscador de tecnologías en la terminal (opcional)
+> La infraestructura de tests es el primer ítem de M7-04 y se arma acá, porque este es el primer test de `apps/web`.
 
-- [ ] Buscar en la terminal las tecnologías que manejo (por ejemplo, NestJS); si no está, avisarlo. Nota: la terminal de Proyectos (M3-03) ya responde así; queda por decidir si Stack suma la suya
-- [ ] Sumarla a la sección sin reemplazar los grupos
-- [ ] Accesibilidad y textos en español e inglés
+> El buscador de tecnologías en la terminal (antes M10-05) ya está cubierto por la terminal de Proyectos (M3-03).
 
 ## 8. Módulo 11 — Detalle de proyecto
 
@@ -471,7 +469,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 - [x] "Volver a proyectos" regresa al home en `#projects`, con el scroll en su lugar
 - [x] La navbar y el footer funcionan en el detalle: los links de sección llevan al home
 
-Lo que falta de M11: M11-05 y M11-06, los dos opcionales.
+Lo que falta de M11: M11-06, opcional.
 
 #### M11-02 · Contenido del detalle
 
@@ -494,11 +492,7 @@ Alcance reducido: hoy cada proyecto tiene una sola captura (`image`), así que a
 - [x] Un `SceneStage` con un solo lugar, sin relevo: `SceneStage` recibe los lugares por prop y el detalle usa `detailPlaces`
 - [x] ~~Parallax del cursor y movimiento reducido respetados; el contenido nunca se mueve~~ Descartado: la escena queda quieta, igual que Proyectos en el home; el contenido nunca se mueve
 
-#### M11-05 · Título e imagen para compartir (opcional)
-
-- [ ] Título, descripción y Open Graph propios por proyecto
-- [ ] Prerender de `/projects/:slug` en el build, porque los crawlers no ejecutan JavaScript (la infraestructura de prerender ya se arma en M7-01 y M9-06; acá solo se suman estas rutas)
-- [ ] Sumar las rutas al `sitemap.xml` (M7-01 y M9-06)
+> El título y la imagen para compartir de cada proyecto (antes M11-05) se descartaron.
 
 #### M11-06 · Video del flujo (opcional)
 
@@ -508,8 +502,9 @@ Alcance reducido: hoy cada proyecto tiene una sola captura (`image`), así que a
 - [ ] Subirlo a YouTube como no listado y guardar sus datos en `data/projects/`: campo `video` opcional en `Project`, con la URL, el título `Localized` y la duración
 - [ ] Bloque del detalle con una portada y el botón de reproducir, que carga el reproductor (`youtube-nocookie`) solo al hacer clic; los proyectos sin video no dibujan el bloque
 - [ ] Accesibilidad y textos: título del `iframe`, botón con `aria-label` y textos en español e inglés
-- [ ] La CSP del hosting permite el dominio del reproductor en `frame-src` (ver M8-03)
 - [ ] Enlace opcional a un recorrido técnico largo, aparte y sin incrustarlo
+
+> El dominio del reproductor en la CSP (`frame-src`) se configura en M8-03.
 
 ## 9. Roadmap
 
@@ -528,7 +523,7 @@ Alcance reducido: hoy cada proyecto tiene una sola captura (`image`), así que a
 **Prioridades:**
 
 - MVP: Hero, Sobre mí, Stack técnico, Proyectos con su detalle, CV y contacto por email. Certificados, backend y extras se suman después.
-- Opcionales (solo si sobra tiempo): M11-05 y M11-06.
+- Opcionales (solo si sobra tiempo): M11-06.
 - No se publica nada hasta terminar los módulos 0 a 7 y el 9: el deploy (M8-03 a M8-06) va al final. Mientras tanto, el sitio se mide y se prueba en local (`npm run build` y `vite preview`, también desde el teléfono por la red local).
 
 ## 10. Ideas para más adelante (fuera del alcance actual)

@@ -21,7 +21,7 @@ function CopyNotice({ status }: Readonly<Pick<ReturnType<typeof useCopyText>, 's
 }
 
 export function ContactLinks() {
-  const { t } = useTranslation('contact');
+  const { t } = useTranslation(['contact', 'common']);
   const emailRef = useRef<HTMLAnchorElement>(null);
   const { status, copy } = useCopyText(contactEmail);
   const copied = status === 'copied';
@@ -69,7 +69,7 @@ export function ContactLinks() {
         className="max-sm:min-h-11 sm:-mr-3"
       >
         <FaLinkedinIn aria-hidden="true" className="size-4" />
-        LinkedIn
+        {t('common:social.linkedin')}
       </ButtonLink>
       <CopyNotice status={status} />
     </div>
