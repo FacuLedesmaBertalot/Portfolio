@@ -1,5 +1,8 @@
 {
   "brand": "Facundo Ledesma",
+  "seo": {
+    "description": "Portfolio of Facundo Ledesma, a Full-Stack developer: projects, tech stack, certificates and contact."
+  },
   "skipToContent": "Skip to content",
   "theme": {
     "toggle": "Dark mode"
