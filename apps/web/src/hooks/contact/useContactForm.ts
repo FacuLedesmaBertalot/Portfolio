@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useForm, type UseFormSetError } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { useLanguage } from '@/hooks/i18n/useLanguage';
 import { failureReason, translateFieldError, type FailureReason } from '@/lib/contact/formMessages';
 import { sendContact, type SendContactResult } from '@/lib/contact/sendContact';
 
@@ -32,6 +33,7 @@ function showServerFields(
 
 export function useContactForm() {
   const { t } = useTranslation('contact');
+  const language = useLanguage();
   const [status, setStatus] = useState<ContactStatus>(IDLE);
   const {
     register,
@@ -48,7 +50,7 @@ export function useContactForm() {
 
   const submit = handleSubmit(async (values) => {
     setStatus(IDLE);
-    const result = await sendContact(values);
+    const result = await sendContact({ ...values, lang: language });
     if (result.ok) {
       reset();
       setStatus({ kind: 'sent', email: values.email, message: values.message });
