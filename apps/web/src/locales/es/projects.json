@@ -45,6 +45,7 @@
     "viewLabel": "Ver detalles de {{title}}",
     "back": "Volver a proyectos",
     "notFound": "No encontré ese proyecto.",
+    "zoomLabel": "Ampliar la captura de {{title}}",
     "topics": {
       "overview": "De qué trata",
       "implementation": "Cómo se implementó",

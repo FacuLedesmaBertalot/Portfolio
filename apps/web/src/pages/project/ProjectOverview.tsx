@@ -21,7 +21,7 @@ export function ProjectOverview({ project }: Readonly<{ project: Project }>) {
         <ProjectSummary title={title} description={description} />
       </div>
       <div className="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start">
-        <ProjectShot image={image} />
+        <ProjectShot title={title} image={image} />
       </div>
       <div className="lg:col-start-1 lg:row-start-2 lg:px-10">
         <ProjectFacts title={title} stack={stack} repoUrl={repoUrl} demoUrl={demoUrl} />

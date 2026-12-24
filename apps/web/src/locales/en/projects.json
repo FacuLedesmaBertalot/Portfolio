@@ -45,6 +45,7 @@
     "viewLabel": "View details of {{title}}",
     "back": "Back to projects",
     "notFound": "I could not find that project.",
+    "zoomLabel": "Enlarge the screenshot of {{title}}",
     "topics": {
       "overview": "What it is about",
       "implementation": "How it was built",
