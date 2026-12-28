@@ -297,9 +297,9 @@ portfolio/
 
 #### M7-02 · Accesibilidad
 
-- [ ] HTML semántico (header, nav, main, section, footer)
-- [ ] Navegación completa por teclado y foco visible
-- [ ] `aria-label` en botones de íconos y contraste AA
+- [x] HTML semántico (header, nav, main, section, footer)
+- [x] Navegación completa por teclado y foco visible
+- [x] `aria-label` en botones de íconos y contraste AA
 
 #### M7-03 · Performance
 

@@ -1,5 +1,6 @@
 import { Card } from '@/components/ui/Card';
 import { useLocalized } from '@/hooks/i18n/useLocalized';
+import { CardDescription } from '@/sections/projects/CardDescription';
 import { ProjectDetails } from '@/sections/projects/ProjectDetails';
 import { ProjectLinks } from '@/sections/projects/ProjectLinks';
 import { ProjectThumbnail } from '@/sections/projects/ProjectThumbnail';
@@ -24,9 +25,7 @@ export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
         <h3 id={titleId} className="min-h-[2lh] text-2xl font-semibold text-ink">
           {title}
         </h3>
-        <p className="line-clamp-3 min-h-[3lh] text-sm text-ink-muted group-focus-within/card:line-clamp-none group-hover/card:line-clamp-none">
-          {localized(project.description)}
-        </p>
+        <CardDescription text={localized(project.description)} />
         <ProjectDetails slug={project.slug} title={title} stack={project.stack} />
       </Card>
     </article>

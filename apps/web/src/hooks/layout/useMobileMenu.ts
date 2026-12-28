@@ -18,9 +18,15 @@ export function useMobileMenu() {
       setOpen(false);
       buttonRef.current?.focus();
     };
+    const onFocusIn = ({ target }: FocusEvent) => {
+      if (!(target instanceof Element) || !target.matches(':focus-visible')) return;
+      if (!buttonRef.current?.closest('header')?.contains(target)) setOpen(false);
+    };
     document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('focusin', onFocusIn);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('focusin', onFocusIn);
     };
   }, [open]);
 
