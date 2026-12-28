@@ -9,4 +9,13 @@ vi.stubGlobal('matchMedia', (query: string) => ({
   removeEventListener: vi.fn(),
 }));
 
+vi.stubGlobal(
+  'IntersectionObserver',
+  class {
+    observe = vi.fn();
+    unobserve = vi.fn();
+    disconnect = vi.fn();
+  },
+);
+
 afterEach(cleanup);
