@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/Badge';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -8,8 +8,11 @@ import { useLocalized } from '@/hooks/i18n/useLocalized';
 import { formatYearMonth, parseYearMonth } from '@/lib/format/yearMonth';
 import { skillName } from '@/lib/stack/skillName';
 import { CertificateThumbnail } from '@/sections/certificates/CertificateThumbnail';
-import { CertificateViewer } from '@/sections/certificates/CertificateViewer';
 import type { Certificate } from '@/types/certificates';
+
+const CertificateViewer = lazy(async () => ({
+  default: (await import('@/sections/certificates/CertificateViewer')).CertificateViewer,
+}));
 
 interface CertificateRowProps {
   certificate: Certificate;
@@ -66,12 +69,14 @@ export function CertificateRow({ certificate }: Readonly<CertificateRowProps>) {
         </ButtonLink>
       )}
       {viewing && (
-        <CertificateViewer
-          certificate={certificate}
-          onClose={() => {
-            setViewing(false);
-          }}
-        />
+        <Suspense fallback={null}>
+          <CertificateViewer
+            certificate={certificate}
+            onClose={() => {
+              setViewing(false);
+            }}
+          />
+        </Suspense>
       )}
     </article>
   );
