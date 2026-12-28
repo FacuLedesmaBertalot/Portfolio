@@ -6,6 +6,7 @@ import { homeMemory } from '@/lib/projects/homeMemory';
 import { projectPath } from '@/lib/routing/languagePaths';
 import { cx } from '@/lib/ui/cx';
 import { focusRing } from '@/lib/ui/focusRing';
+import { cardReveal } from '@/sections/projects/cardReveal';
 
 interface ProjectDetailsProps {
   slug: string;
@@ -18,7 +19,12 @@ export function ProjectDetails({ slug, title, stack }: Readonly<ProjectDetailsPr
   const language = useLanguage();
 
   return (
-    <div className="-mt-4 grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 ease-out-expo group-focus-within/card:grid-rows-[1fr] group-focus-within/card:opacity-100 group-focus-within/card:duration-250 group-hover/card:grid-rows-[1fr] group-hover/card:opacity-100 group-hover/card:duration-250 motion-reduce:transition-none">
+    <div
+      className={cx(
+        '-mt-4 grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] group-focus-within/card:grid-rows-[1fr] group-focus-within/card:opacity-100 group-hover/card:grid-rows-[1fr] group-hover/card:opacity-100',
+        cardReveal,
+      )}
+    >
       <div className="min-h-0 overflow-hidden">
         <ul aria-label={t('card.stackLabel')} className="flex flex-wrap gap-1.5 pt-4">
           {stack.map((technology) => (

@@ -62,7 +62,7 @@ export function ProjectDeck({ projects, onClear }: Readonly<ProjectDeckProps>) {
       <div className="relative overflow-x-clip py-4">
         <ul
           ref={trackRef}
-          className="grid min-h-[34rem] touch-pan-y justify-items-center sm:min-h-[30rem] select-none transition-[translate] duration-200 ease-out-expo data-dragging:cursor-grabbing data-dragging:transition-none"
+          className="grid max-sm:min-h-[34rem] touch-pan-y justify-items-center sm:h-[30rem] select-none transition-[translate] duration-200 ease-out-expo data-dragging:cursor-grabbing data-dragging:transition-none"
         >
           {projects.map((project, position) => (
             <DeckCard
