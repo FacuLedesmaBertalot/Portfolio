@@ -21,9 +21,13 @@ export function useSceneRelay(stage: HTMLElement | null, mode: RelayMode) {
       frame = 0;
       applyRelay(scene, optics);
     };
+    const sizes = new ResizeObserver(() => {
+      remeasure();
+    });
     const remeasure = () => {
       resetRelay(scene);
       scene = measure();
+      for (const { section } of scene.places) if (section) sizes.observe(section);
       primeRelay(scene, mode);
       apply();
     };
@@ -31,9 +35,8 @@ export function useSceneRelay(stage: HTMLElement | null, mode: RelayMode) {
       if (frame === 0) frame = requestAnimationFrame(apply);
     };
 
-    const sizes = new ResizeObserver(remeasure);
     sizes.observe(stage);
-    for (const { section } of scene.places) if (section) sizes.observe(section);
+    if (stage.nextElementSibling) sizes.observe(stage.nextElementSibling);
     const content = new MutationObserver(remeasure);
     content.observe(stage, { childList: true, subtree: true });
     remeasure();
