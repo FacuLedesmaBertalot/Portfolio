@@ -1,7 +1,10 @@
 import { createContext, useContext } from 'react';
+import type { ScenePlaceEntry } from '@/data/scene/places';
 
 export interface SceneStageValue {
   stage: HTMLElement | null;
+  places: readonly ScenePlaceEntry[];
+  warmed: ReadonlySet<string>;
 }
 
 export const SceneStageContext = createContext<SceneStageValue | null>(null);

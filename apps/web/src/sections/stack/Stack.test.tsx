@@ -23,7 +23,7 @@ describe.each(['es', 'en'] as const)('Stack en %s', (language) => {
   beforeEach(async () => {
     await i18n.changeLanguage(language);
     render(
-      <SceneStageContext value={{ stage: null }}>
+      <SceneStageContext value={{ stage: null, places: [], warmed: new Set() }}>
         <Stack />
       </SceneStageContext>,
     );
