@@ -291,9 +291,9 @@ portfolio/
 #### M7-01 · SEO
 
 - [x] Title y meta description (desde M9-06)
-- [ ] Open Graph con imagen para compartir en LinkedIn: las etiquetas de texto ya están (M9-06); falta la imagen
+- [x] Open Graph con imagen para compartir en LinkedIn: `public/og.jpg` (1200×630, una sola para los dos idiomas, con el Hero y "Software Developer"), con `og:image` y `twitter:card`; falta probarla con el inspector de LinkedIn cuando el sitio esté publicado
 - [x] Prerender del `<head>` de cada ruta, para que el Open Graph esté en el HTML estático (desde M9-06)
-- [ ] Favicon (`sitemap.xml` y `robots.txt` ya salen del build, desde M9-06)
+- [x] Favicon: el Anillo Único en Amber Red, en `favicon.svg`, con `favicon.ico` y `apple-touch-icon.png` (`sitemap.xml` y `robots.txt` ya salen del build, desde M9-06)
 
 #### M7-02 · Accesibilidad
 
