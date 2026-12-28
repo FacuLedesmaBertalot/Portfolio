@@ -24,7 +24,7 @@ Escalas en OKLCH pasadas a hex, con la luminosidad pareja entre escalas y menos 
 | `amber` (Amber Red)    | Acento   | 50 a 900  | `amber-600` `#d5300a` (acento claro), `amber-400` `#fe7b60` (oscuro) |
 | `ochre` (ocre)         | Dibujo   | 100 a 900 | `ochre-300` `#e3c697`, `ochre-400` `#ceab72` (el pasto del Hero)     |
 
-`flame` (`flame-300` `#ffd23f`, `flame-400` `#ffab0f`, `flame-500` `#ff7a00`) es un naranja encendido para el Ojo de Barad-dûr. En la UI solo lo usa el link "Ver detalles" de las tarjetas (`flame-500`).
+`flame` (`flame-300` `#ffd23f`, `flame-400` `#ffab0f`, `flame-500` `#ff7a00`) es un naranja encendido para el Ojo de Barad-dûr. En la UI solo lo usa el link "Ver detalles" de las tarjetas en modo oscuro (`flame-500`); en claro va en `accent` (Amber Red), porque el naranja no llega al contraste AA sobre blanco.
 
 `ochre` es el hermano cálido del ámbar (OKLCH, tono 80, poco croma). Es solo de la ilustración del Hero: nunca un rol ni un color de la UI.
 
