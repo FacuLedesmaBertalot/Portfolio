@@ -304,8 +304,8 @@ portfolio/
 #### M7-03 · Performance
 
 - [ ] Lighthouse por encima de 90 en las cuatro categorías
-- [ ] Imágenes optimizadas y lazy loading
-- [ ] Fuentes con `font-display: swap` y code splitting de lo opcional
+- [x] Imágenes optimizadas y lazy loading
+- [x] Fuentes con `font-display: swap` y code splitting de lo opcional (visores y lógica del formulario; el detalle de proyecto queda en el bundle principal porque separarlo no mejoraba nada)
 
 #### M7-04 · Tests del front
 
