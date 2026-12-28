@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { SkipLink } from '@/components/layout/SkipLink';
+import { useRouteFocus } from '@/hooks/layout/useRouteFocus';
 import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
 import { useSmoothScroll } from '@/hooks/motion/useSmoothScroll';
 import { useDocumentHead } from '@/hooks/seo/useDocumentHead';
@@ -11,6 +12,7 @@ export default function App() {
   const { pathname } = useLocation();
   useSmoothScroll(!usePrefersReducedMotion());
   useDocumentHead();
+  useRouteFocus();
 
   return (
     <div id="top" className="isolate flex min-h-svh flex-col">

@@ -45,6 +45,10 @@
     scroll-margin-top: 5rem;
   }
 
+  :is(h1, h2)[tabindex='-1'] {
+    outline: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
