@@ -310,8 +310,8 @@ portfolio/
 #### M7-04 · Tests del front
 
 - [x] Infraestructura: Vitest, Testing Library y jsdom en `apps/web`, con su script `test` (armada en M10-04); desde acá cada feature nueva suma sus tests
-- [ ] Vitest + Testing Library en `ContactForm` y en los filtros
-- [ ] Test de render de cada sección
+- [x] Vitest + Testing Library en `ContactForm` y en los filtros
+- [x] Test de render de cada sección
 
 #### M7-05 · QA responsive
 
