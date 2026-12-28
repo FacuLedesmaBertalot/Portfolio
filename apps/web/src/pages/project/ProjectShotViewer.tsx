@@ -23,6 +23,8 @@ export function ProjectShotViewer({ title, image, onClose }: Readonly<ProjectSho
       <div className="min-h-0 flex-1 overflow-auto bg-sunken">
         <img
           src={image.src}
+          width={image.width}
+          height={image.height}
           alt={localized(image.alt)}
           decoding="async"
           className="block aspect-video w-full object-contain max-sm:h-[60svh] max-sm:w-auto max-sm:max-w-none"

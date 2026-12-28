@@ -21,6 +21,8 @@ function CertificateMedia({ file, title }: Readonly<{ file: CertificateFile; tit
     return (
       <img
         src={file.src}
+        width={file.width}
+        height={file.height}
         alt={localized(file.alt)}
         decoding="async"
         className={`mx-auto block w-full object-contain ${mediaHeight}`}

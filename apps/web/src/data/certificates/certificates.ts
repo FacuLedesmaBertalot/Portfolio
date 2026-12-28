@@ -14,6 +14,8 @@ export const certificates: readonly Certificate[] = [
     file: {
       kind: 'image',
       src: '/certs/introduccion-ciberseguridad-fundacion-ypf.webp',
+      width: 2000,
+      height: 1414,
       thumb: '/certs/thumbs/introduccion-ciberseguridad-fundacion-ypf.webp',
       alt: {
         es: 'Certificado de la Fundación YPF por aprobar el curso Introducción a Ciberseguridad, con una duración de 3 horas, finalizado el 16 de noviembre de 2026',
@@ -34,6 +36,8 @@ export const certificates: readonly Certificate[] = [
     file: {
       kind: 'image',
       src: '/certs/nest-desarrollo-backend-udemy.webp',
+      width: 1600,
+      height: 1190,
       thumb: '/certs/thumbs/nest-desarrollo-backend-udemy.webp',
       alt: {
         es: 'Certificado de Udemy por completar Nest: Desarrollo backend escalable con Node, de 24 horas, emitido el 21 de septiembre de 2026',
@@ -54,6 +58,8 @@ export const certificates: readonly Certificate[] = [
     file: {
       kind: 'image',
       src: '/certs/javascript-moderno-udemy.webp',
+      width: 1600,
+      height: 1190,
       thumb: '/certs/thumbs/javascript-moderno-udemy.webp',
       alt: {
         es: 'Certificado de Udemy por completar JavaScript Moderno Guía Definitiva, de 52,5 horas, emitido el 13 de abril de 2026',
@@ -74,6 +80,8 @@ export const certificates: readonly Certificate[] = [
     file: {
       kind: 'image',
       src: '/certs/introduccion-git-github-todocode.webp',
+      width: 2112,
+      height: 1632,
       thumb: '/certs/thumbs/introduccion-git-github-todocode.webp',
       alt: {
         es: 'Certificado de finalización de TodoCode por el curso Introducción a Git y GitHub, del 3 de marzo de 2026',
@@ -94,6 +102,8 @@ export const certificates: readonly Certificate[] = [
     file: {
       kind: 'image',
       src: '/certs/desarrollo-web-completo-udemy.webp',
+      width: 1600,
+      height: 1190,
       thumb: '/certs/thumbs/desarrollo-web-completo-udemy.webp',
       alt: {
         es: 'Certificado de Udemy por completar Desarrollo Web Completo con HTML5, CSS3, JS, AJAX, PHP y MySQL, de 82,5 horas, emitido el 17 de febrero de 2026',

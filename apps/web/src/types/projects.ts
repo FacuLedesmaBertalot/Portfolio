@@ -4,6 +4,8 @@ export type ProjectCategory = 'fullstack' | 'frontend' | 'backend';
 
 export interface ProjectImage {
   src: string;
+  width: number;
+  height: number;
   alt: Localized<string>;
 }
 
