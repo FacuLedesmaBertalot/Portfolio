@@ -1,10 +1,5 @@
 import { z } from 'zod';
-
-export const CONTACT_LIMITS = {
-  name: { min: 2, max: 80 },
-  email: { max: 254 },
-  message: { min: 10, max: 2000, links: 3 },
-} as const;
+import { CONTACT_LIMITS } from './limits.ts';
 
 const FORBIDDEN_IN_LINE = /[\p{Cc}\u2028\u2029\u202A-\u202E\u2066-\u2069]/u;
 const FORBIDDEN_IN_TEXT = /[^\P{Cc}\t\n\r]|[\u202A-\u202E\u2066-\u2069]/u;
@@ -50,8 +45,6 @@ export const contactSchema = z.object({
 export type ContactInput = z.infer<typeof contactSchema>;
 
 export type ContactMessage = Omit<ContactInput, 'website'>;
-
-export type ContactField = keyof typeof CONTACT_LIMITS;
 
 export const CONTACT_ERROR_CODES = [
   'errors.validation',
