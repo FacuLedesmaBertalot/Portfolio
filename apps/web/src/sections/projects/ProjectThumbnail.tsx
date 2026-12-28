@@ -14,6 +14,8 @@ export function ProjectThumbnail({ image }: Readonly<ProjectThumbnailProps>) {
       {image ? (
         <img
           src={image.src}
+          width={image.width}
+          height={image.height}
           alt={localized(image.alt)}
           loading="lazy"
           decoding="async"

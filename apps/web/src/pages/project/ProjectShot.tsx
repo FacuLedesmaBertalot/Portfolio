@@ -1,12 +1,15 @@
 import { Maximize2 } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocalized } from '@/hooks/i18n/useLocalized';
 import { cx } from '@/lib/ui/cx';
 import { focusRing } from '@/lib/ui/focusRing';
-import { ProjectShotViewer } from '@/pages/project/ProjectShotViewer';
 import { ProjectThumbnail } from '@/sections/projects/ProjectThumbnail';
 import type { Project } from '@/types/projects';
+
+const ProjectShotViewer = lazy(async () => ({
+  default: (await import('@/pages/project/ProjectShotViewer')).ProjectShotViewer,
+}));
 
 type ProjectShotProps = Pick<Project, 'title' | 'image'>;
 
@@ -39,13 +42,15 @@ export function ProjectShot({ title, image }: Readonly<ProjectShotProps>) {
         )}
       </div>
       {image && open && (
-        <ProjectShotViewer
-          title={name}
-          image={image}
-          onClose={() => {
-            setOpen(false);
-          }}
-        />
+        <Suspense fallback={null}>
+          <ProjectShotViewer
+            title={name}
+            image={image}
+            onClose={() => {
+              setOpen(false);
+            }}
+          />
+        </Suspense>
       )}
     </>
   );

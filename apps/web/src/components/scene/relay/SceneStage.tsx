@@ -4,6 +4,7 @@ import { usePageVisible } from '@/hooks/motion/usePageVisible';
 import { usePrefersReducedMotion } from '@/hooks/motion/usePrefersReducedMotion';
 import { useSceneRelay } from '@/hooks/motion/useSceneRelay';
 import { SceneStageContext, type SceneStageValue } from '@/hooks/scene/sceneStageContext';
+import { useSceneWarmup } from '@/hooks/scene/useSceneWarmup';
 
 function frameClass(frame: PlaceFrame): string {
   switch (frame) {
@@ -24,8 +25,12 @@ export function SceneStage({ children, places = scenePlaces }: Readonly<SceneSta
   const reduced = usePrefersReducedMotion();
   const pageVisible = usePageVisible();
   useSceneRelay(stage, reduced ? 'fade' : 'depth');
+  const warmed = useSceneWarmup(places);
 
-  const value = useMemo<SceneStageValue>(() => ({ stage }), [stage]);
+  const value = useMemo<SceneStageValue>(
+    () => ({ stage, places, warmed }),
+    [stage, places, warmed],
+  );
 
   return (
     <SceneStageContext value={value}>

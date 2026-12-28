@@ -1,12 +1,12 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { contactSchema, type ContactField, type ContactInput } from '@portfolio/shared';
-import { useState } from 'react';
+import type { ContactField, ContactInput } from '@portfolio/shared';
+import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { useForm, type UseFormSetError } from 'react-hook-form';
+import { useForm, type Resolver, type UseFormSetError } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/hooks/i18n/useLanguage';
 import { failureReason, translateFieldError, type FailureReason } from '@/lib/contact/formMessages';
-import { sendContact, type SendContactResult } from '@/lib/contact/sendContact';
+import { loadContactLogic } from '@/lib/contact/loadContactLogic';
+import type { SendContactResult } from '@/lib/contact/sendContact';
 
 export type ContactStatus =
   | { kind: 'idle' }
@@ -16,6 +16,11 @@ export type ContactStatus =
 const IDLE: ContactStatus = { kind: 'idle' };
 
 const fieldNames = ['message', 'name', 'email'] as const satisfies readonly ContactField[];
+
+const resolver: Resolver<ContactInput> = async (values, context, options) => {
+  const { contactResolver } = await loadContactLogic();
+  return contactResolver(values, context, options);
+};
 
 function showServerFields(
   setError: UseFormSetError<ContactInput>,
@@ -43,13 +48,18 @@ export function useContactForm() {
     setFocus,
     formState: { errors, isSubmitting },
   } = useForm<ContactInput>({
-    resolver: zodResolver(contactSchema),
+    resolver,
     defaultValues: { name: '', email: '', message: '', website: '' },
     mode: 'onTouched',
   });
 
+  useEffect(() => {
+    void loadContactLogic();
+  }, []);
+
   const submit = handleSubmit(async (values) => {
     setStatus(IDLE);
+    const { sendContact } = await loadContactLogic();
     const result = await sendContact({ ...values, lang: language });
     if (result.ok) {
       reset();

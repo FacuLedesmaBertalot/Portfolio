@@ -27,6 +27,8 @@ export const projects: readonly Project[] = [
     },
     image: {
       src: '/screenshots/regal-realty.webp',
+      width: 1280,
+      height: 720,
       alt: {
         es: 'Portada de Regal Realty con el menú y el lema “Mucho más que mudarte”',
         en: 'Regal Realty home page with its menu and the headline “Mucho más que mudarte”',
@@ -53,6 +55,8 @@ export const projects: readonly Project[] = [
     },
     image: {
       src: '/screenshots/devwebcamp.webp',
+      width: 1280,
+      height: 720,
       alt: {
         es: 'Portada de DevWebCamp con la fecha del evento y el botón para comprar el pase',
         en: 'DevWebCamp home page with the event date and the button to buy a pass',
@@ -76,6 +80,8 @@ export const projects: readonly Project[] = [
     },
     image: {
       src: '/screenshots/cotizador-prestamos.webp',
+      width: 1280,
+      height: 720,
       alt: {
         es: 'Cotizador de préstamos con el monto, el plazo y el resumen de pagos',
         en: 'Loan calculator showing the amount, the term and the payment summary',
@@ -99,6 +105,8 @@ export const projects: readonly Project[] = [
     },
     image: {
       src: '/screenshots/uptask.webp',
+      width: 1280,
+      height: 720,
       alt: { es: 'Pantalla de inicio de sesión de UpTask', en: 'UpTask sign-in screen' },
     },
     stack: ['PHP', 'MySQL', 'SCSS', JAVASCRIPT, 'MVC'],
@@ -122,6 +130,8 @@ export const projects: readonly Project[] = [
     },
     image: {
       src: '/screenshots/pacientes-veterinaria.webp',
+      width: 1280,
+      height: 720,
       alt: {
         es: 'Pantalla de inicio de sesión del administrador de pacientes de veterinaria',
         en: 'Sign-in screen of the veterinary patient manager',
@@ -145,6 +155,8 @@ export const projects: readonly Project[] = [
     },
     image: {
       src: '/screenshots/vitae-salud.webp',
+      width: 1280,
+      height: 720,
       alt: {
         es: 'Portada de Vitae Salud con los botones para agendar un turno y ver especialistas',
         en: 'Vitae Salud home page with buttons to book an appointment and see the specialists',
@@ -168,6 +180,8 @@ export const projects: readonly Project[] = [
     },
     image: {
       src: '/screenshots/devtree.webp',
+      width: 1280,
+      height: 720,
       alt: {
         es: 'Portada de DevTree para reunir todas las redes sociales en un enlace',
         en: 'DevTree home page for gathering all social profiles in one link',
@@ -205,6 +219,8 @@ export const projects: readonly Project[] = [
     },
     image: {
       src: '/screenshots/smg.webp',
+      width: 1280,
+      height: 720,
       alt: {
         es: 'Portada del sistema de gestión de maquinarias, con venta y alquiler de maquinaria vial',
         en: 'Home page of the machinery management system, offering road machinery sales and rental',
@@ -238,6 +254,8 @@ export const projects: readonly Project[] = [
     },
     image: {
       src: '/screenshots/novamarket.webp',
+      width: 1280,
+      height: 720,
       alt: {
         es: 'Portada de la tienda NovaMarket con un producto destacado',
         en: 'NovaMarket store home page with a featured product',

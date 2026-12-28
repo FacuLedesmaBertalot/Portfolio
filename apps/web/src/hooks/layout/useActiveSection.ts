@@ -14,11 +14,18 @@ export function useActiveSection(ids: readonly string[]): string | null {
       { rootMargin: '-50% 0px -50% 0px' },
     );
 
-    for (const id of ids) {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    }
+    const watch = () => {
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        if (element) observer.observe(element);
+      }
+    };
+    watch();
+    const added = new MutationObserver(watch);
+    const main = document.getElementById('main');
+    if (main) added.observe(main, { childList: true });
     return () => {
+      added.disconnect();
       observer.disconnect();
     };
   }, [ids]);

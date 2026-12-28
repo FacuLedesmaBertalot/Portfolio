@@ -23,6 +23,8 @@ function ThumbnailImage({ src, alt }: Readonly<{ src: string; alt: string }>) {
     <img
       src={src}
       alt={alt}
+      width={72}
+      height={54}
       loading="lazy"
       decoding="async"
       onError={() => {
