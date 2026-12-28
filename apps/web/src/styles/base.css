@@ -41,6 +41,10 @@
     outline-offset: 3px;
   }
 
+  :is(main, footer) :focus-visible {
+    scroll-margin-top: 5rem;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
