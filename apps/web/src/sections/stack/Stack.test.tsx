@@ -1,9 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { skills } from '@/data/stack/skills';
-import { SceneStageContext } from '@/hooks/scene/sceneStageContext';
-import i18n from '@/lib/i18n';
 import { Stack } from '@/sections/stack/Stack';
+import { renderWithProviders } from '@/test/renderWithProviders';
 import type { Skill } from '@/types/skills';
 
 const groups = {
@@ -21,12 +20,7 @@ const namesIn = (group: string) =>
 
 describe.each(['es', 'en'] as const)('Stack en %s', (language) => {
   beforeEach(async () => {
-    await i18n.changeLanguage(language);
-    render(
-      <SceneStageContext value={{ stage: null, places: [], warmed: new Set() }}>
-        <Stack />
-      </SceneStageContext>,
-    );
+    await renderWithProviders(<Stack />, language);
   });
 
   it('muestra los 6 grupos en orden y ninguno queda vacío', () => {
