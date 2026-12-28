@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffac99"/>
+<stop offset="0.35" stop-color="#f24f2f"/>
+<stop offset="0.7" stop-color="#d5300a"/>
+<stop offset="1" stop-color="#821d07"/>
+</linearGradient>
+</defs>
+<g transform="rotate(-16 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M2 32a30 25 0 1 0 60 0a30 25 0 1 0 -60 0ZM11 29a21 15 0 1 0 42 0a21 15 0 1 0 -42 0Z"/>
+<mask id="wall">
+<path fill="#fff" d="M11 29a21 15 0 1 0 42 0a21 15 0 1 0 -42 0Z"/>
+<path fill="#000" d="M11 37a21 15 0 1 0 42 0a21 15 0 1 0 -42 0Z"/>
+</mask>
+<path mask="url(#wall)" fill="#821d07" d="M11 29a21 15 0 1 0 42 0a21 15 0 1 0 -42 0Z"/>
+<path d="M10 24C14 15 23 10.5 34 10.5" fill="none" stroke="#ffe4df" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
