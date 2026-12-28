@@ -1,7 +1,8 @@
 {
   "brand": "Facundo Ledesma",
   "seo": {
-    "description": "Portfolio of Facundo Ledesma, a Full-Stack developer: projects, tech stack, certificates and contact."
+    "description": "Portfolio of Facundo Ledesma, a Full-Stack developer: projects, tech stack, certificates and contact.",
+    "imageAlt": "Facundo Ledesma Bertalot, Software Developer, over a watercolor landscape with a volcanic mountain."
   },
   "skipToContent": "Skip to content",
   "theme": {

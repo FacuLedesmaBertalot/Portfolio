@@ -1,5 +1,5 @@
 import { projects } from '@/data/projects/projects';
-import { ogLocales, SITE_URL } from '@/data/site/seo';
+import { ogLocales, shareImage, SITE_URL } from '@/data/site/seo';
 import { inLanguage, projectRoute } from '@/lib/routing/languagePaths';
 import { defaultLanguage, resources, supportedLanguages, type Language } from '@/locales';
 
@@ -54,6 +54,14 @@ function findPage(language: Language, path: string): Page | undefined {
   return { path, title, description: project.description[language] };
 }
 
+const shareImageTags = (alt: string): HeadTag[] => [
+  openGraph('image', `${SITE_URL}${shareImage.path}`),
+  openGraph('image:width', String(shareImage.width)),
+  openGraph('image:height', String(shareImage.height)),
+  openGraph('image:alt', alt),
+  meta('twitter:card', 'summary_large_image'),
+];
+
 function pageTags(language: Language, { path, title, description }: Page): HeadTag[] {
   const url = pageUrl(path, language);
   const others = supportedLanguages.filter((other) => other !== language);
@@ -69,6 +77,7 @@ function pageTags(language: Language, { path, title, description }: Page): HeadT
     openGraph('url', url),
     openGraph('locale', ogLocales[language]),
     ...others.map((other) => openGraph('locale:alternate', ogLocales[other])),
+    ...shareImageTags(resources[language].common.seo.imageAlt),
   ];
 }
 
