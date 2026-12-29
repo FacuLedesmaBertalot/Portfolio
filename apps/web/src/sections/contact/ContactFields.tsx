@@ -49,7 +49,7 @@ export function AddressFields({ register, fieldError }: Readonly<ContactFieldsPr
               type={type}
               autoComplete={name}
               required
-              className={cx(fieldClasses, 'h-11 sm:h-9')}
+              className={cx(fieldClasses, 'h-11 sm:pointer-fine:h-9')}
             />
           )}
         </FormField>

@@ -315,7 +315,7 @@ portfolio/
 
 #### M7-05 · QA responsive
 
-- [ ] Revisar en 360 px, tablet y desktop
+- [x] Revisar en 360 px, tablet y desktop
 - [ ] Probar en Chrome, Firefox y un navegador móvil
 - [ ] Probar el relevo de escenas, el parallax del cursor y las animaciones del Hero en Safari, Firefox y un móvil real (táctil), y medir el scroll en un teléfono de gama media
 
