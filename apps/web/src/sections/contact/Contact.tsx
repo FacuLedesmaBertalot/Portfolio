@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScenePlace } from '@/components/scene/relay/ScenePlace';
 import { Container } from '@/components/ui/Container';
@@ -5,8 +6,12 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import type { NavSectionId } from '@/data/site/navigation';
 import { cx } from '@/lib/ui/cx';
 import { ContactPostcard } from '@/sections/contact/ContactPostcard';
-import { ShireBackdrop, ShireVeil } from '@/sections/contact/scene/ShireBackdrop';
+import { ShireVeil } from '@/sections/contact/scene/ShireVeil';
 import { SHIRE_STRIP, SHIRE_VISTA } from '@/sections/contact/scene/shireStrip';
+
+const ShireBackdrop = lazy(async () => ({
+  default: (await import('@/sections/contact/scene/ShireBackdrop')).ShireBackdrop,
+}));
 
 const SECTION_ID = 'contact' satisfies NavSectionId;
 const TITLE_ID = 'contact-title';

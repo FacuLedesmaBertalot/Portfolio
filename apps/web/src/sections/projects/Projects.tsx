@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { lazy, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScenePlace } from '@/components/scene/relay/ScenePlace';
 import { Container } from '@/components/ui/Container';
@@ -11,9 +11,13 @@ import { filterProjects, listTechnologies } from '@/lib/projects/filterProjects'
 import { cx } from '@/lib/ui/cx';
 import { ProjectDeck } from '@/sections/projects/ProjectDeck';
 import { ProjectFilters } from '@/sections/projects/ProjectFilters';
-import { CityBackdrop, CityVeil } from '@/sections/projects/scene/CityBackdrop';
+import { CityVeil } from '@/sections/projects/scene/CityVeil';
 import { CITY_STRIP, CITY_VISTA } from '@/sections/projects/scene/cityStrip';
 import { TechTerminal } from '@/sections/projects/TechTerminal';
+
+const CityBackdrop = lazy(async () => ({
+  default: (await import('@/sections/projects/scene/CityBackdrop')).CityBackdrop,
+}));
 
 const SECTION_ID = 'projects' satisfies NavSectionId;
 const TITLE_ID = 'projects-title';
