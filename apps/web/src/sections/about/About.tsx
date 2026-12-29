@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScenePlace } from '@/components/scene/relay/ScenePlace';
 import { Container } from '@/components/ui/Container';
@@ -8,8 +9,12 @@ import { cx } from '@/lib/ui/cx';
 import { AboutBio } from '@/sections/about/AboutBio';
 import { BackgroundList } from '@/sections/about/BackgroundList';
 import { ProfilePhoto } from '@/sections/about/ProfilePhoto';
-import { AboutBackdrop, AboutVeil } from '@/sections/about/scene/AboutBackdrop';
+import { AboutVeil } from '@/sections/about/scene/AboutVeil';
 import { TOWER_STRIP } from '@/sections/about/scene/towerStrip';
+
+const AboutBackdrop = lazy(async () => ({
+  default: (await import('@/sections/about/scene/AboutBackdrop')).AboutBackdrop,
+}));
 
 const SECTION_ID = 'about' satisfies NavSectionId;
 const TITLE_ID = 'about-title';

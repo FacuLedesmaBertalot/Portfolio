@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScenePlace } from '@/components/scene/relay/ScenePlace';
 import { Container } from '@/components/ui/Container';
@@ -7,9 +8,13 @@ import { skillSections } from '@/data/stack/skillSections';
 import { skills } from '@/data/stack/skills';
 import { groupSkills } from '@/lib/stack/groupSkills';
 import { cx } from '@/lib/ui/cx';
-import { GateBackdrop, GateVeil } from '@/sections/stack/scene/GateBackdrop';
+import { GateVeil } from '@/sections/stack/scene/GateVeil';
 import { GATE_STRIP } from '@/sections/stack/scene/gateStrip';
 import { SkillStack } from '@/sections/stack/SkillStack';
+
+const GateBackdrop = lazy(async () => ({
+  default: (await import('@/sections/stack/scene/GateBackdrop')).GateBackdrop,
+}));
 
 const SECTION_ID = 'stack' satisfies NavSectionId;
 const TITLE_ID = 'stack-title';

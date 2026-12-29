@@ -1,4 +1,5 @@
 import type { StillFit } from '@/data/scene/places';
+import { useDocumentTheme } from '@/hooks/layout/useDocumentTheme';
 import { cx } from '@/lib/ui/cx';
 
 const stripFade =
@@ -18,22 +19,41 @@ const themes = [
 interface StillSceneProps {
   section: string;
   fit: StillFit;
+  priority?: boolean;
 }
 
-export function StillScene({ section, fit }: Readonly<StillSceneProps>) {
-  return themes.map(({ theme, visibility }) => (
+const base = 'pointer-events-none absolute inset-x-0 top-0 -z-10 w-full object-cover';
+
+function PriorityStill({ section, fit }: Readonly<Omit<StillSceneProps, 'priority'>>) {
+  const theme = useDocumentTheme();
+
+  return (
     <img
-      key={theme}
       src={`/scenes/${section}-${theme}.webp`}
       alt=""
       data-still={section}
-      loading="lazy"
-      decoding="async"
-      className={cx(
-        'pointer-events-none absolute inset-x-0 top-0 -z-10 w-full object-cover',
-        fitClasses[fit],
-        visibility,
-      )}
+      fetchPriority="high"
+      className={cx(base, fitClasses[fit])}
     />
-  ));
+  );
+}
+
+export function StillScene({ section, fit, priority = false }: Readonly<StillSceneProps>) {
+  if (priority) return <PriorityStill section={section} fit={fit} />;
+
+  return (
+    <>
+      {themes.map(({ theme, visibility }) => (
+        <img
+          key={theme}
+          src={`/scenes/${section}-${theme}.webp`}
+          alt=""
+          data-still={section}
+          loading="lazy"
+          decoding="async"
+          className={cx(base, fitClasses[fit], visibility)}
+        />
+      ))}
+    </>
+  );
 }

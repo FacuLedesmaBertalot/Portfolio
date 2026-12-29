@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, useEffect } from 'react';
 import { useParams } from 'react-router';
 import { ScenePlace } from '@/components/scene/relay/ScenePlace';
 import { SceneStage } from '@/components/scene/relay/SceneStage';
@@ -9,8 +9,11 @@ import { cx } from '@/lib/ui/cx';
 import { ProjectNotFound } from '@/pages/project/ProjectNotFound';
 import { ProjectOverview } from '@/pages/project/ProjectOverview';
 import { ProjectVeil } from '@/pages/project/ProjectVeil';
-import { CityBackdrop } from '@/sections/projects/scene/CityBackdrop';
 import { CITY_STRIP_TALL } from '@/sections/projects/scene/cityStrip';
+
+const CityBackdrop = lazy(async () => ({
+  default: (await import('@/sections/projects/scene/CityBackdrop')).CityBackdrop,
+}));
 
 export function ProjectPage() {
   const { slug } = useParams();

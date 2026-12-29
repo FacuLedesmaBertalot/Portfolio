@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react';
+import { Suspense, useMemo, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { StillScene } from '@/components/scene/still/StillScene';
 import type { ScenePlaceId } from '@/data/scene/places';
@@ -20,7 +20,10 @@ export function ScenePlace({ id, children }: Readonly<ScenePlaceProps>) {
     [stage, id],
   );
   if (still && index >= 0) {
-    return <StillScene section={places[index].section} fit={places[index].still} />;
+    const { section, still: fit } = places[index];
+    return <StillScene section={section} fit={fit} priority={index === 0} />;
   }
-  return slot && mounted ? createPortal(children, slot) : null;
+  return slot && mounted
+    ? createPortal(<Suspense fallback={null}>{children}</Suspense>, slot)
+    : null;
 }

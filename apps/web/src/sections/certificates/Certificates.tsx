@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScenePlace } from '@/components/scene/relay/ScenePlace';
 import { Container } from '@/components/ui/Container';
@@ -5,8 +6,12 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import type { NavSectionId } from '@/data/site/navigation';
 import { cx } from '@/lib/ui/cx';
 import { CertificateList } from '@/sections/certificates/CertificateList';
-import { ValeBackdrop, ValeVeil } from '@/sections/certificates/scene/ValeBackdrop';
+import { ValeVeil } from '@/sections/certificates/scene/ValeVeil';
 import { VALE_STRIP, VALE_VISTA } from '@/sections/certificates/scene/valeStrip';
+
+const ValeBackdrop = lazy(async () => ({
+  default: (await import('@/sections/certificates/scene/ValeBackdrop')).ValeBackdrop,
+}));
 
 const SECTION_ID = 'certificates' satisfies NavSectionId;
 const TITLE_ID = 'certificates-title';

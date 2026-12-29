@@ -36,6 +36,18 @@ export function resolveTheme(): Theme {
   return readStoredTheme() ?? getSystemTheme();
 }
 
+export function getDocumentTheme(): Theme {
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
+
+export function watchDocumentTheme(listener: () => void): () => void {
+  const observer = new MutationObserver(listener);
+  observer.observe(document.documentElement, { attributeFilter: ['class'] });
+  return () => {
+    observer.disconnect();
+  };
+}
+
 export function applyTheme(theme: Theme): void {
   document.documentElement.classList.toggle('dark', theme === 'dark');
 }

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { lazy, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DownloadCvButton } from '@/components/cv/DownloadCvButton';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -11,9 +11,13 @@ import { useHeroSequence } from '@/hooks/typewriter/useHeroSequence';
 import { useInView } from '@/hooks/motion/useInView';
 import { usePageVisible } from '@/hooks/motion/usePageVisible';
 import { cx } from '@/lib/ui/cx';
-import { HeroBackdrop, HeroVeil } from '@/sections/hero/HeroBackdrop';
+import { HeroVeil } from '@/sections/hero/HeroVeil';
 import { HeroTitle } from '@/sections/hero/HeroTitle';
 import { HERO_BAND, SCENE_HEIGHT } from '@/sections/hero/scene/sceneHeight';
+
+const HeroBackdrop = lazy(async () => ({
+  default: (await import('@/sections/hero/HeroBackdrop')).HeroBackdrop,
+}));
 
 const SECTION_ID = 'hero';
 const TITLE_ID = 'hero-title';
