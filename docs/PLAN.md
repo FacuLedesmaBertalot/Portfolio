@@ -132,6 +132,7 @@ portfolio/
 - [x] Profundidad al hacer scroll en el Hero, junto con el parallax del cursor (hoy es el primer lugar del relevo de escenas, `mount-doom`, armado en M2-02)
 
 > Relevo de escenas: el fondo es un solo viaje por la Tierra Media y una cámara pasa de un lugar al siguiente con el scroll, en profundidad (al bajar se aleja). Cada sección suma su lugar en `data/scene/places.ts` y lo dibuja dentro de `<ScenePlace id="...">`, con sus capas declaradas con `relayProps` (reglas en DESIGN.md, "Relevo de escenas al hacer scroll"). Solo el fondo se mueve; el contenido nunca.
+> En celular (menos de 768 px) no hay relevo ni Lenis: cada sección lleva su escena como una imagen que scrollea con el contenido. Si se cambia el dibujo de una escena, hay que regenerar las imágenes de `public/scenes/` con `npm run scenes:render` (con `npm run dev` levantado y Chrome instalado).
 > Decisión de Facundo: cada sección tiene su escena del Señor de los Anillos (mismo estilo acuarela y misma paleta que el Hero), en este orden: Hero → Monte del Destino, Sobre mí → Barad-dûr, Stack técnico → la Puerta Negra, Proyectos → Minas Tirith (muy alejada), Certificados → Rivendel, Contacto → la Comarca. El CV no tiene escena propia, porque es un botón y no una sección. Cada escena se dibuja cuando se arma su módulo; no por adelantado. El detalle de cada proyecto (Módulo 11) reutiliza Minas Tirith como fondo fijo.
 
 #### M2-02 · Sección Sobre mí
