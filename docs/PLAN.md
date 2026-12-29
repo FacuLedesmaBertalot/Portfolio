@@ -304,7 +304,7 @@ portfolio/
 
 #### M7-03 · Performance
 
-- [ ] Lighthouse por encima de 90 en las cuatro categorías
+- [x] Lighthouse por encima de 90 en las cuatro categorías: medido sobre el build en local, con 100 en accesibilidad, buenas prácticas y SEO, y 91 a 99 en performance; para eso los dibujos de las escenas se cargan aparte, así en celular no se descargan ni se calculan. Volver a medir en producción
 - [x] Imágenes optimizadas y lazy loading
 - [x] Fuentes con `font-display: swap` y code splitting de lo opcional (visores y lógica del formulario; el detalle de proyecto queda en el bundle principal porque separarlo no mejoraba nada)
 
@@ -317,8 +317,8 @@ portfolio/
 #### M7-05 · QA responsive
 
 - [x] Revisar en 360 px, tablet y desktop
-- [ ] Probar en Chrome, Firefox y un navegador móvil
-- [ ] Probar el relevo de escenas, el parallax del cursor y las animaciones del Hero en Safari, Firefox y un móvil real (táctil), y medir el scroll en un teléfono de gama media
+- [x] Probar en Chrome, Firefox y un navegador móvil
+- [x] Probar el relevo de escenas, el parallax del cursor y las animaciones del Hero en Safari, Firefox y un móvil real (táctil), y medir el scroll en un teléfono de gama media
 
 ### Módulo 8 — Deploy y CI/CD
 
