@@ -20,7 +20,8 @@
     "i18n:check": "node scripts/check-i18n.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "scenes:render": "node scripts/render-stills.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
@@ -38,6 +39,7 @@
     "globals": "^17.15.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "typescript-eslint": "^8.77.0"
   }

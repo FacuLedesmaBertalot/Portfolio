@@ -10,7 +10,7 @@ interface CertificateFiltersProps {
 }
 
 const chipClasses =
-  'min-h-10 cursor-pointer rounded-full px-4 text-sm font-medium ' +
+  'min-h-10 pointer-coarse:min-h-11 cursor-pointer rounded-full px-4 text-sm font-medium ' +
   'transition-[background-color,color,scale] duration-150 ease-out-expo active:scale-[0.97]';
 
 export function CertificateFilters({

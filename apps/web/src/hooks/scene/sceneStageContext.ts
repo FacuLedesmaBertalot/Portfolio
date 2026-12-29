@@ -5,6 +5,7 @@ export interface SceneStageValue {
   stage: HTMLElement | null;
   places: readonly ScenePlaceEntry[];
   warmed: ReadonlySet<string>;
+  still: boolean;
 }
 
 export const SceneStageContext = createContext<SceneStageValue | null>(null);

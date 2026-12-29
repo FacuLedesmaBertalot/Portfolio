@@ -48,7 +48,7 @@ export function TerminalPrompt({
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"
-        className="min-h-9 min-w-0 flex-1 rounded-sm bg-transparent px-1 text-base text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-focus sm:text-sm [&::-webkit-calendar-picker-indicator]:hidden!"
+        className="min-h-9 pointer-coarse:min-h-11 min-w-0 flex-1 rounded-sm bg-transparent px-1 text-base text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-focus sm:text-sm [&::-webkit-calendar-picker-indicator]:hidden!"
       />
       <datalist id={listId}>
         {technologies.map((option) => (
@@ -65,7 +65,13 @@ export function TerminalPrompt({
           <X size={14} aria-hidden />
         </Button>
       )}
-      <Button type="submit" variant="ghost" size="sm" aria-label={t('terminal.run')}>
+      <Button
+        type="submit"
+        variant="ghost"
+        size="sm"
+        className="pointer-coarse:min-w-11"
+        aria-label={t('terminal.run')}
+      >
         <CornerDownLeft size={16} aria-hidden />
       </Button>
     </form>

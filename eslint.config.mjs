@@ -144,6 +144,11 @@ export default defineConfig([
     },
   },
 
+  {
+    files: ['scripts/render-stills.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+
   // Siempre al final: apaga las reglas de formato que chocan con Prettier
   prettier,
 ]);

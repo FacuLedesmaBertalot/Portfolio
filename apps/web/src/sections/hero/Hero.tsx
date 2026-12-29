@@ -13,7 +13,7 @@ import { usePageVisible } from '@/hooks/motion/usePageVisible';
 import { cx } from '@/lib/ui/cx';
 import { HeroBackdrop, HeroVeil } from '@/sections/hero/HeroBackdrop';
 import { HeroTitle } from '@/sections/hero/HeroTitle';
-import { SCENE_HEIGHT } from '@/sections/hero/scene/sceneHeight';
+import { HERO_BAND, SCENE_HEIGHT } from '@/sections/hero/scene/sceneHeight';
 
 const SECTION_ID = 'hero';
 const TITLE_ID = 'hero-title';
@@ -41,6 +41,7 @@ export function Hero() {
       className={cx(
         'relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden pt-16 pb-(--scene-h) md:pt-24 lg:pb-24',
         SCENE_HEIGHT,
+        HERO_BAND,
       )}
     >
       <ScenePlace id="mount-doom">

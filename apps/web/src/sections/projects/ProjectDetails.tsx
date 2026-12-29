@@ -41,7 +41,7 @@ export function ProjectDetails({ slug, title, stack }: Readonly<ProjectDetailsPr
             homeMemory.scrollY = window.scrollY;
           }}
           className={cx(
-            'mt-2 inline-flex min-h-9 items-center rounded-md text-sm font-medium text-accent underline underline-offset-4 dark:text-flame-500',
+            'mt-2 inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-md text-sm font-medium text-accent underline underline-offset-4 dark:text-flame-500',
             focusRing,
           )}
         >

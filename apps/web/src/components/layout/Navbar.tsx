@@ -26,7 +26,10 @@ export function Navbar() {
       <Container className="flex h-16 items-center justify-between">
         <SectionLink
           section="top"
-          className={cx('rounded-md font-display text-xl font-semibold text-ink', focusRing)}
+          className={cx(
+            'inline-flex min-h-11 items-center rounded-md font-display text-xl font-semibold text-ink',
+            focusRing,
+          )}
         >
           {t('brand')}
         </SectionLink>

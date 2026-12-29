@@ -12,7 +12,7 @@ interface ProjectFiltersProps {
 const categoryOptions = ['all', ...projectCategories] as const;
 
 const tabClasses =
-  '-mb-px min-h-10 cursor-pointer whitespace-nowrap rounded-t-md border border-t-2 px-1 text-xs max-sm:font-sans ' +
+  '-mb-px min-h-10 min-w-11 pointer-coarse:min-h-11 cursor-pointer whitespace-nowrap rounded-t-md border border-t-2 px-1 text-xs max-sm:font-sans ' +
   'transition-colors duration-150 focus-visible:ring-inset sm:px-4 sm:text-sm';
 
 export function ProjectFilters({ category, onChange }: Readonly<ProjectFiltersProps>) {

@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { SceneStageContext } from '@/hooks/scene/sceneStageContext';
 import i18n from '@/lib/i18n';
 
-const emptyStage = { stage: null, places: [], warmed: new Set<string>() };
+const emptyStage = { stage: null, places: [], warmed: new Set<string>(), still: false };
 
 export function TestProviders({ children }: Readonly<{ children: ReactNode }>) {
   return (

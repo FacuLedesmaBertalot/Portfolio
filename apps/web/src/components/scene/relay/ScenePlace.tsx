@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { StillScene } from '@/components/scene/still/StillScene';
 import type { ScenePlaceId } from '@/data/scene/places';
 import { useNearViewport } from '@/hooks/scene/useNearViewport';
 import { useSceneStage } from '@/hooks/scene/sceneStageContext';
@@ -10,7 +11,7 @@ interface ScenePlaceProps {
 }
 
 export function ScenePlace({ id, children }: Readonly<ScenePlaceProps>) {
-  const { stage, places, warmed } = useSceneStage();
+  const { stage, places, warmed, still } = useSceneStage();
   const index = places.findIndex((place) => place.id === id);
   const near = useNearViewport(places[index]?.section);
   const mounted = index === 0 || near || warmed.has(id);
@@ -18,5 +19,8 @@ export function ScenePlace({ id, children }: Readonly<ScenePlaceProps>) {
     () => stage?.querySelector<HTMLElement>(`[data-place="${id}"]`) ?? null,
     [stage, id],
   );
+  if (still && index >= 0) {
+    return <StillScene section={places[index].section} fit={places[index].still} />;
+  }
   return slot && mounted ? createPortal(children, slot) : null;
 }

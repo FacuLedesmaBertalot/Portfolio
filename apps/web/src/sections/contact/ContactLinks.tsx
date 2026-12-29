@@ -42,7 +42,7 @@ export function ContactLinks() {
         ref={emailRef}
         href={emailHref}
         className={cx(
-          'mr-auto inline-flex min-h-11 items-center rounded-md text-sm font-medium text-link underline underline-offset-4 max-sm:basis-full sm:min-h-9',
+          'mr-auto inline-flex min-h-11 items-center rounded-md text-sm font-medium text-link underline underline-offset-4 max-sm:basis-full sm:pointer-fine:min-h-9',
           focusRing,
         )}
       >
