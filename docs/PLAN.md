@@ -351,13 +351,7 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 - [ ] Contra spam: probar los dos límites ya desplegados
 - [ ] Si igual llega spam, sumar Cloudflare Turnstile al formulario
 
-#### M8-05 · Dominio
-
-- [ ] `devledesmabertalot.com` apuntando al front
-- [ ] `api.devledesmabertalot.com` apuntando a la API
-- [ ] HTTPS activo y CORS actualizado con el dominio final
-- [ ] Si el dominio no envía correo, SPF `-all` y DMARC `reject`, para que no se pueda suplantar
-- [ ] Verificación en dos pasos y renovación automática en el registrador
+> Dominio propio (antes M8-05) se descartó: no se va a renovar, así que el sitio y la API usan las direcciones `.vercel.app`. El código M8-06 no cambia.
 
 #### M8-06 · Monitoreo y documentación
 
@@ -515,13 +509,13 @@ Alcance reducido: hoy cada proyecto tiene una sola captura (`image`), así que a
 | 6      | M6                     | Formulario de contacto funcionando de punta a punta                                                                 |
 | 7      | M9-03 a M9-07 + M10-04 | Sitio completo en los dos idiomas, rutas `/es` y `/en`, y tests del stack con la infraestructura de tests del front |
 | 8      | M7                     | SEO (con prerender), accesibilidad, performance y tests                                                             |
-| 9      | M8-03 a M8-06          | Todo publicado de una vez: front y API en Vercel, con el dominio final                                              |
+| 9      | M8-03, M8-04 y M8-06   | Todo publicado: front y API en Vercel, con sus direcciones `.vercel.app`                                            |
 
 **Prioridades:**
 
 - MVP: Hero, Sobre mí, Stack técnico, Proyectos con su detalle, CV y contacto por email. Certificados, backend y extras se suman después.
 - Opcionales (solo si sobra tiempo): M11-06.
-- No se publica nada hasta terminar los módulos 0 a 7 y el 9: el deploy (M8-03 a M8-06) va al final. Mientras tanto, el sitio se mide y se prueba en local (`npm run build` y `vite preview`, también desde el teléfono por la red local).
+- No se publica nada hasta terminar los módulos 0 a 7 y el 9: el deploy (M8-03, M8-04 y M8-06) va al final. Mientras tanto, el sitio se mide y se prueba en local (`npm run build` y `vite preview`, también desde el teléfono por la red local).
 
 ## 10. Ideas para más adelante (fuera del alcance actual)
 
