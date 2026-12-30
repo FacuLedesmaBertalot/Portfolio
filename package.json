@@ -20,7 +20,7 @@
     "i18n:check": "node scripts/check-i18n.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky",
+    "prepare": "husky || exit 0",
     "scenes:render": "node scripts/render-stills.mjs"
   },
   "devDependencies": {
