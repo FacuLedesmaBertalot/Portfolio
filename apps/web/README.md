@@ -10,6 +10,12 @@ Desde la raíz del monorepo (`npm run dev` levanta web y api juntas; `npm run li
 - `npm run build -w apps/web`: chequeo de tipos y build de producción.
 - `npm run lint -w apps/web`: ESLint (la configuración compartida está en `eslint.config.mjs`, en la raíz).
 - `npm run typecheck -w apps/web`: solo TypeScript.
+- `npm run test -w apps/web`: Vitest + Testing Library.
+- `npm run preview -w apps/web`: sirve el build ya compilado.
+
+## Publicación
+
+Proyecto `portfolio` de Vercel, con Root Directory `apps/web`. La única variable es `VITE_API_URL` (ver `.env.example`); las cabeceras y las rutas están en `vercel.json`. Si cambia la dirección de la API, hay que actualizar también la CSP de ese archivo.
 
 ## Convenciones
 

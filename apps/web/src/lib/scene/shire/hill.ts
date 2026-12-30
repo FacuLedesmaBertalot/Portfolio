@@ -18,7 +18,6 @@ const line = rolling(
    1300,384 1450,342 1600,308 1800,272 2100,240 2600,222 4000,220`,
   { seed: 3079, amplitude: 4 },
 );
-export const hillLine = line;
 
 export const hill = {
   body: ridge(line, SHIRE_FRAME),

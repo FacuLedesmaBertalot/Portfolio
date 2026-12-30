@@ -296,7 +296,7 @@ portfolio/
 #### M7-01 · SEO
 
 - [x] Title y meta description (desde M9-06)
-- [x] Open Graph con imagen para compartir en LinkedIn: `public/og.jpg` (1200×630, una sola para los dos idiomas, con el retrato y "Software Developer" (desde M2-06)), con `og:image` y `twitter:card`; falta probarla con el inspector de LinkedIn cuando el sitio esté publicado
+- [x] Open Graph con imagen para compartir en LinkedIn: `public/og.jpg` (1200×630, una sola para los dos idiomas, con el retrato y "Software Developer", desde M2-06), con `og:image` y `twitter:card`; probada con el inspector de LinkedIn
 - [x] Prerender del `<head>` de cada ruta, para que el Open Graph esté en el HTML estático (desde M9-06)
 - [x] Favicon: el Anillo Único en Amber Red, en `favicon.svg`, con `favicon.ico` y `apple-touch-icon.png` (`sitemap.xml` y `robots.txt` ya salen del build, desde M9-06)
 
@@ -358,11 +358,11 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 > Dominio propio (antes M8-05) se descartó: no se va a renovar, así que el sitio y la API usan las direcciones `.vercel.app`. El código M8-06 no cambia.
 
-#### M8-06 · Monitoreo y documentación
+#### M8-06 · Documentación
 
-- [ ] Analytics liviano (Umami o Plausible)
-- [ ] Monitor de uptime para la API
-- [ ] README con capturas, stack y cómo correr el proyecto
+> Analytics y monitor de uptime se descartaron: un portfolio no los necesita.
+
+- [x] README con capturas, stack y cómo correr el proyecto
 
 ## 6. Módulo 9 — Inglés / Español
 
