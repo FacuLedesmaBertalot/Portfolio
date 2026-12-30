@@ -10,7 +10,7 @@ export const regalRealtyDetail: ProjectDetail = {
     en: 'I built it with semantic HTML, hand-written CSS and plain JavaScript. The script filters properties by type, price and location, converts prices between pesos and dollars, opens a modal when a filter is missing or nothing matches, and walks through the quality survey step by step. Images are in AVIF so every page stays light.',
   },
   deployment: {
-    es: 'Es un sitio estático: se publica tal cual, sin proceso de build ni servidor. Hoy vive en un subdominio de mi dominio propio.',
-    en: 'It is a static site: it is published as is, with no build step and no server. It now lives on a subdomain of my own domain.',
+    es: 'Es un sitio estático: se publica tal cual, sin proceso de build ni servidor.',
+    en: 'It is a static site: it is published as is, with no build step and no server.',
   },
 };

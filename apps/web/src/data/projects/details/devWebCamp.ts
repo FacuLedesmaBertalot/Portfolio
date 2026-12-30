@@ -10,7 +10,7 @@ export const devWebCampDetail: ProjectDetail = {
     en: 'The backend is PHP 8 with an MVC architecture: a Router, Active Record models on top of MySQL with prepared statements, and one controller per part of the system. The interface uses SCSS with BEM and JavaScript with Fetch for the asynchronous parts, such as checking the seats left in each workshop. Passwords are stored hashed, access recovery uses a token sent by email with PHPMailer, and the dashboard is protected with sessions and server-side pagination. Gulp compiles the styles and optimizes the images.',
   },
   deployment: {
-    es: 'Lo desarrollé en local con un Virtual Host de XAMPP, que evita problemas con las rutas relativas y se parece más a producción. Hoy está publicado en un subdominio de mi dominio propio.',
-    en: 'I developed it locally with an XAMPP Virtual Host, which avoids relative path issues and is closer to production. It is now published on a subdomain of my own domain.',
+    es: 'Lo desarrollé en local con un Virtual Host de XAMPP, que evita problemas con las rutas relativas y se parece más a producción.',
+    en: 'I developed it locally with an XAMPP Virtual Host, which avoids relative path issues and is closer to production.',
   },
 };
