@@ -1,6 +1,5 @@
 import { z } from 'zod';
-
-const blankAsUnset = (value: unknown) => (value === '' ? undefined : value);
+import { blankAsUnset } from './blank-as-unset.js';
 
 const address = z.preprocess(blankAsUnset, z.email().optional());
 

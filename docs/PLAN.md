@@ -342,13 +342,13 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M8-04 · Deploy de la API
 
-- [ ] Segundo proyecto de Vercel desde el mismo repo, con raíz en `apps/api`, que corre Express como función
-- [ ] Contra spam: guardar los contadores del rate limit en un Redis externo (Upstash), porque en Vercel puede haber varias instancias y se reinician
-- [ ] Secrets configurados en la plataforma
-- [ ] `NODE_ENV=production`, para que Express no muestre trazas de error
-- [ ] Comprobar que `/api/health` responde ya desplegada
-- [ ] Contra spam: configurar `trust proxy` con la cantidad exacta de proxies de la plataforma, para que el rate limit vea la IP real y no se pueda falsear con `X-Forwarded-For`
-- [ ] Contra spam: probar los dos límites ya desplegados
+- [x] Segundo proyecto de Vercel desde el mismo repo, con raíz en `apps/api`, que corre Express como función
+- [x] Contra spam: guardar los contadores del rate limit en un Redis externo (Upstash), porque en Vercel puede haber varias instancias y se reinician
+- [x] Secrets configurados en la plataforma
+- [x] Sin trazas de error hacia afuera (las corta el manejador de errores); `NODE_ENV` no se carga a mano en Vercel, porque npm saltearía las dependencias de desarrollo y el build fallaría
+- [x] Comprobar que `/api/health` responde ya desplegada
+- [x] Contra spam: configurar `trust proxy` con la cantidad exacta de proxies de la plataforma, para que el rate limit vea la IP real y no se pueda falsear con `X-Forwarded-For`
+- [x] Contra spam: probar los dos límites ya desplegados (el de IP, con 6 envíos en la preview; el diario cuenta en Redis y su tope de 50 lo cubren los tests)
 - [ ] Si igual llega spam, sumar Cloudflare Turnstile al formulario
 
 > Dominio propio (antes M8-05) se descartó: no se va a renovar, así que el sitio y la API usan las direcciones `.vercel.app`. El código M8-06 no cambia.

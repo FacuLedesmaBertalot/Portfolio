@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { mailCredentials, mailEnvShape } from './mail.js';
+import { redisCredentials, redisEnvShape } from './redis.js';
 
 const baseSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
@@ -7,15 +8,22 @@ const baseSchema = z.object({
   CORS_ORIGIN: z.url().refine((value) => new URL(value).origin === value, {
     error: 'debe ser un origen, sin ruta ni barra final (ej: http://localhost:5173)',
   }),
+  VERCEL: z.string().optional(),
   ...mailEnvShape,
+  ...redisEnvShape,
 });
 
+const credentialGroups = [
+  { keys: mailCredentials, message: 'falta para enviar el correo' },
+  { keys: redisCredentials, message: 'falta para el rate limit' },
+];
+
 const envSchema = baseSchema.superRefine((env, context) => {
-  const missing = mailCredentials.filter((key) => !env[key]);
-  const partial = missing.length < mailCredentials.length;
-  if (missing.length === 0 || (!partial && env.NODE_ENV !== 'production')) return;
-  for (const key of missing) {
-    context.addIssue({ code: 'custom', path: [key], message: 'falta para enviar el correo' });
+  const isDeployed = env.NODE_ENV === 'production' || env.VERCEL !== undefined;
+  for (const { keys, message } of credentialGroups) {
+    const missing = keys.filter((key) => !env[key]);
+    if (!isDeployed && missing.length === keys.length) continue;
+    for (const key of missing) context.addIssue({ code: 'custom', path: [key], message });
   }
 });
 

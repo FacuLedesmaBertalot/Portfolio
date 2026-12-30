@@ -12,10 +12,11 @@
     "npm": ">=10"
   },
   "scripts": {
-    "dev": "concurrently -n web,api -c cyan,green \"npm run dev -w apps/web\" \"npm run dev -w apps/api\"",
+    "dev": "concurrently -n shared,web,api -c yellow,cyan,green \"npm run dev -w packages/shared\" \"npm run dev -w apps/web\" \"npm run dev -w apps/api\"",
     "build": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "pretest": "npm run build -w packages/shared",
     "test": "npm run test --workspaces --if-present",
     "i18n:check": "node scripts/check-i18n.mjs",
     "format": "prettier --write .",
