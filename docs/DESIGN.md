@@ -509,7 +509,7 @@ El formulario es una postal apaisada (`ContactPostcard`), a la izquierda, de 36 
 
 ### Correo de contacto
 
-El correo que llega a `CONTACT_TO` (`apps/api/src/templates/contact-mail.ts`) sigue la idea de la postal: una tarjeta con borde de correo aéreo en Sky Blue y Amber Red sobre Cloudy White, encabezado en Sky Blue, quién escribe, el mensaje y cómo responder.
+El correo que llega a `CONTACT_TO` (`apps/api/src/templates/contact-mail.ts`) sigue la idea de la postal: una tarjeta blanca de esquinas redondeadas sobre Cloudy White, con una banda fina en Sky Blue y el anillo del favicon en Amber Red como sello. El título dice quién escribe, con su email debajo; después van el mensaje y, en gris, cómo responder.
 
 - Siempre claro, con los colores en hex copiados del tema: los clientes de correo no leen variables CSS.
 - Maquetado con tablas y estilos en línea, sin imágenes, fuentes ni hojas de estilo externas.
