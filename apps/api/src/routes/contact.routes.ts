@@ -5,18 +5,19 @@ import { createDailyLimiter, createIpLimiter } from '../middlewares/rate-limit.j
 import { requireJson } from '../middlewares/require-json.js';
 import { validateContact } from '../middlewares/validate-contact.js';
 import type { SendContactMail } from '../services/mail.service.js';
+import type { CreateStore } from '../services/rate-limit-store.js';
 
-export function createContactRouter(sendMail: SendContactMail): Router {
+export function createContactRouter(sendMail: SendContactMail, createStore: CreateStore): Router {
   const router = Router();
 
   router.post(
     '/contact',
-    createIpLimiter(),
+    createIpLimiter(createStore),
     requireJson,
     express.json({ limit: '10kb' }),
     honeypot,
     validateContact,
-    createDailyLimiter(),
+    createDailyLimiter(createStore),
     createContactController(sendMail),
   );
 
