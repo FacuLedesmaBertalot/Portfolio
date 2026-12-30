@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   ci:
-    # Este nombre es el que exige la regla de main: si lo cambiás, actualizá .github/rulesets/main.json
+    # Este nombre es el que exige la regla de main: si lo cambiás, actualizala en Settings > Rules
     name: CI (lint, typecheck, test, build)
     runs-on: ubuntu-latest
     timeout-minutes: 15
