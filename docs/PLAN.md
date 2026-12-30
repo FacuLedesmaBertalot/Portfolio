@@ -152,6 +152,11 @@ portfolio/
 - [x] Dejar armada la forma para cargar después los textos de Sobre mí y Experiencia
 - [x] Quitar la terminal decorativa de Sobre mí
 
+#### M2-06 · Retrato
+
+- [x] Retrato ilustrado en acuarela en Sobre mí, en WebP de 480×600, con texto alternativo en los dos idiomas
+- [x] Imagen para compartir con el retrato, el nombre y "Software Developer" (reemplaza a la del Hero, de M7-01)
+
 ## 4. Módulos 3 a 5
 
 ### Módulo 3 — Proyectos
@@ -291,7 +296,7 @@ portfolio/
 #### M7-01 · SEO
 
 - [x] Title y meta description (desde M9-06)
-- [x] Open Graph con imagen para compartir en LinkedIn: `public/og.jpg` (1200×630, una sola para los dos idiomas, con el Hero y "Software Developer"), con `og:image` y `twitter:card`; falta probarla con el inspector de LinkedIn cuando el sitio esté publicado
+- [x] Open Graph con imagen para compartir en LinkedIn: `public/og.jpg` (1200×630, una sola para los dos idiomas, con el retrato y "Software Developer" (desde M2-06)), con `og:image` y `twitter:card`; falta probarla con el inspector de LinkedIn cuando el sitio esté publicado
 - [x] Prerender del `<head>` de cada ruta, para que el Open Graph esté en el HTML estático (desde M9-06)
 - [x] Favicon: el Anillo Único en Amber Red, en `favicon.svg`, con `favicon.ico` y `apple-touch-icon.png` (`sitemap.xml` y `robots.txt` ya salen del build, desde M9-06)
 
