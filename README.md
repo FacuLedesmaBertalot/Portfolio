@@ -2,20 +2,31 @@
 
 Portfolio personal bilingüe (español / inglés) de Facundo Ledesma, con las secciones Sobre mí, Stack técnico, Proyectos, Certificados, Descargar CV y Contacto.
 
-Agregar un proyecto, un certificado o una tecnología es editar un archivo de datos tipado, sin tocar componentes.
+**Sitio:** <https://devledesmabertalot.vercel.app>
 
-> El proyecto está en construcción. El avance y lo que sigue están en [`docs/PLAN.md`](./docs/PLAN.md).
+![Inicio del sitio, con el nombre, el título que se escribe solo y la montaña de fondo](./docs/screenshots/inicio.jpg)
+
+|                                      Proyectos                                       |                  Detalle en inglés y modo oscuro                  |                         Móvil                          |
+| :----------------------------------------------------------------------------------: | :---------------------------------------------------------------: | :----------------------------------------------------: |
+| ![Carrusel de proyectos con filtro por tecnología](./docs/screenshots/proyectos.jpg) | ![Detalle de un proyecto](./docs/screenshots/proyecto-oscuro.jpg) | ![Inicio en un teléfono](./docs/screenshots/movil.jpg) |
+
+## Qué hace
+
+- Español e inglés con una URL por idioma (`/es` y `/en`), `hreflang` y sitemap.
+- Modo claro y oscuro, escenas que se relevan al scrollear y animaciones que respetan `prefers-reduced-motion`.
+- Proyectos con filtro por categoría y tecnología, y una página de detalle por cada uno.
+- Formulario de contacto que envía un correo, con honeypot y límite de envíos.
+- Agregar un proyecto, un certificado o una tecnología es editar un archivo de datos tipado, sin tocar componentes.
 
 ## Stack
 
-| Parte    | Tecnología                                       |
-| -------- | ------------------------------------------------ |
-| Front    | React, Vite, TypeScript, Tailwind CSS, i18next   |
-| API      | Node.js, Express 5, TypeScript, Zod              |
-| Calidad  | ESLint, Prettier, Husky, lint-staged, commitlint |
-| Monorepo | npm workspaces                                   |
-
-Los tests usan Vitest, con Testing Library en el front y Supertest en la API. Los esquemas que comparten front y API están en `packages/shared`.
+| Parte    | Tecnología                                                        |
+| -------- | ----------------------------------------------------------------- |
+| Front    | React, Vite, TypeScript, Tailwind CSS, i18next                    |
+| API      | Node.js, Express 5, TypeScript, Zod, Nodemailer                   |
+| Calidad  | Vitest, Testing Library, Supertest, ESLint, Prettier, Husky       |
+| Deploy   | Vercel (front y API), Upstash Redis, GitHub Actions, CodeQL       |
+| Monorepo | npm workspaces, con los esquemas compartidos en `packages/shared` |
 
 ## Requisitos
 
@@ -38,7 +49,18 @@ npm run dev
 - Front: <http://localhost:5173>
 - API: <http://localhost:3000/api/health>
 
-El `.env` va dentro de `apps/api/` y no se commitea. Cada variable está explicada en [`apps/api/README.md`](./apps/api/README.md).
+## Variables de entorno
+
+En local alcanza con copiar el `.env.example`: sin datos de correo la API no envía nada, y sin Redis el límite de envíos cuenta en memoria. Los `.env` no se commitean.
+
+| Variable                               | Dónde | Para qué                                                          |
+| -------------------------------------- | ----- | ----------------------------------------------------------------- |
+| `VITE_API_URL`                         | Front | Dirección de la API. En desarrollo, si falta, usa el puerto 3000. |
+| `CORS_ORIGIN`                          | API   | Origen del front permitido.                                       |
+| `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO` | API   | Envío del formulario. Obligatorias al publicar.                   |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | API   | Redis del límite de envíos. Obligatorias al publicar.             |
+
+El detalle completo está en [`apps/api/README.md`](./apps/api/README.md).
 
 ## Comandos
 
@@ -47,7 +69,7 @@ Se corren desde la raíz. Salvo `dev`, `format`, `format:check` e `i18n:check`, 
 | Comando                | Qué hace                                                    |
 | ---------------------- | ----------------------------------------------------------- |
 | `npm run dev`          | Levanta el front y la API juntos                            |
-| `npm run build`        | Compila el front y la API                                   |
+| `npm run build`        | Compila todo                                                |
 | `npm run lint`         | ESLint (incluye reglas de tamaño, complejidad y duplicados) |
 | `npm run typecheck`    | Chequeo de tipos con TypeScript                             |
 | `npm run test`         | Tests de la API y del front con Vitest                      |
@@ -64,20 +86,28 @@ apps/
   web/        Front: React + Vite + Tailwind
   api/        API: Express + TypeScript
 packages/
-  shared/     Esquemas y tipos compartidos (todavía no existe)
-docs/         Plan del proyecto (docs/PLAN.md)
-scripts/      Configuración del repo en GitHub
+  shared/     Esquemas y tipos que usan el front y la API
+docs/         Plan, diseño y capturas
+scripts/      Chequeo de traducciones y captura de las escenas para el teléfono
 ```
 
-Cada app tiene su propio README con los detalles: [`apps/web`](./apps/web/README.md) y [`apps/api`](./apps/api/README.md).
+Cada app tiene su propio README: [`apps/web`](./apps/web/README.md) y [`apps/api`](./apps/api/README.md).
+
+## Publicación
+
+Son dos proyectos de Vercel sobre el mismo repositorio. Cada PR genera una vista previa y cada merge a `main` publica.
+
+| Parte | Root Directory | Producción                                  |
+| ----- | -------------- | ------------------------------------------- |
+| Front | `apps/web`     | <https://devledesmabertalot.vercel.app>     |
+| API   | `apps/api`     | <https://devledesmabertalot-api.vercel.app> |
 
 ## Cómo se trabaja
 
-- `main` está protegida: no se commitea directo. Cada tarea del plan es una issue con su rama (`feature/M3-02-project-card`) y un PR.
+- `main` está protegida: no se commitea directo. Cada tarea del [plan](./docs/PLAN.md) es una issue con su rama (`feature/M3-02-project-card`) y un PR.
 - Los commits y los títulos de PR siguen Conventional Commits (`feat(web): ...`, `fix(api): ...`). Un hook de Git lo verifica.
 - Al commitear, ESLint y Prettier corren solos sobre los archivos modificados.
-- El CI de cada PR verifica formato, lint, tipos y build.
-- La configuración del repo en GitHub (ramas, labels, milestones) está en [`GITHUB-SETUP.md`](./GITHUB-SETUP.md).
+- El CI de cada PR verifica formato, lint, traducciones, tipos, tests y build.
 
 ## Licencias
 
