@@ -13,7 +13,7 @@
 | Email      | Nodemailer por SMTP (Gmail)               | Envío del mensaje de contacto                                  |
 | i18n       | i18next + react-i18next                   | Español / inglés                                               |
 | Calidad    | ESLint, Prettier, Vitest, Testing Library | Lint, formato y tests                                          |
-| DevOps     | Docker, GitHub Actions                    | Contenedor de la API y pipeline CI/CD                          |
+| DevOps     | Vercel, GitHub Actions                    | Hosting del front y la API, y pipeline CI/CD                   |
 
 **Arquitectura:** monorepo con dos apps. El front consume datos estáticos tipados (TS/JSON) para proyectos y certificados, y llama a la API solo para contacto. El sitio funciona aunque la API esté caída.
 
@@ -43,7 +43,6 @@ portfolio/
 ├─ packages/
 │  └─ shared/              # esquemas Zod y tipos compartidos (Localized<T>, contactSchema)
 ├─ .github/workflows/
-├─ docker-compose.yml
 └─ package.json            # npm workspaces
 ```
 
@@ -264,7 +263,7 @@ portfolio/
 - [x] Credenciales solo en variables de entorno, validadas con Zod y sumadas a `.env.example`
 - [x] Contra inyección: `from` y `to` fijos desde el entorno; `replyTo` como objeto `{ name, address }`, nunca un texto armado; solo `text`, sin `html`; nunca pasar `req.body` entero; `disableFileAccess` y `disableUrlAccess`
 - [x] No registrar credenciales ni el contenido de los mensajes; `npm audit` al sumar Nodemailer
-- [ ] Cuenta de Gmail dedicada solo al envío: la contraseña de aplicación da acceso a todo el correo de la cuenta. Paso manual que va antes de M8-04: sin ella no se puede probar el envío real de punta a punta
+- [x] Cuenta de Gmail dedicada solo al envío: la contraseña de aplicación da acceso a todo el correo de la cuenta.
 - [x] Tiempos límite en la conexión SMTP, para que los pedidos no se acumulen si Gmail no responde
 - [x] Asunto con el prefijo `[Portfolio]`, para reconocer los mensajes del formulario y tratar sus enlaces con cuidado
 
@@ -322,11 +321,7 @@ portfolio/
 
 ### Módulo 8 — Deploy y CI/CD
 
-#### M8-01 · Docker
-
-- [ ] Dockerfile multi-stage para la API y `.dockerignore`
-- [ ] La imagen corre con un usuario sin privilegios y `.env` queda afuera (`.dockerignore`)
-- [ ] `docker-compose.yml` para desarrollo (API + Mailpit para probar emails)
+> Docker (antes M8-01) se descartó: el front y la API van a Vercel, que corre Express como función y no necesita una imagen. Los códigos M8-02 a M8-06 no cambian.
 
 #### M8-02 · Integración continua
 
@@ -338,7 +333,7 @@ portfolio/
 
 Se hace recién cuando el sitio está completo; la preview automática por PR espera con él.
 
-- [ ] Vercel, Netlify o Cloudflare Pages
+- [ ] Proyecto en Vercel para `apps/web`
 - [ ] URLs limpias (`/es` sirve `es.html` y `/es/projects/smg` sirve su archivo) y, para lo que no tenga archivo, reescritura a `index.html`, que resuelve las direcciones sin idioma
 - [ ] Variable `VITE_API_URL` por entorno
 - [ ] Preview automática por PR
@@ -347,12 +342,13 @@ Se hace recién cuando el sitio está completo; la preview automática por PR es
 
 #### M8-04 · Deploy de la API
 
-- [ ] Render, Railway o Fly.io usando la imagen Docker (o un VPS)
+- [ ] Segundo proyecto de Vercel desde el mismo repo, con raíz en `apps/api`, que corre Express como función
+- [ ] Contra spam: guardar los contadores del rate limit en un Redis externo (Upstash), porque en Vercel puede haber varias instancias y se reinician
 - [ ] Secrets configurados en la plataforma
 - [ ] `NODE_ENV=production`, para que Express no muestre trazas de error
-- [ ] Healthcheck sobre `/api/health`
+- [ ] Comprobar que `/api/health` responde ya desplegada
 - [ ] Contra spam: configurar `trust proxy` con la cantidad exacta de proxies de la plataforma, para que el rate limit vea la IP real y no se pueda falsear con `X-Forwarded-For`
-- [ ] Contra spam: correr una sola instancia, porque los contadores del rate limit viven en memoria; probar el límite ya desplegado
+- [ ] Contra spam: probar los dos límites ya desplegados
 - [ ] Si igual llega spam, sumar Cloudflare Turnstile al formulario
 
 #### M8-05 · Dominio
@@ -519,7 +515,7 @@ Alcance reducido: hoy cada proyecto tiene una sola captura (`image`), así que a
 | 6      | M6                     | Formulario de contacto funcionando de punta a punta                                                                 |
 | 7      | M9-03 a M9-07 + M10-04 | Sitio completo en los dos idiomas, rutas `/es` y `/en`, y tests del stack con la infraestructura de tests del front |
 | 8      | M7                     | SEO (con prerender), accesibilidad, performance y tests                                                             |
-| 9      | M8-01 y M8-03 a M8-06  | Todo publicado de una vez: front, API en Docker y dominio final                                                     |
+| 9      | M8-03 a M8-06          | Todo publicado de una vez: front y API en Vercel, con el dominio final                                              |
 
 **Prioridades:**
 
