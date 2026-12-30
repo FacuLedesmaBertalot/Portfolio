@@ -267,7 +267,7 @@ El boceto es el de la idea inicial; el Hero real no tiene foto ni avatar (ver "C
 - **Movimiento reducido:** el nombre y el rol aparecen completos; sin cursor, sin rotación y con el paisaje quieto.
 - **"Descargar CV"** es el `DownloadCvButton` en variante `soft` (ver "Descargar CV"), con un tratamiento distinto al de la navbar y el footer; los PDF están en `public/cv/` y se declaran en `data/site/cv.ts`. **"Ver proyectos"** apunta a `#projects`, que existe desde M3.
 - Los textos viven en el namespace `hero`; las etiquetas de los links sociales, compartidas con el footer, en `social`.
-- **Terminal** (`components/typewriter/TerminalFrame` es el marco): el filtro por tecnología de Proyectos es interactivo. `TerminalWindow` es la versión decorativa (`aria-hidden`) que "ejecuta" las líneas que recibe por props cuando `ready` pasa a `true`; estuvo en Sobre mí hasta M2-05 y hoy no se usa.
+- **Terminal** (`components/typewriter/TerminalFrame` es el marco): el filtro por tecnología de Proyectos es interactivo.
 
 ### Sobre mí
 
