@@ -333,12 +333,12 @@ portfolio/
 
 Se hace recién cuando el sitio está completo; la preview automática por PR espera con él.
 
-- [ ] Proyecto en Vercel para `apps/web`
-- [ ] URLs limpias (`/es` sirve `es.html` y `/es/projects/smg` sirve su archivo) y, para lo que no tenga archivo, reescritura a `index.html`, que resuelve las direcciones sin idioma
-- [ ] Variable `VITE_API_URL` por entorno
-- [ ] Preview automática por PR
-- [ ] Cabeceras de seguridad en el hosting (Helmet solo cubre la API): CSP, HSTS, `X-Content-Type-Options: nosniff` y `Referrer-Policy`
-- [ ] La CSP permite la URL de la API (`connect-src`), las imágenes `data:` del grano, los `iframe` del propio sitio (visor de PDF) y, si hay video (M11-06), el dominio del reproductor en `frame-src`; probar que no rompa estilos ni animaciones
+- [x] Proyecto en Vercel para `apps/web`
+- [x] URLs limpias (`/es` sirve `es.html` y `/es/projects/smg` sirve su archivo) y, para lo que no tenga archivo, reescritura a `index.html`, que resuelve las direcciones sin idioma
+- [x] Variable `VITE_API_URL` por entorno
+- [x] Preview automática por PR
+- [x] Cabeceras de seguridad en el hosting (Helmet solo cubre la API): CSP, HSTS, `X-Content-Type-Options: nosniff` y `Referrer-Policy`
+- [x] La CSP permite la URL de la API (`connect-src`), las imágenes `data:` del grano, los `iframe` del propio sitio (visor de PDF) y, si hay video (M11-06), el dominio del reproductor en `frame-src`; probar que no rompa estilos ni animaciones
 
 #### M8-04 · Deploy de la API
 
